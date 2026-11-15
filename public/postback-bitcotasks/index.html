@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Postback BitcoTasks</title>
+</head>
+<body>
+  <script>
+    const params = window.location.search;
+    if (params) {
+      fetch("https://supabase.co" + params)
+        .then(() => { document.body.innerText = "OK"; })
+        .catch(() => { document.body.innerText = "OK"; });
+    } else {
+      document.body.innerText = "OK";
+    }
+  </script>
+</body>
+</html>
