@@ -17,7 +17,7 @@ export default async function handler(req, res) {
       }
     }
 
-    const base = "https://supabase.co";
+    const base = "https://ednvcqdyeakdsssrpgdg.supabase.co/functions/v1/cpagrip-postback";
     const targetUrl = base + urlObj.search;
     console.log("Forwarding to Supabase:", req.method, targetUrl);
 
