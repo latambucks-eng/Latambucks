@@ -19,12 +19,14 @@ export default async function handler(req, res) {
 
     const base = "https://ednvcqdyeakdsssrpgdg.supabase.co/functions/v1/postback-bitcotasks";
     const targetUrl = base + urlObj.search;
-    console.log("Forwarding to Supabase:", req.method, targetUrl);
+    const originalIp = req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "";
+    console.log("Forwarding to Supabase:", req.method, targetUrl, "IP:", originalIp);
 
     const response = await fetch(targetUrl, {
       method: "GET",
       headers: {
-        "x-forwarded-for": req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "",
+        "x-forwarded-for": originalIp,
+        "x-bitcotasks-ip": originalIp,
       },
     });
 
