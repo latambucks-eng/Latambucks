@@ -3,6 +3,14 @@
     {
       "source": "/postback-bitcotasks",
       "destination": "/api/postback-bitcotasks"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
