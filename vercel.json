@@ -1,1 +1,8 @@
-{}
+{
+  "rewrites": [
+    {
+      "source": "/postback-bitcotasks",
+      "destination": "/api/postback-bitcotasks"
+    }
+  ]
+}
