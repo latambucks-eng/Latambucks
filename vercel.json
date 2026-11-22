@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/postback-bitcotasks",
+      "destination": "https://ednvcqdyeakdsssrpgdg.supabase.co/functions/v1/postback-bitcotasks"
+    }
+  ]
+}
