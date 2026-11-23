@@ -102,7 +102,7 @@ export const MULTIPLICAR = {
     payout: {
       title: "Cómo cobrás",
       min: "Mínimo de retiro: 3,000 pts = $3.00 USD",
-      methods: "PayPal ·Binance (USDT) (USDT)",
+      methods: "PayPal ·Binance (USDT)",
       schedule: "Pagamos todos los viernes. El cierre es el jueves a las 16:00 (hora Argentina).",
       note: "El bono de bienvenida suma para el retiro, pero no se puede apostar en la ruleta.",
     },
