@@ -65,11 +65,15 @@ function environmentCanvas() {
   gradient.addColorStop(1, "#05060a");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 512, 256);
-  [,
- ,
- ,
- ,
-  ].forEach(([x, y, r]) => {
+
+  const spots = [
+    { x: 96, y: 52, r: 92 },
+    { x: 350, y: 34, r: 78 },
+    { x: 250, y: 98, r: 60 },
+    { x: 446, y: 128, r: 54 },
+  ];
+
+  spots.forEach(({ x, y, r }) => {
     const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
     glow.addColorStop(0, "rgba(255,255,255,0.98)");
     glow.addColorStop(0.45, "rgba(255,228,164,0.4)");
@@ -79,8 +83,10 @@ function environmentCanvas() {
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   });
+
   return canvas;
 }
+
 
 function sparkleTexture() {
   const canvas = document.createElement("canvas");
