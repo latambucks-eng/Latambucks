@@ -221,7 +221,7 @@ export default function MultiplierWheel() {
       return;
     }
     spin();
-  };
+    };
 
   const botonActivo = Boolean(status) && !spinning && (estadoBoton === "sin_giros" || puedeGirar);
 
@@ -255,13 +255,20 @@ export default function MultiplierWheel() {
               key={i}
               className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
                 i < girosDisponibles
-? "bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 shadow-[0_0_10px_rgba(249,115,22,0.45)]"
-: "bg-background/70 ring-1 ring-inset ring-white/5"
-}} /> ))} </div> <p className={mt-1.5 text-[11px] font-medium ${
-girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300"
-}`}
->
-{girosDisponibles > 0 ? c.progressDone : fill(c.unlockHint, { min: minEncuesta })}
+                  ? "bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 shadow-[0_0_10px_rgba(249,115,22,0.45)]"
+                  : "bg-background/70 ring-1 ring-inset ring-white/5"
+              }`}
+            />
+          ))}
+        </div>
+        <p
+          className={`mt-1.5 text-[11px] font-medium ${
+            girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300"
+          }`}
+        >
+          {girosDisponibles > 0 ? c.progressDone : fill(c.unlockHint, { min: minEncuesta })}
+        </p>
+      </div>
 
       {/* Rueda 3D real (three.js) ampliada para que nada se recorte */}
       <div className="lb-wheel-stage relative mx-auto mt-5 h-72 w-72 sm:h-80 sm:w-80" data-spinning={spinning ? "true" : "false"}>
