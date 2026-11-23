@@ -282,7 +282,8 @@ animationDelay: s.delay,
 >
 ✦
 
-))}
+          ))}
+
         {celebrate && (
           <div className="lb-wheel-burst">
             {CONFETTI.map((c2) => (
@@ -299,87 +300,110 @@ animationDelay: s.delay,
             ))}
           </div>
         )}
+      </div>
 
-{/* Apuesta */}
+      <div className="mt-3 flex justify-center">
+        <RuletaComoFunciona
+          copy={c}
+          minEncuesta={minEncuesta}
+          maxApuesta={apuestaMaxTier}
+          topeNeto={topeNeto}
+        />
+      </div>
 
+      {/* Apuesta */}
+      <div className="relative mt-4 rounded-2xl border border-border bg-background/50 p-3">
+        <div className="flex items-center justify-between">
+          <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{c.bet}</p>
+          <p className="text-[11px] text-muted-foreground">
+            {c.balance}:{" "}
+            <span className="font-mono font-semibold text-cyan-300">
+              {saldoEnc.toLocaleString("es", { maximumFractionDigits: 2 })} pts
+            </span>
+          </p>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={apuestaMaxima}
+            value={bet || ""}
+            onChange={(e) => setBet(Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+            className="lb-input flex-1 text-center font-mono text-base"
+            placeholder="0"
+          />
+          <button
+            type="button"
+            onClick={() => setQuickBet("min")}
+            className="rounded-xl border border-border bg-card px-2.5 py-2 text-xs font-semibold text-muted-foreground transition hover:text-foreground"
+          >
+            {c.quickMin}
+          </button>
+          <button
+            type="button"
+            onClick={() => setQuickBet(0.5)}
+            className="rounded-xl border border-border bg-card px-2.5 py-2 text-xs font-semibold text-muted-foreground transition hover:text-foreground"
+          >
+            {c.quick50}
+          </button>
+          <button
+            type="button"
+            onClick={() => setQuickBet(1)}
+            className="rounded-xl border border-orange-500/40 bg-orange-500/15 px-2.5 py-2 text-xs font-bold text-orange-300 transition hover:bg-orange-500/25"
+          >
+            {c.quickMax}
+          </button>
+        </div>
+        <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+          {fill(c.maxBet, { max: apuestaMaxima.toLocaleString("es") })} · {fill(c.limits, { cap: topeNeto.toLocaleString("es") })}
+        </p>
+        <p className="text-[10px] leading-relaxed text-muted-foreground">{fill(c.netToday, { neto: neto24h })}</p>
+      </div>
 
-{c.bet}
+      {/* Botón girar */}
+      <div className="mt-5 flex justify-center">
+        <button
+          type="button"
+          onClick={onMainClick}
+          disabled={!botonActivo}
+          aria-label={c.spin}
+          className="relative flex h-32 w-32 flex-col items-center justify-center gap-1 rounded-full border-[3px] border-[#d4af37] bg-[radial-gradient(circle_at_34%_26%,#fdfd96_0%,#e3c65a_26%,#d4af37_52%,#a6892a_80%,#6f5a18_100%)] font-display text-sm font-black uppercase leading-[1.15] tracking-[0.16em] text-[#16202b] shadow-[inset_0_2px_4px_rgba(255,255,255,0.75),inset_0_-6px_14px_rgba(80,60,10,0.55),0_0_0_5px_rgba(212,175,55,0.22),0_0_0_9px_rgba(26,36,47,0.75),0_18px_32px_-14px_rgba(0,0,0,0.95),0_0_32px_-6px_rgba(212,175,55,0.85)] transition active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60 disabled:saturate-50"
+        >
+          {spinning ? (
+            <Loader2 className="h-5 w-5 animate-spin text-[#16202b]/80" />
+          ) : estadoBoton === "girar" ? (
+            <Coins className="h-4 w-4 text-[#16202b]/80" />
+          ) : (
+            <Lock className="h-4 w-4 text-[#16202b]/80" />
+          )}
+          <span className="mt-0.5">Lucky</span>
+          <span>Wheel</span>
+        </button>
+      </div>
 
-{c.balance}:{" "}
-
-{saldoEnc.toLocaleString("es", { maximumFractionDigits: 2 })} pts
-
-
-
-
-<input
-type="number"
-inputMode="numeric"
-min={1}
-max={apuestaMaxima}
-value={bet || ""}
-onChange={(e) => setBet(Math.max(0, Math.floor(Number(e.target.value) || 0)))}
-className="lb-input flex-1 text-center font-mono text-base"
-placeholder="0"
-/>
-<button
-type="button"
-onClick={() => setQuickBet("min")}
-className="rounded-xl border border-border bg-card px-2.5 py-2 text-xs font-semibold text-muted-foreground transition hover:text-foreground"
->
-{c.quickMin}
-
-<button
-type="button"
-onClick={() => setQuickBet(0.5)}
-className="rounded-xl border border-border bg-card px-2.5 py-2 text-xs font-semibold text-muted-foreground transition hover:text-foreground"
->
-{c.quick50}
-
-<button
-type="button"
-onClick={() => setQuickBet(1)}
-className="rounded-xl border border-orange-500/40 bg-orange-500/15 px-2.5 py-2 text-xs font-bold text-orange-300 transition hover:bg-orange-500/25"
->
-{c.quickMax}
-
-
-
-{fill(c.maxBet, { max: apuestaMaxima.toLocaleString("es") })} · {fill(c.limits, { cap: topeNeto.toLocaleString("es") })}
-
-{fill(c.netToday, { neto: neto24h })}
-{/* Botón girar */}
-
-
-{spinning ? (
-
-) : estadoBoton === "girar" ? (
-
-) : (
-
-)}
-Lucky
-Wheel
-
-{result?.ok && result.resultado === "jackpot" && (
-
-{c.jackpot}
-
-)}
-{result?.ok && (
-
-{fill(c.result, {
-bet: Number(result.apuesta).toLocaleString("es"),
-mult: result.multiplicador,
-neto: ${Number(result.ganancia_neta) >= 0 ? "+" : "−"}${Math.abs( Number(result.ganancia_neta) || 0 ).toLocaleString("es")},
-})}
-
-)}
-{bloqueo && !result?.ok && (
-{bloqueo}
-)}
-{error && (
-{error}
-)}
-);
+      {result?.ok && result.resultado === "jackpot" && (
+        <p className="lb-result-pop mt-2 rounded-xl border border-violet-400/30 bg-violet-500/15 px-3 py-2 text-center font-display text-sm font-bold text-violet-200 shadow-[0_0_26px_-10px_rgba(168,85,247,0.9)]">
+          {c.jackpot}
+        </p>
+      )}
+      {result?.ok && (
+        <p className="mt-2 rounded-xl bg-emerald-500/10 px-3 py-2 text-center text-xs text-emerald-300">
+          {fill(c.result, {
+            bet: Number(result.apuesta).toLocaleString("es"),
+            mult: result.multiplicador,
+            neto: `${Number(result.ganancia_neta) >= 0 ? "+" : "−"}${Math.abs(
+              Number(result.ganancia_neta) || 0
+            ).toLocaleString("es")}`,
+          })}
+        </p>
+      )}
+      {bloqueo && !result?.ok && (
+        <p className="mt-2 rounded-xl bg-amber-500/10 px-3 py-2 text-center text-[11px] text-amber-300">{bloqueo}</p>
+      )}
+      {error && (
+        <p className="mt-2 rounded-xl bg-rose-500/10 px-3 py-2 text-center text-[11px] text-rose-400">{error}</p>
+      )}
+    </section>
+  );
 }
