@@ -9,6 +9,13 @@ const GOLD = "#d4af37";
 const GOLD_DARK = "#9e7c1c";
 const SLATE = "#253445";
 
+const DEFAULT_SEGMENTS = [
+  { mult: 1.1, mid: 81, from: 0, to: 162, label: "x1.1", accent: "#d4af37", glow: "#00ff9f" },
+  { mult: 1.0, mid: 216, from: 162, to: 270, label: "x1.0", accent: "#253445", glow: "#ffaa00" },
+  { mult: 0.5, mid: 306, from: 270, to: 342, label: "x0.5", accent: "#d4af37", glow: "#ff6b4a" },
+  { mult: 1.5, mid: 351, from: 342, to: 360, label: "x1.5", accent: "#253445", glow: "#00ff9f" },
+];
+
 function sectorShape(from, to, radius) {
   const shape = new THREE.Shape();
   shape.moveTo(0, 0);
@@ -21,7 +28,6 @@ function sectorShape(from, to, radius) {
   return shape;
 }
 
-// Textura HD (1024x480) con contorno oscuro definido para nitidez total en 3D.
 function labelCanvas(text, glow, radial) {
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
@@ -34,19 +40,16 @@ function labelCanvas(text, glow, radial) {
   const x = canvas.width / 2;
   const y = canvas.height / 2;
 
-  // Contorno oscuro grueso para que nunca se empaste ni pierda contraste
   ctx.lineJoin = "round";
   ctx.lineWidth = radial ? 26 : 30;
   ctx.strokeStyle = "rgba(8, 11, 16, 0.92)";
   ctx.strokeText(text, x, y + 3);
 
-  // Halo neón controlado
   ctx.shadowColor = glow;
   ctx.shadowBlur = 22;
   ctx.fillStyle = glow;
   ctx.fillText(text, x, y);
 
-  // Núcleo blanco ultra nítido
   ctx.shadowBlur = 0;
   ctx.fillStyle = "#ffffff";
   ctx.fillText(text, x, y);
@@ -73,7 +76,8 @@ function environmentCanvas() {
     { x: 446, y: 128, r: 54 },
   ];
 
-  spots.forEach(({ x, y, r }) => {
+  for (let i = 0; i < spots.length; i += 1) {
+    const { x, y, r } = spots[i];
     const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
     glow.addColorStop(0, "rgba(255,255,255,0.98)");
     glow.addColorStop(0.45, "rgba(255,228,164,0.4)");
@@ -82,11 +86,9 @@ function environmentCanvas() {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
-  });
-
+  }
   return canvas;
 }
-
 
 function sparkleTexture() {
   const canvas = document.createElement("canvas");
@@ -105,23 +107,23 @@ function sparkleTexture() {
 }
 
 const SPARKLES = [
-  [2.7, 0.9, 1.1, 0.24],
-  [-2.65, 1.45, 1.3, 0.19],
-  [2.3, -1.75, 0.9, 0.17],
-  [-2.4, -1.4, 1.2, 0.2],
-  [1.15, 2.6, 1.0, 0.15],
-  [-1.4, 2.55, 1.2, 0.17],
+  { x: 2.7, y: 0.9, z: 1.1, size: 0.24 },
+  { x: -2.65, y: 1.45, z: 1.3, size: 0.19 },
+  { x: 2.3, y: -1.75, z: 0.9, size: 0.17 },
+  { x: -2.4, y: -1.4, z: 1.2, size: 0.2 },
+  { x: 1.15, y: 2.6, z: 1.0, size: 0.15 },
+  { x: -1.4, y: 2.55, z: 1.2, size: 0.17 },
 ];
 
 const COINS = [
-  [-2.75, 1.7, 1.1, 0.5],
-  [2.78, 1.0, 0.9, -0.35],
-  [-2.5, -1.75, 1.25, 0.25],
-  [2.6, -1.95, 1.05, -0.55],
+  { x: -2.75, y: 1.7, z: 1.1, tilt: 0.5 },
+  { x: 2.78, y: 1.0, z: 0.9, tilt: -0.35 },
+  { x: -2.5, y: -1.75, z: 1.25, tilt: 0.25 },
+  { x: 2.6, y: -1.95, z: 1.05, tilt: -0.55 },
 ];
 
 export default function WheelDisc3D({
-  segments = [],
+  segments = DEFAULT_SEGMENTS,
   rotation = 0,
   spinning = false,
   onTick,
@@ -139,9 +141,10 @@ export default function WheelDisc3D({
     const mount = mountRef.current;
     if (!mount) return undefined;
 
+    const activeSegments = Array.isArray(segments) && segments.length > 0 ? segments : DEFAULT_SEGMENTS;
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-    // Cámara elevada mirando hacia abajo para realzar el relieve 3D sin recortar bordes.
     camera.position.set(0, 1.85, 10.8);
     camera.lookAt(0, -0.05, 0);
 
@@ -177,7 +180,6 @@ export default function WheelDisc3D({
     greenLight.position.set(0, 3.6, 3.2);
     scene.add(greenLight);
 
-    // Inclinación 3D pronunciada para ver profundidad, cantos y luces volumétricas.
     const wheel = new THREE.Group();
     wheel.rotation.x = -0.44;
     scene.add(wheel);
@@ -201,7 +203,6 @@ export default function WheelDisc3D({
       envMapIntensity: 1.6,
     });
 
-    // Base trasera sólida para dar cuerpo 3D
     const plate = new THREE.Mesh(
       new THREE.CylinderGeometry(2.48, 2.54, 0.32, 96),
       new THREE.MeshStandardMaterial({ color: 0x11151c, metalness: 0.75, roughness: 0.35 })
@@ -213,7 +214,7 @@ export default function WheelDisc3D({
     const disc = new THREE.Group();
     wheel.add(disc);
 
-    segments.forEach((segment) => {
+    activeSegments.forEach((segment) => {
       const surface =
         segment.accent === SLATE
           ? new THREE.MeshStandardMaterial({
@@ -235,7 +236,6 @@ export default function WheelDisc3D({
       geometry.translate(0, 0, -0.13);
       disc.add(new THREE.Mesh(geometry, surface));
 
-      // Separador dorado en relieve + clavija metálica en el borde
       const edge = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.44, 0.34), goldDeep);
       edge.position.y = 1.22;
       edge.rotation.z = -segment.from * DEG;
@@ -267,7 +267,6 @@ export default function WheelDisc3D({
       disc.add(label);
     });
 
-    // Aro dorado exterior con doble bisel 3D
     const rim = new THREE.Mesh(new THREE.TorusGeometry(2.56, 0.17, 32, 128), goldMaterial);
     rim.position.z = 0.04;
     wheel.add(rim);
@@ -281,25 +280,22 @@ export default function WheelDisc3D({
     rimInner.position.z = 0.16;
     wheel.add(rimInner);
 
-    // Luces LED embutidas en el aro
     const bulbs = [];
     const bulbGeometry = new THREE.SphereGeometry(0.06, 14, 10);
     for (let i = 0; i < LIGHTS; i += 1) {
       const material = new THREE.MeshStandardMaterial({
         color: 0xfff2c4,
         emissive: new THREE.Color(i % 4 === 0 ? 0x00ff9f : 0xffe9a8),
-        emissiveIntensity: 1.25,
-        metalness: 0.1,
-        roughness: 0.25,
-        toneMapped: false,
-      });
-      const bulb = new THREE.Mesh(bulbGeometry, material);
-      const angle = ((i * 360) / LIGHTS) * DEG;
-      bulb.position.set(Math.sin(angle) * 2.56, Math.cos(angle) * 2.56, 0.19);
-    wheel.add(bulb);
+        emissiveIntensity: 1.25,metalness: 0.1,
+roughness: 0.25,
+toneMapped: false,
+});
+const bulb = new THREE.Mesh(bulbGeometry, material);
+const angle = ((i * 360) / LIGHTS) * DEG;
+bulb.position.set(Math.sin(angle) * 2.56, Math.cos(angle) * 2.56, 0.19);
+wheel.add(bulb);
 bulbs.push(bulb);
 }
-// Buje central 3D escalonado
 const hubGeometry = new THREE.CylinderGeometry(0.48, 0.6, 0.48, 48);
 hubGeometry.rotateX(Math.PI / 2);
 const hub = new THREE.Mesh(hubGeometry, goldMaterial);
@@ -329,7 +325,6 @@ const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.22, 24),
 spindle.rotation.x = Math.PI / 2;
 spindle.position.z = 0.62;
 wheel.add(spindle);
-// Aguja 3D superior con halo neón verde
 const pointer = new THREE.Group();
 const needleGlow = new THREE.Mesh(
 new THREE.ConeGeometry(0.25, 0.68, 3),
@@ -347,7 +342,6 @@ needleCore.position.z = 0.05;
 pointer.add(needleCore);
 pointer.position.set(0, 2.92, 0.38);
 wheel.add(pointer);
-// Monedas doradas flotantes
 const coinMaterial = new THREE.MeshStandardMaterial({
 color: GOLD,
 metalness: 1,
@@ -358,7 +352,7 @@ const coinGeometry = new THREE.CylinderGeometry(0.24, 0.24, 0.06, 30);
 coinGeometry.rotateX(Math.PI / 2);
 const coinInnerGeometry = new THREE.CylinderGeometry(0.16, 0.16, 0.075, 26);
 coinInnerGeometry.rotateX(Math.PI / 2);
-const coins = COINS.map(([x, y, z, tilt], i) => {
+const coins = COINS.map(({ x, y, z, tilt }, i) => {
 const coin = new THREE.Group();
 coin.add(new THREE.Mesh(coinGeometry, coinMaterial));
 coin.add(new THREE.Mesh(coinInnerGeometry, goldDeep));
@@ -370,7 +364,7 @@ wheel.add(coin);
 return coin;
 });
 const sparkleMap = sparkleTexture();
-const sparkles = SPARKLES.map(([x, y, z, size], i) => {
+const sparkles = SPARKLES.map(({ x, y, z, size }, i) => {
 const material = new THREE.SpriteMaterial({
 map: sparkleMap,
 transparent: true,
@@ -408,7 +402,6 @@ const t = Math.min(1, Math.max(0, (now - animation.start) / SPIN_MS));
 const eased = 1 - Math.pow(1 - t, 4);
 state.display = animation.from + (animation.to - animation.from) * eased;
 disc.rotation.z = -state.display * DEG;
-// Detectar paso por clavijas cada 22.5° mientras gira para disparar sonido + rebote
 const pegStep = Math.floor(state.display / 22.5);
 if (pegStep !== state.lastPeg) {
 state.lastPeg = pegStep;
@@ -466,3 +459,4 @@ start: performance.now(),
 }, [rotation]);
 return ;
 }
+
