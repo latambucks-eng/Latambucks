@@ -12,8 +12,6 @@ import {
 import { PayPalLogo, BinanceLogo } from "@/components/latambucks/PaymentLogos";
 import { Loader2, CheckCircle2, AlertTriangle, Info } from "lucide-react";
 
-// Tarjetas fijas de retiro: PayPal ($5 a $100) y Binance USDT ($3 a $100).
-// El mínimo depende del país detectado y el canje lo valida la RPC.
 export default function RetiroCanje({ onSaved }) {
   const { lang } = useI18n();
   const c = RETIROS[lang] || RETIROS.es;
@@ -30,7 +28,6 @@ export default function RetiroCanje({ onSaved }) {
 
   const iso = String(perfil?.pais_detectado || "").toUpperCase();
   const disponible = Number(perfil?.saldo_disponible || 0);
-  const saldoEncuestas = Number(perfil?.saldo_encuestas || 0);
   const minimo = minRetiro(iso, metodo);
 
   const montos = useMemo(() => {
@@ -38,12 +35,10 @@ export default function RetiroCanje({ onSaved }) {
     return base.filter((p) => p >= minimo);
   }, [metodo, minimo]);
 
-  // Al cambiar de método, el monto elegido puede dejar de existir.
   useEffect(() => {
     if (puntos && !montos.includes(puntos)) setPuntos(null);
   }, [montos, puntos]);
 
-  // Aviso de comisión de PayPal configurado por el admin (app_config).
   useEffect(() => {
     if (!token) return;
     fetchAppConfig(token, "paypal_fee_info")
@@ -51,14 +46,13 @@ export default function RetiroCanje({ onSaved }) {
       .catch(() => {});
   }, [token]);
 
-  // Precarga los últimos datos guardados (si existen).
   useEffect(() => {
     if (!detalles && perfil?.destino_pago) setDetalles(perfil.destino_pago);
     if (!titular && perfil?.titular_pago) setTitular(perfil.titular_pago);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [perfil?.destino_pago, perfil?.titular_pago]);
 
-  const alcanzaSaldo = (p) => disponible >= p && saldoEncuestas >= p - 500;
+  const alcanzaSaldo = (p) => disponible >= p;
   const usd = (p) => `$${(p / 1000).toLocaleString("es")}`;
 
   const canjear = async () => {
@@ -81,16 +75,14 @@ export default function RetiroCanje({ onSaved }) {
 
       if (!res?.success) {
         const code = res?.error || "default";
-        const falta = Math.max(0, (puntos || 0) - 500 - saldoEncuestas);
+        const falta = Math.max(0, (puntos || 0) - disponible);
         setErrMsg(fillRetiros(c.err[code] || c.err.default, { falta: falta.toLocaleString("es") }));
-        // El bloqueo por país deja retener_pagos = true: hay que refrescar.
         if (code === "pais_no_coincide") await refreshPerfil(token, user.id);
         return;
       }
 
       setOkMsg(fillRetiros(c.ok, { usd: usd(puntos), metodo: c.historial[metodo] }));
       setPuntos(null);
-      // Se guardan los datos como predeterminados para el próximo canje.
       updatePerfil(token, user.id, {
         destino_pago: detalles.trim(),
         titular_pago: metodo === "paypal" ? titular.trim() : "",
@@ -173,15 +165,11 @@ export default function RetiroCanje({ onSaved }) {
           </p>
           <p className="text-[11px] text-muted-foreground">
             {fillRetiros(c.disponibleTxt, { pts: disponible.toLocaleString("es") })}
-            {" · "}
-            {c.saldoEncuestas}: {saldoEncuestas.toLocaleString("es")} pts
           </p>
         </div>
         {puntos && !alcanzaSaldo(puntos) && (
           <p className="mt-1.5 rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-300">
-            {disponible < puntos
-              ? fillRetiros(c.falta, { pts: (puntos - disponible).toLocaleString("es") })
-              : c.bonoNota}
+            {fillRetiros(c.falta, { pts: (puntos - disponible).toLocaleString("es") })}
           </p>
         )}
       </div>
@@ -219,8 +207,6 @@ export default function RetiroCanje({ onSaved }) {
           <p>{paypalFeeInfo}</p>
         </div>
       )}
-
-      <p className="text-[10px] leading-relaxed text-muted-foreground/80">{c.bonoNota}</p>
 
       {errMsg && (
         <p className="flex items-start gap-1.5 rounded-lg bg-rose-500/10 px-3 py-2 text-[11px] leading-relaxed text-rose-300">
@@ -269,3 +255,4 @@ function BotonMetodo({ activo, onClick, disabled, label, logo }) {
     </button>
   );
 }
+
