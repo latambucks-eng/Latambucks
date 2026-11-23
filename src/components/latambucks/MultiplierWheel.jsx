@@ -283,22 +283,23 @@ animationDelay: s.delay,
 ✦
 
 ))}
-{celebrate && (
+        {celebrate && (
+          <div className="lb-wheel-burst">
+            {CONFETTI.map((c2) => (
+              <i
+                key={c2.bx + c2.by}
+                style={{
+                  "--bx": c2.bx,
+                  "--by": c2.by,
+                  "--br": c2.br,
+                  background: c2.color,
+                  animationDelay: c2.delay,
+                }}
+              />
+            ))}
+          </div>
+        )}
 
-{CONFETTI.map((c2) => (
-<i
-key={c2.bx + c2.by}
-style={{
-"--bx": c2.bx,
-"--by": c2.by,
-"--br": c2.br,
-background: c2.color,
-animationDelay: c2.delay,
-}}
-/>
-))}
-
-)}
 {/* Apuesta */}
 
 
