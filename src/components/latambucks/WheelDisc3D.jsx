@@ -448,15 +448,25 @@ envTarget.dispose();
 renderer.dispose();
 if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
 sceneRef.current = null;
-};
+  };
 }, []);
-useEffect(() => {
-animRef.current = {
-from: sceneRef.current ? sceneRef.current.display : 0,
-to: rotation,
-start: performance.now(),
-};
-}, [rotation]);
-return ;
+
+  useEffect(() => {
+    animRef.current = {
+      from: sceneRef.current ? sceneRef.current.display : 0,
+      to: rotation,
+      start: performance.now(),
+    };
+  }, [rotation]);
+
+  return (
+    <div
+      ref={mountRef}
+      className={className}
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: 20 }}
+      aria-hidden="true"
+    />
+  );
 }
+
 
