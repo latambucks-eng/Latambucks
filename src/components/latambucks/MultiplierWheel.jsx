@@ -270,7 +270,7 @@ export default function MultiplierWheel() {
         </p>
       </div>
 
-      {/* Rueda 3D real (three.js) */}
+          {/* Rueda 3D real (three.js) */}
       <div className="lb-wheel-stage relative mx-auto mt-5 h-72 w-72 sm:h-80 sm:w-80" data-spinning={spinning ? "true" : "false"}>
         <span className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle_at_50%_45%,#1b1e23_0%,#0c0d10_72%)]" />
         <span className="pointer-events-none absolute inset-8 rounded-full bg-amber-500/15 blur-2xl" />
@@ -283,6 +283,7 @@ export default function MultiplierWheel() {
           onTick={playTick}
           className="absolute inset-0 z-10 h-full w-full"
         />
+
 
         {spinning &&
           SPARKS.map((s) => (
