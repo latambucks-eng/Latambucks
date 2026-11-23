@@ -20,7 +20,7 @@ const TXT = {
     loading: "Cargando el muro…",
     frameTitle: "Muro de ofertas de BitcoTasks",
     notice:
-      "Completá las ofertas dentro del muro. Los puntos se acreditan solos al confirmarse la tarea y pueden tardar unos minutos.",
+      "Completá cualquier oferta o tarea dentro del muro. Una vez que te la aprueben, canjeá tus puntos dentro del muro para recibirlos en tu saldo de LatamBucks.",
     signin: "Iniciá sesión para ver el muro de ofertas.",
   },
   en: {
@@ -29,7 +29,7 @@ const TXT = {
     loading: "Loading the wall…",
     frameTitle: "BitcoTasks offerwall",
     notice:
-      "Complete the offers inside the wall. Points are credited automatically once the task is confirmed and may take a few minutes.",
+      "Complete any offer or task inside the wall. Once approved, redeem your points inside the wall to receive them in your LatamBucks balance.",
     signin: "Sign in to see the offerwall.",
   },
   pt: {
@@ -38,7 +38,7 @@ const TXT = {
     loading: "Carregando o mural…",
     frameTitle: "Mural de ofertas BitcoTasks",
     notice:
-      "Complete as ofertas dentro do mural. Os pontos são creditados automaticamente quando a tarefa é confirmada e podem levar alguns minutos.",
+      "Complete qualquer oferta ou tarefa dentro do mural. Assim que for aprovada, resgate seus pontos dentro do mural para recebê-los no seu saldo do LatamBucks .",
     signin: "Entre na sua conta para ver o mural de ofertas.",
   },
 };
