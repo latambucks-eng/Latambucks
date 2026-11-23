@@ -1,3 +1,11 @@
+export function fill(text, vars) {
+  if (!text || !vars) return text || "";
+  return Object.entries(vars).reduce(
+    (acc, [key, value]) => acc.split(`{${key}}`).join(String(value)),
+    text
+  );
+}
+
 export const MULTIPLICAR = {
   es: {
     tabs: {
@@ -11,6 +19,7 @@ export const MULTIPLICAR = {
         "A más encuestas, mayor apuesta: la apuesta máxima por giro depende de tu país y de tu saldo apostable.",
       ],
     },
+
     guide: {
       title: "Multiplicá tus encuestas y cobrá antes el viernes",
       sub: "Transformá tus puntos en premios instantáneos con nuestra ruleta.",
