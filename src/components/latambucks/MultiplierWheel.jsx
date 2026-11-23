@@ -263,9 +263,19 @@ girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300"
 >
 {girosDisponibles > 0 ? c.progressDone : fill(c.unlockHint, { min: minEncuesta })}
 
-{/* Rueda 3D real (three.js) ampliada para que nada se recorte */}
-<div className="lb-wheel-stage relative mx-auto mt-5 h-72 w-72 sm:h-80 sm:w-80" data-spinning={spinning ? "true" : "false"}>
+      {/* Rueda 3D real (three.js) ampliada para que nada se recorte */}
+      <div className="lb-wheel-stage relative mx-auto mt-5 h-72 w-72 sm:h-80 sm:w-80" data-spinning={spinning ? "true" : "false"}>
+        <span className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle_at_50%_45%,#1b1e23_0%,#0c0d10_72%)]" />
+        <span className="pointer-events-none absolute inset-8 rounded-full bg-amber-500/15 blur-2xl" />
+        <span className="lb-wheel-shadow" />
 
+        <WheelDisc3D
+          rotation={rotation}
+          spinning={spinning}
+          segments={SEGMENTS}
+          onTick={playTick}
+          className="absolute inset-0 z-10 h-full w-full"
+        />
 
         {spinning &&
           SPARKS.map((s) => (
@@ -301,6 +311,7 @@ girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300"
           </div>
         )}
       </div>
+
 
 
       <div className="mt-3 flex justify-center">
