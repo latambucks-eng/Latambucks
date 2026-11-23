@@ -20,7 +20,7 @@ export const GUIA = {
         subtitle: "LatamBucks te paga por tareas simples que podés hacer desde el celular.",
         bullets: [
           "Todo se mide en Pts: 1.000 Pts = USD 1.",
-          "El mínimo de cobro es de 5.000 Pts (USD 5).",
+          "El mínimo de cobro es de 3.000 Pts (USD 3).",
           "Los puntos se acreditan solos en tu saldo: no tenés que reclamarlos.",
         ],
         tip: "Te muestro las secciones en orden de pago: encuestas, juegos y tareas de anunciantes son las que más dejan.",
@@ -74,7 +74,7 @@ export const GUIA = {
         title: "Cómo cobrás tus puntos",
         subtitle: "Los retiros se procesan solos, una vez por semana.",
         bullets: [
-          "Mínimo: 5.000 Pts (USD 5).",
+          "Mínimo: 3.000 Pts (USD 3).",
           "Corte: jueves 16:00 (hora argentina). Si pasás el mínimo antes, cobrás el viernes.",
           "El primer retiro de cada cuenta pasa por una auditoría de 24 horas hábiles.",
           "Cargá tu método de pago y tu país en el perfil con anticipación.",
@@ -123,7 +123,7 @@ export const GUIA = {
         subtitle: "LatamBucks pays you for simple tasks you can do from your phone.",
         bullets: [
           "Everything is measured in Pts: 1,000 Pts = USD 1.",
-          "The minimum payout is 5,000 Pts (USD 5).",
+          "The minimum payout is 3,000 Pts (USD 3).",
           "Points are credited to your balance automatically: you don't have to claim them.",
         ],
         tip: "I'll show you the sections in order of payout: surveys, games and advertiser tasks pay the most.",
@@ -177,7 +177,7 @@ export const GUIA = {
         title: "How you cash out your points",
         subtitle: "Withdrawals are processed automatically, once a week.",
         bullets: [
-          "Minimum: 5,000 Pts (USD 5).",
+          "Minimum: 3,000 Pts (USD 3).",
           "Cutoff: Thursday 16:00 (Argentina time). If you're above the minimum before then, you're paid on Friday.",
           "The first withdrawal of each account goes through a 24-business-hour audit.",
           "Load your payment method and country in your profile in advance.",
@@ -226,7 +226,7 @@ export const GUIA = {
         subtitle: "O LatamBucks paga por tarefas simples que você pode fazer pelo celular.",
         bullets: [
           "Tudo é medido em Pts: 1.000 Pts = USD 1.",
-          "O valor mínimo de saque é 5.000 Pts (USD 5).",
+          "O valor mínimo de saque é 3.000 Pts (USD 3).",
           "Os pontos são creditados sozinhos no seu saldo: você não precisa resgatá-los.",
         ],
         tip: "Vou mostrar as seções na ordem de pagamento: pesquisas, jogos e tarefas de anunciantes são as que mais rendem.",
@@ -280,7 +280,7 @@ export const GUIA = {
         title: "Como você recebe seus pontos",
         subtitle: "Os saques são processados sozinhos, uma vez por semana.",
         bullets: [
-          "Mínimo: 5.000 Pts (USD 5).",
+          "Mínimo: 3.000 Pts (USD 3).",
           "Corte: quinta-feira 16:00 (horário da Argentina). Se passar o mínimo antes, você recebe na sexta.",
           "O primeiro saque de cada conta passa por uma auditoria de 24 horas úteis.",
           "Cadastre seu método de pagamento e seu país no perfil com antecedência.",
