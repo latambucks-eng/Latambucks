@@ -101,8 +101,8 @@ export const MULTIPLICAR = {
     },
     payout: {
       title: "Cómo cobrás",
-      min: "Mínimo de retiro: 5,000 pts = $5.00 USD",
-      methods: "PayPal · Payoneer · Airtm",
+      min: "Mínimo de retiro: 3,000 pts = $3.00 USD",
+      methods: "PayPal ·Binance",
       schedule: "Pagamos todos los viernes. El cierre es el jueves a las 16:00 (hora Argentina).",
       note: "El bono de bienvenida suma para el retiro, pero no se puede apostar en la ruleta.",
     },
@@ -221,8 +221,8 @@ export const MULTIPLICAR = {
     },
     payout: {
       title: "How you get paid",
-      min: "Minimum withdrawal: 5,000 pts = $5.00 USD",
-      methods: "PayPal · Payoneer · Airtm",
+      min: "Minimum withdrawal: 3,000 pts = $3.00 USD",
+      methods: "PayPal · Binance",
       schedule: "We pay every Friday. Cut-off is Thursday 16:00 (Argentina time).",
       note: "The welcome bonus counts toward your withdrawal, but can't be bet on the wheel.",
     },
@@ -341,8 +341,8 @@ export const MULTIPLICAR = {
     },
     payout: {
       title: "Como você recebe",
-      min: "Saque mínimo: 5,000 pts = $5.00 USD",
-      methods: "PayPal · Payoneer · Airtm",
+      min: "Saque mínimo: 3,000 pts = $3.00 USD",
+      methods: "PayPal · Binance",
       schedule: "Pagamos toda sexta-feira. O fechamento é na quinta às 16:00 (horário da Argentina).",
       note: "O bônus de boas-vindas conta para o saque, mas não pode ser apostado na roleta.",
     },
