@@ -41,7 +41,6 @@ const CONFETTI = [
   { bx: "-96px", by: "-8px", br: "270deg", color: "#a855f7", delay: "0.03s" },
 ];
 
-// Motor de sonido sintético (Web Audio API): sin archivos externos.
 function useWheelSound() {
   const ctxRef = useRef(null);
   const [muted, setMuted] = useState(false);
@@ -88,12 +87,12 @@ function useWheelSound() {
       const now = ctx.currentTime;
       const notes =
         mult >= 1.5
-          ? [523.25, 659.25, 783.99, 1046.5, 1318.5] // Fanfarria x1.5
+          ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
           : mult > 1
-            ? [523.25, 659.25, 783.99, 1046.5] // Premio x1.1
+            ? [523.25, 659.25, 783.99, 1046.5]
             : mult === 1
-              ? [440, 523.25] // Empate x1.0
-              : [330, 246.94]; // x0.5
+              ? [440, 523.25]
+              : [330, 246.94];
 
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
@@ -254,12 +253,13 @@ export default function MultiplierWheel() {
           {[0, 1, 2, 3].map((i) => (
             <span
               key={i}
-className={h-1.5 flex-1 rounded-full transition-all duration-300 ${ i < girosDisponibles ? "bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 shadow-[0_0_10px_rgba(249,115,22,0.45)]" : "bg-background/70 ring-1 ring-inset ring-white/5" }}
-/>
-))}
-
-<p
-className={mt-1.5 text-[11px] font-medium ${ girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300" }}
+              className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                i < girosDisponibles
+? "bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 shadow-[0_0_10px_rgba(249,115,22,0.45)]"
+: "bg-background/70 ring-1 ring-inset ring-white/5"
+}} /> ))} </div> <p className={mt-1.5 text-[11px] font-medium ${
+girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300"
+}`}
 >
 {girosDisponibles > 0 ? c.progressDone : fill(c.unlockHint, { min: minEncuesta })}
 
