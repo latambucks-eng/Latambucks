@@ -267,21 +267,21 @@ girosDisponibles > 0 ? "text-emerald-400/90" : "text-amber-300"
 <div className="lb-wheel-stage relative mx-auto mt-5 h-72 w-72 sm:h-80 sm:w-80" data-spinning={spinning ? "true" : "false"}>
 
 
-{spinning &&
-SPARKS.map((s) => (
-<span
-key={s.delay}
-className="lb-wheel-spark"
-style={{
-top: s.top,
-bottom: s.bottom,
-left: s.left,
-right: s.right,
-animationDelay: s.delay,
-}}
->
-✦
-
+        {spinning &&
+          SPARKS.map((s) => (
+            <span
+              key={s.delay}
+              className="lb-wheel-spark"
+              style={{
+                top: s.top,
+                bottom: s.bottom,
+                left: s.left,
+                right: s.right,
+                animationDelay: s.delay,
+              }}
+            >
+              ✦
+            </span>
           ))}
 
         {celebrate && (
@@ -301,6 +301,7 @@ animationDelay: s.delay,
           </div>
         )}
       </div>
+
 
       <div className="mt-3 flex justify-center">
         <RuletaComoFunciona
