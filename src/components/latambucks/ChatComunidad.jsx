@@ -398,6 +398,19 @@ export default function ChatComunidad() {
               <span>{error}</span>
             </div>
           )}
+                    {/* Emojis rápidos */}
+          <div className="flex items-center justify-between border-t border-white/5 bg-black/30 px-3 py-1">
+            {["👋", "👍", "🔥", "🚀", "💸", "🙌", "😅", "💪"].map((em) => (
+              <button
+                key={em}
+                type="button"
+                onClick={() => setText((prev) => (prev + em).slice(0, 240))}
+                className="rounded px-1.5 py-0.5 text-sm transition hover:scale-125 hover:bg-white/10"
+              >
+                {em}
+              </button>
+            ))}
+          </div>
 
           <form onSubmit={sendMessage} className="flex items-center gap-2 border-t border-white/10 bg-black/40 p-2.5">
             <input
