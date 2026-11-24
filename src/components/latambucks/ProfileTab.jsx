@@ -8,7 +8,6 @@ import { Mail, MapPin, Shield, Coins, Clock, Hash, Trash2, AlertTriangle, Loader
 import Icon3D from "@/components/latambucks/Icon3D";
 import SoportePanel from "@/components/latambucks/SoportePanel";
 import AvisosReversos from "@/components/latambucks/AvisosReversos";
-import WhatsappChannelCard from "@/components/latambucks/WhatsappChannelCard";
 import FunAvatar from "@/components/latambucks/FunAvatar";
 import AvatarPicker from "@/components/latambucks/AvatarPicker";
 import LatamCountryPicker from "@/components/latambucks/LatamCountryPicker";
@@ -148,8 +147,6 @@ export default function ProfileTab() {
         onSelect={chooseAvatar}
         email={user?.email}
       />
-
-      <WhatsappChannelCard />
 
       <AvisosReversos />
 
