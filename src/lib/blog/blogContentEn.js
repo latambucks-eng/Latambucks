@@ -49,51 +49,56 @@ export const BLOG_ARTICLES_EN = [
 <p>Patterns help, but they are not a magic formula. LatamBucks pays for real completed tasks — surveys, apps, videos and offers from our partners — so understanding the platform's rhythm makes you more efficient, it does not guarantee a fixed income. With that expectation clear, the numbers become much friendlier.</p>
 `,
   },
-  {
+    {
     slug: "cuanto-se-puede-ganar-al-mes",
-    titulo: "How much can you earn per month on LatamBucks? Three profiles, honest numbers",
+    titulo: "How Much Can You Earn per Month on LatamBucks? Three Realistic Tiers, Clear Numbers",
     extracto:
-      "No dream salaries: three real usage rhythms with estimated points, their dollar equivalent and how long each profile takes to reach a first withdrawal.",
-    etiquetas: ["Earnings", "Surveys", "Beginners"],
-    fecha: "2026-11-06",
-    minutos: 7,
+      "Transparent, realistic projection: three remote earning routines combining surveys, microtasks, games, the 3D Wheel, and referrals to cash out every Friday in USD.",
+    etiquetas: ["Earnings", "Surveys", "Microtasks", "Beginners"],
+    fecha: "2026-11-24",
+    minutos: 6,
     autor: "LatamBucks Team",
-    metaTitulo: "How much you earn per month on LatamBucks: three profiles",
+    imagenAlt: "Person using a smartphone at night on a desk with a notebook",
+    metaTitulo: "How Much You Can Earn per Month on LatamBucks: Real Numbers & Friday Payouts",
     metaDescripcion:
-      "From 10 minutes a day to two hours with referrals: how many points you collect per month, what they are worth in dollars, and when the first withdrawal arrives.",
+      "From 15 remote minutes a day to scaling with microtasks and referrals: how many points you can generate per month on LatamBucks and get paid every Friday in USD.",
     contenido: `
-<p class="lb-lead">The most repeated question in comments and on the WhatsApp channel is also the hardest to answer without empty promises: how much do you collect per month? No dream salaries here. Three real usage rhythms, with estimated points, their dollar equivalent and how long each profile takes to reach a first withdrawal.</p>
+<p class="lb-lead">The most common question in our <strong>Community Chat</strong> is straightforward and deserves a clear, transparent projection: how many points and dollars can you actually generate per month on <strong>LatamBucks</strong>? Our ecosystem combines high-paying international surveys, games, verified microtask walls, advertiser campaigns, a 3D Multiplier Wheel, and an active referral program. Here are the realistic scenarios based on your daily routine so you can plan your Friday payouts.</p>
 
-<h2>The two rules that organise everything</h2>
-<p>First: on LatamBucks <strong>1,000 points equal 1 dollar</strong>. Second: the minimum withdrawal depends on your country and method: <strong>3,000 points</strong> (3 dollars) via Binance USDT in most countries, and <strong>5,000 points</strong> (5 dollars) via PayPal or if you are in the United States, Canada or Europe. Everything else follows from those figures and how many real tasks you complete.</p>
+<h2>The fundamentals that make your time profitable on LatamBucks</h2>
+<p><strong>1. Direct conversion with no fine print:</strong> On LatamBucks, <strong>1,000 points equal exactly $1.00 USD</strong>. As soon as you create your account, you receive <strong>500 welcome points ($0.50 USD)</strong> credited instantly to kick off your balance.</p>
+<p><strong>2. Fast weekly cashouts:</strong> You can request your payout starting at just <strong>3,000 points ($3.00 USD) via Binance USDT</strong> in most countries, or from <strong>5,000 points ($5.00 USD) via PayPal</strong> (and in the US, Canada, or Europe). Cutoffs close every Thursday and payments are sent out reliably every Friday.</p>
+<p><strong>3. Multiple earning streams in one dashboard:</strong> If you ever don't qualify for a survey, you have fast-approval microtasks, offers on <strong>BitcoTasks</strong>, games on <strong>TimeWall</strong>, surveys on <strong>CPX Research</strong>, <strong>TheoremReach</strong>, and <strong>RapidoReach</strong>, plus direct advertiser tasks ready 24/7.</p>
 
-<h2>Profile 1 — The curious one: 10 minutes a day</h2>
-<p>Logs in three or four times a week, takes a short survey, watches a video and claims the daily bonus when they remember. They close the month at something like <strong>600 to 1,200 points</strong>, meaning between 0.60 and 1.20 dollars.</p>
-<p>Is it worth it? Yes, to understand how the platform works without investing time. It is not enough to withdraw: at this pace the first payout takes months. This is the profile that gets bored before seeing results, and almost always the problem is frequency, not the app.</p>
+<h2>Level 1 — Remote micro-sessions: 15 minutes a day</h2>
+<p>Ideal for making the most of spare moments from your phone or computer: complete 1 or 2 short surveys on <strong>CPX Research</strong> or <strong>TheoremReach</strong>, knock out a few easy microtasks on <strong>BitcoTasks</strong> or from local advertisers, and use your daily spins on the <strong>3D Wheel</strong> to multiply what you earn. With a steady pace of 350 to 500 points a day, you close the month between <strong>10,500 and 15,000 points ($10.50 to $15.00 USD)</strong>.</p>
+<p><strong>When does your first payout arrive?</strong> Adding your 500-point welcome bonus, <strong>you reach your first $3.00 USD Binance cashout within your first 5 to 7 days</strong>.</p>
 
-<h2>Profile 2 — The steady one: 40 to 60 minutes a day</h2>
-<p>Logs in almost every day, claims the check-in, completes two or three surveys in the evening window and adds a weekend offer. This profile usually closes the month between <strong>6,000 and 10,000 points</strong>: 6 to 10 dollars.</p>
-<p>At that pace the first withdrawal arrives in three or four weeks and then repeats every two or three. It is not money to live on, it is a reasonable pocket income: transport costs, a delivery order, a top-up.</p>
+<h2>Level 2 — Consistent remote routine: 45 to 60 minutes a day</h2>
+<p>Designed for users looking for a predictable weekly side income: combine higher-paying surveys with a completed profile, level up in <strong>TimeWall games and offers</strong> (which never disqualify you), claim your daily check-in, and use your <strong>4 daily spins on the Multiplier Wheel</strong>. This profile generates between <strong>30,000 and 45,000 points per month ($30.00 to $45.00 USD)</strong>.</p>
+<p>At this pace, you can request a <strong>cashout every single week of the month</strong>, turning one free hour a day into a steady stream of digital dollars.</p>
 
-<h2>Profile 3 — The intensive one with referrals: 2 hours and a network</h2>
-<p>Dedicates an hour and a half or two hours a day, has a complete survey profile and, above all, invites people. Here you see <strong>15,000 to 25,000 points</strong> per month (15 to 25 dollars), with far more variation than the other profiles: it depends on what each campaign pays and how far the network advances.</p>
-<p>Mind the obvious: two hours a day is 60 hours a month. That time is worth much more in a formal job. LatamBucks works as a complement for spare moments, not as a salary replacement.</p>
+<h2>Level 3 — Scaling with referrals and community: $75 to $150+ USD/month</h2>
+<p>Users who unlock the platform's full potential don't just complete high-value offers and microtasks—they also share their <strong>referral code</strong> across remote-work communities, social media, and side-hustle groups. By earning recurring commissions from your network's activity, reaching <strong>75,000 to 150,000+ monthly points ($75.00 to $150.00+ USD)</strong> is completely achievable depending on your country and your referrals' consistency.</p>
 
-<h2>What really moves the needle</h2>
+<h2>Have a project, channel, or brand? Join as an Advertiser</h2>
+<p>LatamBucks also works as a micro-marketing platform for creators and businesses: from the <strong>Advertise Here</strong> section, you can launch real campaigns (YouTube subscriptions, social followers, website visits, or proof-verified signups) targeted to an active international community, paying strictly for completed and verified tasks.</p>
+
+<h2>What truly moves the needle</h2>
 <ul>
-<li><strong>Frequency before duration:</strong> five days of ten minutes pay more than one two-hour Sunday.</li>
-<li><strong>Complete survey profile:</strong> when the panel knows your data it sends better paid studies and screens you out less halfway.</li>
-<li><strong>Surveys without abandoning:</strong> leaving a survey half done upsets the provider and costs you access to the best campaigns.</li>
-<li><strong>Active referrals:</strong> they add a percentage of what your invitees earn each month, without you repeating the task.</li>
+<li><strong>Consistency over duration:</strong> fifteen minutes a day beats an isolated weekend marathon.</li>
+<li><strong>Completed survey profile:</strong> when panels know your profile, they send higher-paying studies and disqualify you far less.</li>
+<li><strong>Multiply smartly:</strong> every approved survey unlocks spins on our 3D Wheel to boost your cashout balance.</li>
+<li><strong>Active referrals:</strong> earn ongoing commissions from your invited friends' activity without repeating tasks.</li>
 </ul>
 
-<h2>What no amount of hours will change</h2>
-<p>Your country. Survey supply depends on each panel's local market and that is not fixed with consistency. If your region is slow that week, the offer wall and flash surveys are the best alternative. Using a VPN to "change country" is the fastest route to a block and to losing your accumulated points: do not do it.</p>
+<h2>One key rule to protect your account</h2>
+<p>Survey availability varies by country and each provider's local market. If surveys are slower in your region on a given day, take advantage of TimeWall games, BitcoTasks, and advertiser tasks. <strong>Never use VPNs or proxies to switch countries</strong>: offerwalls detect them automatically and block payouts.</p>
 
-<div class="lb-callout"><strong>Summary in one line</strong><p>Ten minutes a day is enough to try. Forty minutes a day, with habit and patience, turn LatamBucks into a real pocket income every few weeks.</p></div>
+<div class="lb-callout"><strong>In summary</strong><p>LatamBucks is a professional remote micro-earning tool built to monetize your spare time with clear rules, live support in our <strong>Community Chat</strong>, and verified payouts every Friday.</p></div>
 `,
   },
-  {
+
     slug: "rutina-diaria-cinco-minutos",
     titulo: "Five minutes a day: the routine that turns consistency into withdrawals",
     extracto:
