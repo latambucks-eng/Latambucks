@@ -41,8 +41,13 @@ const FLAGS = {
 
 function flagEmoji(code) {
   const c = String(code || "").trim().toUpperCase();
-  return FLAGS[c] || "🌎";
+  if (FLAGS[c]) return FLAGS[c];
+  if (/^[A-Z]{2}$/.test(c)) {
+    return String.fromCodePoint(...[...c].map((ch) => 127397 + ch.charCodeAt(0)));
+  }
+  return "🌎";
 }
+
 
 function validarMensajeLocal(texto) {
   const clean = texto.trim();
