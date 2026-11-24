@@ -299,96 +299,116 @@ export default function ChatComunidad() {
             </div>
           )}
 
-          {/* Lista de mensajes */}{messages.length === 0 && (
+                 {/* Lista de mensajes */}
+          <div ref={listRef} className="flex-1 space-y-2.5 overflow-y-auto p-3 text-xs">
+            {messages.length === 0 && (
+              <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3 text-center text-[11px] text-slate-400">
+                <p>👋 ¡Bienvenido al chat! Compartí qué encuestas o tareas te están pagando mejor hoy.</p>
+                <p className="mt-1 text-[10px] text-slate-500">
+                  (No se permiten correos, teléfonos ni enlaces externos).
+                </p>
+              </div>
+            )}
 
-👋 ¡Bienvenido al chat! Compartí qué encuestas o tareas te están pagando mejor hoy.
+            {messages.map((m) => {
+              const mine = m.usuario_id === user?.id;
+              return (
+                <div
+                  key={m.id}
+                  className={`group rounded-xl border p-2.5 ${
+                    m.es_admin
+                      ? "border-amber-500/40 bg-gradient-to-r from-amber-500/15 to-orange-500/10"
+                      : mine
+                        ? "border-cyan-500/25 bg-cyan-950/25"
+                        : "border-white/5 bg-white/[0.04]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span>{flagEmoji(m.pais)}</span>
+                      <span
+                        className={`text-[11px] font-bold ${
+                          m.es_admin ? "text-amber-300" : "text-slate-200"
+                        }`}
+                      >
+                        {m.alias}
+                      </span>
+                      {m.es_admin && (
+                        <span className="inline-flex items-center gap-0.5 rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-black uppercase text-slate-950">
+                          <ShieldCheck className="h-2.5 w-2.5" /> Admin
+                        </span>
+                      )}
+                    </div>
 
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] text-slate-500">
+                        {new Date(m.created_at).toLocaleTimeString("es", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </span>
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={() => togglePin(m)}
+                          title="Fijar mensaje"
+                          className="rounded p-0.5 text-slate-400 hover:text-amber-300"
+                        >
+                          <Pin className="h-3 w-3" />
+                        </button>
+                      )}
+                      {(isAdmin || mine) && (
+                        <button
+                          type="button"
+                          onClick={() => deleteMsg(m.id)}
+                          title="Eliminar mensaje"
+                          className="rounded p-0.5 text-slate-400 hover:text-rose-400"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <p className="mt-1 break-words text-[12px] leading-relaxed text-slate-100">
+                    {m.mensaje}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
 
+          {/* Alerta de moderación */}
+          {error && (
+            <div className="flex items-center gap-1.5 border-t border-rose-500/30 bg-rose-950/70 px-3 py-1.5 text-[11px] text-rose-200">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+              <span>{error}</span>
+            </div>
+          )}
 
-(No se permiten correos, teléfonos ni enlaces externos).
-
-
-)}
-{messages.map((m) => {
-const mine = m.usuario_id === user?.id;
-return (
-<div
-key={m.id}
-className={group rounded-xl border p-2.5 ${ m.es_admin ? "border-amber-500/40 bg-gradient-to-r from-amber-500/15 to-orange-500/10" : mine ? "border-cyan-500/25 bg-cyan-950/25" : "border-white/5 bg-white/[0.04]" }}
->
-
-
-{flagEmoji(m.pais)}
-<span
-className={text-[11px] font-bold ${ m.es_admin ? "text-amber-300" : "text-slate-200" }}
->
-{m.alias}
-
-{m.es_admin && (
-
- Admin
-
-)}
-{new Date(m.created_at).toLocaleTimeString("es", {
-hour: "2-digit",
-minute: "2-digit",
-})}
-
-{isAdmin && (
-<button
-type="button"
-onClick={() => togglePin(m)}
-title="Fijar mensaje"
-className="rounded p-0.5 text-slate-400 hover:text-amber-300"
->
-
-
-)}
-{(isAdmin || mine) && (
-<button
-type="button"
-onClick={() => deleteMsg(m.id)}
-title="Eliminar mensaje"
-className="rounded p-0.5 text-slate-400 hover:text-rose-400"
->
-
-
-)}
-
-{m.mensaje}
-);
-})}
-{/* Alerta de moderación */}
-{error && (
-
-
-{error}
-
-)}
-{/* Input de envío */}
-
-<input
-type="text"
-value={text}
-maxLength={240}
-onChange={(e) => {
-setText(e.target.value);
-if (error) setError("");
-}}
-placeholder="Preguntá qué tarea paga mejor hoy..."
-className="flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-orange-500/60"
-/>
-<button
-type="submit"
-disabled={sending || !text.trim()}
-aria-label="Enviar mensaje"
-className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 transition hover:brightness-110 disabled:opacity-40"
->
-
-
-
-
-)}
-</>
-);
+          {/* Input de envío */}
+          <form onSubmit={sendMessage} className="flex items-center gap-2 border-t border-white/10 bg-black/40 p-2.5">
+            <input
+              type="text"
+              value={text}
+              maxLength={240}
+              onChange={(e) => {
+                setText(e.target.value);
+                if (error) setError("");
+              }}
+              placeholder="Preguntá qué tarea paga mejor hoy..."
+              className="flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-orange-500/60"
+            />
+            <button
+              type="submit"
+              disabled={sending || !text.trim()}
+              aria-label="Enviar mensaje"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 transition hover:brightness-110 disabled:opacity-40"
+            >
+              <Send className="h-3.5 w-3.5" />
+            </button>
+          </form>
+        </div>
+      )}
+    </>
+  );
 }
