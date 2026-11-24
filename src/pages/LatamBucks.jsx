@@ -15,6 +15,7 @@ import AnunciantePanel from "@/components/latambucks/AnunciantePanel";
 import PaymentStatusToast from "@/components/latambucks/PaymentStatusToast";
 import AvisoBanner from "@/components/latambucks/AvisoBanner";
 import SiteFooter from "@/components/latambucks/SiteFooter";
+import ChatComunidad from "@/components/latambucks/ChatComunidad";
 import GanadoresSlider from "@/components/latambucks/GanadoresSlider";
 import CookieConsentBanner from "@/components/latambucks/CookieConsentBanner";
 import GuiaInteractiva from "@/components/latambucks/GuiaInteractiva";
