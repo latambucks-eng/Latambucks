@@ -161,6 +161,7 @@ function Shell() {
       <GuiaInteractiva open={guideOpen} onClose={() => setGuideOpen(false)} />
       <PaymentStatusToast />
       {/* Aviso de consentimiento de cookies — simple y no intrusivo */}
+      <ChatComunidad />
       <CookieConsentBanner />
     </div>
   );
