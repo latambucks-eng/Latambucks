@@ -98,7 +98,7 @@ export const BLOG_ARTICLES_EN = [
 <div class="lb-callout"><strong>In summary</strong><p>LatamBucks is a professional remote micro-earning tool built to monetize your spare time with clear rules, live support in our <strong>Community Chat</strong>, and verified payouts every Friday.</p></div>
 `,
   },
-
+   {
     slug: "rutina-diaria-cinco-minutos",
     titulo: "Five minutes a day: the routine that turns consistency into withdrawals",
     extracto:
