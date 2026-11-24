@@ -66,6 +66,7 @@ export default function ChatComunidad() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [payouts, setPayouts] = useState([]);
+  const [payoutIndex, setPayoutIndex] = useState(0);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -214,6 +215,15 @@ export default function ChatComunidad() {
   };
 
   const pinnedMsg = [...messages].reverse().find((m) => m.fijado);
+    useEffect(() => {
+    if (payouts.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setPayoutIndex((prev) => (prev + 1) % payouts.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [payouts.length]);
+
+  const currentPayout = payouts.length > 0 ? payouts[payoutIndex % payouts.length] : null;
 
    return (
     <>
@@ -255,33 +265,29 @@ export default function ChatComunidad() {
               <X className="h-4 w-4" />
             </button>
           </div>
-
-          <div className="border-b border-emerald-500/20 bg-emerald-950/35 px-3 py-1.5">
-            <div className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[11px] scrollbar-none">
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                <DollarSign className="h-3 w-3" /> Pagos en vivo
-              </span>
-              {payouts.length > 0 ? (
-                payouts.map((p) => (
-                  <span
-                    key={p.id}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/5 bg-black/30 px-2 py-0.5 text-[10px] text-slate-200"
-                  >
-                    <span>{flagEmoji(p.pais)}</span>
-                    <strong className="font-semibold text-white">{p.alias}</strong>
-                    <span className="font-mono font-bold text-emerald-400">
-                      ${Number(p.usd).toFixed(2)}
-                    </span>
-                    <span className="text-slate-400">({p.metodo})</span>
-                  </span>
-                ))
-              ) : (
-                <span className="text-[10px] text-slate-400">
-                  Pagos verificados todos los viernes · Binance y PayPal
+          <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 bg-emerald-950/35 px-3 py-1.5 text-[11px]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+              <DollarSign className="h-3 w-3" /> Pagos en vivo
+            </span>
+            {currentPayout ? (
+              <div
+                key={currentPayout.id}
+                className="flex min-w-0 flex-1 items-center justify-end gap-1.5 truncate text-[11px] text-slate-200 transition-all duration-300"
+              >
+                <span>{flagEmoji(currentPayout.pais)}</span>
+                <strong className="truncate font-semibold text-white">{currentPayout.alias}</strong>
+                <span className="shrink-0 font-mono font-bold text-emerald-400">
+                  +${Number(currentPayout.usd).toFixed(2)}
                 </span>
-              )}
-            </div>
+                <span className="shrink-0 text-[10px] text-slate-400">({currentPayout.metodo})</span>
+              </div>
+            ) : (
+              <span className="truncate text-[10px] text-slate-400">
+                Pagos todos los viernes · Binance y PayPal
+              </span>
+            )}
           </div>
+
 
           {pinnedMsg && (
             <div className="flex items-start justify-between gap-2 border-b border-amber-500/30 bg-amber-500/15 px-3 py-2 text-[11px] text-amber-100">
