@@ -215,7 +215,7 @@ export default function ChatComunidad() {
 
   const pinnedMsg = [...messages].reverse().find((m) => m.fijado);
 
-  return (
+   return (
     <>
       {!open && (
         <button
@@ -290,8 +290,9 @@ export default function ChatComunidad() {
                 <p className="leading-snug">
                   <strong className="text-amber-300">Aviso: </strong>
                   {pinnedMsg.mensaje}
-                </p> 
-                              {isAdmin && (
+                </p>
+              </div>
+              {isAdmin && (
                 <button
                   type="button"
                   onClick={() => togglePin(pinnedMsg)}
