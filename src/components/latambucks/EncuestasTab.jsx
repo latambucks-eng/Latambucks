@@ -48,9 +48,10 @@ function openTimeWallOfferwall(user) {
 
 function openBitcoTasksOfferwall(user) {
   if (!user?.id) return;
-  const url = `https://bitcotasks.com{BITCOTASKS_API_KEY}/${encodeURIComponent(user.id)}`;
+  const url = "https://bitcotasks.com" + BITCOTASKS_API_KEY + "/" + encodeURIComponent(user.id);
   window.open(url, "_blank", "noopener,noreferrer");
 }
+
 
 export default function EncuestasTab() {
   const { t } = useI18n();
