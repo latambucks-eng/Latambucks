@@ -17,6 +17,7 @@ const TABS = [
   { id: "retiros", path: "/retiros", labelKey: "nav.retiros", icon: "wallet" },
   { id: "timewall", path: "/timewall", labelKey: "nav.ofertas", icon: "flame" },
   { id: "tareas-anunciantes", path: "/tareas-anunciantes", labelKey: "nav.tareas", icon: "history" },
+  { id: "cupones", path: "/cupones", label: "🎁 Cupones", icon: "flame" },
   { id: "perfil", path: "/perfil", labelKey: "nav.perfil", icon: "user" },
   { id: "anunciante", path: "/anunciante", labelKey: "nav.anunciante", icon: "megaphone" },
   { id: "admin", path: "/admin", labelKey: "nav.admin", icon: "shield" },
@@ -61,7 +62,7 @@ function NavItems({ tabs, onEncuestas, onNavigate }) {
   const { t } = useI18n();
   return (
     <nav className="flex flex-col gap-1.5">
-      {tabs.map(({ id, path, labelKey, icon }) => (
+     {tabs.map(({ id, path, label, labelKey, icon }) => (
         <NavLink
           key={id}
           to={path}
@@ -99,7 +100,7 @@ function NavItems({ tabs, onEncuestas, onNavigate }) {
                       : "text-muted-foreground group-hover:text-foreground"
                   }`}
                 >
-                  {t(labelKey)}
+                  {label || t(labelKey)}
                 </span>
               </>
             );
