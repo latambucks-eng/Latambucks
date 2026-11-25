@@ -18,9 +18,14 @@ import Icon3D from "@/components/latambucks/Icon3D";
 // Logo de TheoremReach recortado a su contenido real (el original era un PNG
 // cuadrado con mucho margen en blanco, por eso se veía más chico y borroso).
 import THEOREMREACH_LOGO_URL from "@/assets/theoremreach-logo.png";
+import TIMEWALL_LOGO_URL from "@/assets/external/timewall-icon.png";
 
-const TIMEWALL_LOGO_URL = "https://timebucks.com";
-const BITCOTASKS_LOGO_URL = "https://bitcotasks.com";
+const BITCOTASKS_LOGO_URL =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://w3.org" viewBox="0 0 220 56"><rect width="220" height="56" rx="10" fill="#ffffff"/><circle cx="32" cy="28" r="16" fill="#f59e0b"/><text x="32" y="34" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#ffffff" text-anchor="middle">₿</text><text x="58" y="34" font-family="Arial,sans-serif" font-weight="800" font-size="21" fill="#0f172a">Bitco<tspan fill="#f59e0b">Tasks</tspan></text></svg>'
+  );
+
 const BITCOTASKS_API_KEY = "uvbyuiaiik5hs28nrv693loh5p1d68";
 
 // ===== TimeWall: dos placements independientes que coexisten =====
