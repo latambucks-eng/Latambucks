@@ -68,6 +68,7 @@ const AppRoutes = () => {
         <Route path="/tareas-anunciantes" element={null} />
         <Route path="/encuestas" element={null} />
         <Route path="/timewall" element={null} />
+        <Route path="/cupones" element={null} />
         <Route path="/retiros" element={null} />
         <Route path="/referidos" element={null} />
         <Route path="/perfil" element={null} />
