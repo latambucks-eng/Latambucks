@@ -37,13 +37,13 @@ const TIMEWALL_ROUTERS_OID = "75b45410b3dc9d2b";
 // Muro tradicional: usa el parámetro userID para que coexistir con el backend
 // timewall-postback sin pisar el router (mismo idioma de variables).
 function buildTimeWallOfferwallUrl(userId) {
-  return `https://timewall.io{TIMEWALL_OFFERWALL_OID}&userID=${encodeURIComponent(userId)}`;
+  return "https://timewall.io" + TIMEWALL_OFFERWALL_OID + "&userID=" + encodeURIComponent(userId);
 }
 
 // Router (encuestas flash): inyecta el UUID en userID para que el postback lo
 // devuelva intacto como {userID}, el parámetro estricto de timewall-postback.
 function buildTimeWallRoutersUrl(userId) {
-  return `https://timewall.io{TIMEWALL_ROUTERS_OID}&userID=${encodeURIComponent(userId)}`;
+  return "https://timewall.io" + TIMEWALL_ROUTERS_OID + "&userID=" + encodeURIComponent(userId);
 }
 
 function openTimeWallOfferwall(user) {
