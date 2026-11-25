@@ -7,28 +7,13 @@ import THEOREMREACH_LOGO_URL from "@/assets/theoremreach-logo.png";
 
 import TIMEWALL_LOGO_URL from "@/assets/external/timewall-icon.png";
 
-const BITCOTASKS_LOGO_URL = "https://bitcotasks.com";
-
 // Tarjeta de encuesta — mismo formato para todos los proveedores:
 // puntos + duración + valoración a la izquierda, logo y botón verde a la derecha.
 export default function SurveyCard({ survey, featured, onOpen }) {
   const isCpx = survey.provider === "cpx_research";
   const isTimeWall = survey.provider === "timewall";
-  const isBitcoTasks = survey.provider === "bitcotasks";
-  const logo = isCpx
-    ? CPX_LOGO_URL
-    : isTimeWall
-      ? TIMEWALL_LOGO_URL
-      : isBitcoTasks
-        ? BITCOTASKS_LOGO_URL
-        : THEOREMREACH_LOGO_URL;
-  const providerName = isCpx
-    ? "CPX Research"
-    : isTimeWall
-      ? "TimeWall"
-      : isBitcoTasks
-        ? "BitcoTasks"
-        : "TheoremReach";
+  const logo = isCpx ? CPX_LOGO_URL : isTimeWall ? TIMEWALL_LOGO_URL : THEOREMREACH_LOGO_URL;
+  const providerName = isCpx ? "CPX Research" : isTimeWall ? "TimeWall" : "TheoremReach";
   const minutes = survey.estimatedTime || survey.loiMinutes;
 
   return (
@@ -63,7 +48,7 @@ export default function SurveyCard({ survey, featured, onOpen }) {
           {minutes ? `${minutes} min` : "—"}
         </div>
         <div className="flex items-center gap-0.5" aria-hidden="true">
-          {Array.from({ length: 5 }).map((_, i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} className="h-3 w-3 fill-white text-white" />
           ))}
         </div>
