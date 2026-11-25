@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n/LanguageContext";
 
 const LABELS = {
   es: {
@@ -51,7 +52,8 @@ const LABELS = {
   },
 };
 
-export default function CuponesCatalogo({ countryCode = "", lang = "es" }) {
+export default function CuponesCatalogo({ countryCode = "" }) {
+  const { lang } = useI18n();
   const t = LABELS[lang] || LABELS.es;
   const [coupons, setCoupons] = useState([]);
   const [loading, setLoading] = useState(true);
