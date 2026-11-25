@@ -7,7 +7,6 @@ import MultiplicarTab from "@/components/latambucks/MultiplicarTab";
 import TareasAnunciantesTab from "@/components/latambucks/TareasAnunciantesTab";
 import EncuestasTab from "@/components/latambucks/EncuestasTab";
 import TimeWallTab from "@/components/latambucks/TimeWallTab";
-import TimeWallTab from "@/components/latambucks/TimeWallTab";
 import CuponesCatalogo from "@/components/latambucks/CuponesCatalogo";
 import WithdrawalsTab from "@/components/latambucks/WithdrawalsTab";
 import ReferidosTab from "@/components/latambucks/ReferidosTab";
