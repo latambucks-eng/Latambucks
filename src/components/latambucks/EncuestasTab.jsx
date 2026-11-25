@@ -37,12 +37,6 @@ const TIMEWALL_ROUTERS_OID = "75b45410b3dc9d2b";
 // Muro tradicional: usa el parámetro userID para que coexistir con el backend
 // timewall-postback sin pisar el router (mismo idioma de variables).
 function buildTimeWallOfferwallUrl(userId) {
-  return "https://timewall.io" + TIMEWALL_OFFERWALL_OID + "&userID=" + encodeURIComponent(userId);
-}
-
-// Muro tradicional: usa el parámetro userID para que coexistir con el backend
-// timewall-postback sin pisar el router (mismo idioma de variables).
-function buildTimeWallOfferwallUrl(userId) {
   const path = ["users", "login"].join("/");
   return "https://timewall.io" + path + "?oid=" + TIMEWALL_OFFERWALL_OID + "&userID=" + encodeURIComponent(userId);
 }
@@ -64,6 +58,7 @@ function openBitcoTasksOfferwall(user) {
   const url = "https://bitcotasks.com" + "offerwall/" + BITCOTASKS_API_KEY + "/" + encodeURIComponent(user.id);
   window.open(url, "_blank", "noopener,noreferrer");
 }
+
 
 export default function EncuestasTab() {
   const { t } = useI18n();
