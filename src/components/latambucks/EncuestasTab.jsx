@@ -19,12 +19,9 @@ import Icon3D from "@/components/latambucks/Icon3D";
 // cuadrado con mucho margen en blanco, por eso se veía más chico y borroso).
 import THEOREMREACH_LOGO_URL from "@/assets/theoremreach-logo.png";
 
-
-const TIMEWALL_LOGO_URL = "https://images.timebucks.com/TimewallImages/icon.png";
-
-// RapidoReach no expone una API de encuestas individuales: es un muro embebido
-// (iframe). En la pestaña Encuestas se muestra como sección dedicada con su
-// iframe, igual que TimeWall tiene su sección propia.
+const TIMEWALL_LOGO_URL = "https://timebucks.com";
+const BITCOTASKS_LOGO_URL = "https://bitcotasks.com";
+const BITCOTASKS_API_KEY = "uvbyuiaiik5hs28nrv693loh5p1d68";
 
 // ===== TimeWall: dos placements independientes que coexisten =====
 // OID del muro tradicional de ofertas completo (iFrame/Tareas) — el histórico.
@@ -35,18 +32,24 @@ const TIMEWALL_ROUTERS_OID = "75b45410b3dc9d2b";
 // Muro tradicional: usa el parámetro userID para que coexistir con el backend
 // timewall-postback sin pisar el router (mismo idioma de variables).
 function buildTimeWallOfferwallUrl(userId) {
-  return `https://timewall.io/users/login?oid=${TIMEWALL_OFFERWALL_OID}&userID=${encodeURIComponent(userId)}`;
+  return `https://timewall.io{TIMEWALL_OFFERWALL_OID}&userID=${encodeURIComponent(userId)}`;
 }
 
 // Router (encuestas flash): inyecta el UUID en userID para que el postback lo
 // devuelva intacto como {userID}, el parámetro estricto de timewall-postback.
 function buildTimeWallRoutersUrl(userId) {
-  return `https://timewall.io/users/login?oid=${TIMEWALL_ROUTERS_OID}&userID=${encodeURIComponent(userId)}`;
+  return `https://timewall.io{TIMEWALL_ROUTERS_OID}&userID=${encodeURIComponent(userId)}`;
 }
 
 function openTimeWallOfferwall(user) {
   if (!user?.id) return;
   window.open(buildTimeWallOfferwallUrl(user.id), "_blank", "noopener,noreferrer");
+}
+
+function openBitcoTasksOfferwall(user) {
+  if (!user?.id) return;
+  const url = `https://bitcotasks.com{BITCOTASKS_API_KEY}/${encodeURIComponent(user.id)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 export default function EncuestasTab() {
@@ -57,7 +60,7 @@ export default function EncuestasTab() {
   const [surveys, setSurveys] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [providerStatus, setProviderStatus] = useState({ cpx: false, tr: false });
+  const [providerStatus, setProviderStatus] = useState({ cpx: false, tr: false, bt: false });
   const [twSurveys, setTwSurveys] = useState([]);
   const [twLoading, setTwLoading] = useState(false);
   const [twError, setTwError] = useState(null);
@@ -73,21 +76,16 @@ export default function EncuestasTab() {
         setProviderStatus({
           cpx: data.cpxAvailable || false,
           tr: data.trAvailable || false,
+          bt: data.btAvailable || false,
         });
-        // No mostrar errores de proveedores individuales como cartel rojo.
-        // Si no hay encuestas, se muestra el estado vacío amigable.
       } else {
-        // 401 (token expirado) u otros errores: mostrar estado vacío amigable
-        // en lugar del cartel rojo de error, per preferencia del usuario.
         setSurveys([]);
-        setProviderStatus({ cpx: false, tr: false });
+        setProviderStatus({ cpx: false, tr: false, bt: false });
         setError("");
       }
     } catch (e) {
-      // Token expirado (401 Unauthorized) u otro error de red: mostrar estado
-      // vacío amigable en lugar del cartel rojo de error.
       setSurveys([]);
-      setProviderStatus({ cpx: false, tr: false });
+      setProviderStatus({ cpx: false, tr: false, bt: false });
       setError("");
     } finally {
       setLoading(false);
@@ -98,8 +96,6 @@ export default function EncuestasTab() {
     fetchSurveys();
   }, [fetchSurveys]);
 
-  // Encuestas de TimeWall (Survey API oficial) — cargadas en paralelo y
-  // mostradas en una sección dedicada, con sus puntos sumados al total en vivo.
   useEffect(() => {
     if (!token || !user?.id) return;
     setTwLoading(true);
@@ -112,15 +108,13 @@ export default function EncuestasTab() {
       .finally(() => setTwLoading(false));
   }, [token, user?.id]);
 
-  // Router global de TimeWall (Survey API / Routers) — siempre visible en el
-  // feed, inyectado fijo junto a las encuestas individuales de la API.
   const timeWallRouterCard = {
     id: "timewall-router-featured",
     provider: "timewall",
-    rewardPoints: 500, // Puntos estimados configurados en la tasa
-    estimatedTime: 5,  // Minutos estimados base
+    rewardPoints: 500,
+    estimatedTime: 5,
     title: t("ec.twExpress"),
-    href: buildTimeWallRoutersUrl(user?.id), // Usa la URL del Router programada
+    href: buildTimeWallRoutersUrl(user?.id),
   };
 
   const filtered =
@@ -135,13 +129,12 @@ export default function EncuestasTab() {
   const availableCount = surveys.length + twSurveys.length;
 
   const openSurvey = (survey) => {
-    // Si la encuesta tiene un href directo (de la API), abrirlo
     if (survey.href) {
       window.open(survey.href, "_blank");
       return;
     }
-    // Fallback: abrir el offer wall del proveedor
     if (survey.provider === "cpx_research") openCpxOfferWall(user, token);
+    else if (survey.provider === "bitcotasks") openBitcoTasksOfferwall(user);
     else openTheoremReachOfferWall(user, token);
   };
 
@@ -149,6 +142,7 @@ export default function EncuestasTab() {
     if (providerKey === "cpx") openCpxOfferWall(user, token);
     else if (providerKey === "timewall") openTimeWallOfferwall(user);
     else if (providerKey === "rapidoreach") openRapidoReachOfferWall(token);
+    else if (providerKey === "bitcotasks") openBitcoTasksOfferwall(user);
     else openTheoremReachOfferWall(user, token);
   };
 
@@ -205,7 +199,8 @@ export default function EncuestasTab() {
         )}
       </header>
 
-      {/* Filtro por proveedor: debajo del encabezado, a todo el ancho */}
+
+            {/* Filtro por proveedor: debajo del encabezado, a todo el ancho */}
       <SurveyFilterBar value={providerFilter} onChange={setProviderFilter} />
 
       {/* Dos columnas: muros de ofertas (izquierda) y encuestas (derecha) */}
@@ -245,21 +240,21 @@ export default function EncuestasTab() {
                 available
                 onClick={() => openProviderWall("rapidoreach")}
               />
+              <ProviderButton
+                label="BitcoTasks"
+                sublabel={t("ec.openWall")}
+                logo={BITCOTASKS_LOGO_URL}
+                available={providerStatus.bt}
+                onClick={() => openProviderWall("bitcotasks")}
+              />
             </div>
           </section>
-
         </div>
 
         {/* ===== Columna derecha: encuestas individuales ===== */}
         <div className="space-y-3">
-          {/* RapidoReach no tiene API de encuestas individuales: cuando el filtro
-              es RapidoReach se ofrece el acceso al muro acá, en la columna de
-              resultados. En la vista general no se repite la tarjeta porque el
-              botón del logo ya lo abre arriba. */}
           {providerFilter === "rapidoreach" && <RapidoReachOfferWall />}
 
-          {/* Encabezado del proveedor elegido en el filtro, mismo formato que
-              la sección de TimeWall. */}
           {providerFilter === "cpx_research" && (
             <ProviderHeader
               logo={CPX_LOGO_URL}
@@ -274,14 +269,18 @@ export default function EncuestasTab() {
               subtitle={t("tr.surveys.sub")}
             />
           )}
+          {providerFilter === "bitcotasks" && (
+            <ProviderHeader
+              logo={BITCOTASKS_LOGO_URL}
+              title="Encuestas BitcoTasks"
+              subtitle="Encuestas y microtareas instantáneas"
+            />
+          )}
 
-          {/* Encuestas TimeWall — se muestran en la columna lateral, apiladas
-              con el resto de encuestas. Se respeta el filtro de proveedor. */}
           {(providerFilter === "all" || providerFilter === "timewall") && (
             <TimeWallSurveysSection surveys={twSurveys} loading={twLoading} error={twError} />
           )}
 
-          {/* Loading state */}
           {loading && (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card py-12">
               <Loader2 className="h-8 w-8 animate-spin text-orange-400" />
@@ -291,7 +290,6 @@ export default function EncuestasTab() {
             </div>
           )}
 
-          {/* Error state */}
           {!loading && error && (
             <div className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
@@ -308,7 +306,6 @@ export default function EncuestasTab() {
             </div>
           )}
 
-          {/* Empty state — global (no filter) */}
           {!loading && !error && surveys.length === 0 && providerFilter === "all" && (
             <div className="rounded-2xl border border-border bg-card p-6 text-center">
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/15">
@@ -331,43 +328,81 @@ export default function EncuestasTab() {
                 >
                   {t("ec.open", { provider: "TheoremReach" })} <ExternalLink className="h-3.5 w-3.5" />
                 </button>
+                <button
+                  onClick={() => openProviderWall("bitcotasks")}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 py-2.5 text-sm font-medium text-slate-950 transition hover:bg-amber-400"
+                >
+                  {t("ec.open", { provider: "BitcoTasks" })} <ExternalLink className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
           )}
 
-          {/* Empty state — filtered by specific provider with no surveys */}
           {!loading && !error && filtered.length === 0 && providerFilter !== "all" && providerFilter !== "rapidoreach" && (
             <div className="rounded-2xl border border-border bg-card p-6 text-center">
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-3 shadow-lg ring-1 ring-white/10">
                 <img
-                  src={providerFilter === "cpx_research" ? CPX_LOGO_URL : THEOREMREACH_LOGO_URL}
-                  alt={providerFilter === "cpx_research" ? "CPX Research" : "TheoremReach"}
+                  src={
+                    providerFilter === "cpx_research"
+                      ? CPX_LOGO_URL
+                      : providerFilter === "bitcotasks"
+                        ? BITCOTASKS_LOGO_URL
+                        : THEOREMREACH_LOGO_URL
+                  }
+                  alt={
+                    providerFilter === "cpx_research"
+                      ? "CPX Research"
+                      : providerFilter === "bitcotasks"
+                        ? "BitcoTasks"
+                        : "TheoremReach"
+                  }
                   className="h-full w-full object-contain"
                 />
               </div>
               <p className="text-sm font-medium text-foreground">
-                {t("ec.noneOf", { provider: providerFilter === "cpx_research" ? "CPX Research" : "TheoremReach" })}
+                {t("ec.noneOf", {
+                  provider:
+                    providerFilter === "cpx_research"
+                      ? "CPX Research"
+                      : providerFilter === "bitcotasks"
+                        ? "BitcoTasks"
+                        : "TheoremReach",
+                })}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t("ec.noneOfSub")}
               </p>
               <button
                 onClick={() =>
-                  openProviderWall(providerFilter === "cpx_research" ? "cpx" : "theoremreach")
+                  openProviderWall(
+                    providerFilter === "cpx_research"
+                      ? "cpx"
+                      : providerFilter === "bitcotasks"
+                        ? "bitcotasks"
+                        : "theoremreach"
+                  )
                 }
                 className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition ${
                   providerFilter === "cpx_research"
                     ? "bg-orange-500 text-orange-950 hover:bg-orange-400"
-                    : "bg-violet-500 text-white hover:bg-violet-400"
+                    : providerFilter === "bitcotasks"
+                      ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
+                      : "bg-violet-500 text-white hover:bg-violet-400"
                 }`}
               >
-                {t("ec.open", { provider: providerFilter === "cpx_research" ? "CPX Research" : "TheoremReach" })}
+                {t("ec.open", {
+                  provider:
+                    providerFilter === "cpx_research"
+                      ? "CPX Research"
+                      : providerFilter === "bitcotasks"
+                        ? "BitcoTasks"
+                        : "TheoremReach",
+                })}
                 <ExternalLink className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {/* Survey cards — pila vertical */}
           {!loading && !error && filtered.length > 0 && (
             <div className="flex flex-col gap-2.5">
               {filtered.map((survey, idx) => (
@@ -389,8 +424,7 @@ export default function EncuestasTab() {
     </div>
   );
 }
-
-// Tarjeta blanca del muro de ofertas — logo centrado, igual para los 4 proveedores.
+// Tarjeta blanca del muro de ofertas — logo centrado, igual para todos los proveedores.
 function ProviderButton({ label, sublabel, logo, available, onClick }) {
   return (
     <button
@@ -412,3 +446,4 @@ function ProviderButton({ label, sublabel, logo, available, onClick }) {
     </button>
   );
 }
+
