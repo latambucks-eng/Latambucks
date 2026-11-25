@@ -59,7 +59,7 @@ function GuideButton({ onClick }) {
 }
 
 function NavItems({ tabs, onEncuestas, onNavigate }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <nav className="flex flex-col gap-1.5">
      {tabs.map(({ id, path, label, labelKey, icon }) => (
