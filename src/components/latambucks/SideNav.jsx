@@ -25,7 +25,7 @@ const TABS = [
 
 function LogoutButton({ onDone }) {
   const { logout } = useLatamBucks();
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   return (
     <button
       onClick={() => { logout(); onDone?.(); }}
@@ -62,7 +62,7 @@ function NavItems({ tabs, onEncuestas, onNavigate }) {
   const { t, lang } = useI18n();
   return (
     <nav className="flex flex-col gap-1.5">
-     {tabs.map(({ id, path, label, labelKey, icon }) => (
+      {tabs.map(({ id, path, label, labelKey, icon }) => (
         <NavLink
           key={id}
           to={path}
@@ -100,15 +100,14 @@ function NavItems({ tabs, onEncuestas, onNavigate }) {
                       : "text-muted-foreground group-hover:text-foreground"
                   }`}
                 >
-                  {label || t(labelKey)} 
                   {id === "cupones"
-                 ? lang === "en"
-               ? "🎁 Coupons"
-             : lang === "pt"
-           ? "🎁 Cupons"
-         : "🎁 Cupones"
-        : label || t(labelKey)}   
-                   </span>
+                    ? lang === "en"
+                      ? "🎁 Coupons"
+                      : lang === "pt"
+                      ? "🎁 Cupons"
+                      : "🎁 Cupones"
+                    : label || t(labelKey)}
+                </span>
               </>
             );
           }}
@@ -187,6 +186,5 @@ export default function SideNav({ isAdmin, isAnunciante, isOpen, onClose, onOpen
       )}
     </>
   );
-}    
+}
 
-             
