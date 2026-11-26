@@ -168,69 +168,111 @@ export default function CuponesCatalogo({ countryCode = "" }) {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {visibleCoupons.map((coupon) => (
-              <div
-                key={coupon.id}
-                className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-950/80 p-4 hover:border-amber-500/40 transition"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    {coupon.merchantLogo ? (
-                      <img
-                        src={coupon.merchantLogo}
-                        alt={coupon.merchantName}
-                        className="w-10 h-10 rounded-lg object-contain bg-white p-1"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">
-                        {coupon.merchantName?.slice(0, 2).toUpperCase()}
+                       {visibleCoupons.map((coupon) => {
+              const displayBrand =
+                coupon.merchantName && coupon.merchantName !== "Tienda Oficial"
+                  ? coupon.merchantName
+                  : (coupon.title?.split(/[\s:-]+/)[0] || "Tienda Oficial");
+
+              return (
+                <div
+                  key={coupon.id}
+                  className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-950/80 p-4 hover:border-amber-500/40 transition"
+                >
+                  <div>
+                    <div className="flex items-center gap-3 mb-2.5">
+                      <StoreLogo logo={coupon.merchantLogo} name={displayBrand} />
+                      <div>
+                        <span className="text-xs font-semibold text-amber-400">
+                          {displayBrand}
+                        </span>
+                        <h3 className="text-sm font-bold text-white leading-snug line-clamp-2">
+                          {coupon.title}
+                        </h3>
                       </div>
-                    )}
-                    <div>
-                      <span className="text-xs font-semibold text-amber-400">
-                        {coupon.merchantName}
-                      </span>
-                      <h3 className="text-sm font-bold text-white leading-snug line-clamp-2">
-                        {coupon.title}
-                      </h3>
                     </div>
+
+                    {coupon.description && (
+                      <p className="text-xs text-zinc-400 line-clamp-2 mb-3">
+                        {coupon.description.replace(/Excluded countries:[\s\S]*/i, "").trim()}
+                      </p>
+                    )}
                   </div>
 
-                  {coupon.description && (
-                    <p className="text-xs text-zinc-400 line-clamp-2 mb-3">{coupon.description}</p>
-                  )}
-                </div>
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-zinc-800/80">
+                    {coupon.code ? (
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(coupon.id, coupon.code)}
+                        className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-dashed border-amber-500/60 text-amber-300 text-xs font-mono font-semibold hover:bg-amber-500/10 transition"
+                      >
+                        {copiedId === coupon.id ? t.copied : `${coupon.code} · ${t.copyCode}`}
+                      </button>
+                    ) : (
+                      <span className="text-xs text-zinc-500">{t.noCodeNeeded}</span>
+                    )}
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-zinc-800/80">
-                  {coupon.code ? (
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(coupon.id, coupon.code)}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-dashed border-amber-500/60 text-amber-300 text-xs font-mono font-semibold hover:bg-amber-500/10 transition"
-                    >
-                      {copiedId === coupon.id ? t.copied : `${coupon.code} · ${t.copyCode}`}
-                    </button>
-                  ) : (
-                    <span className="text-xs text-zinc-500">{t.noCodeNeeded}</span>
-                  )}
-
-                  {coupon.trackingLink && (
-                    <a
-                      href={coupon.trackingLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition shrink-0"
-                    >
-                      {t.goStore}
-                    </a>
-                  )}
+                    {coupon.trackingLink && (
+                      <a
+                        href={coupon.trackingLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition shrink-0"
+                      >
+                        {t.goStore}
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+function StoreLogo({ logo, name }) {
+  const getFallback = (brand) => {
+    const clean = (brand || "")
+      .toLowerCase()
+      .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa)$/i, "")
+      .replace(/[^a-z0-9]/g, "");
+    return clean && clean !== "tiendaoficial"
+      ? `https://google.com{clean}.com&sz=128`
+      : "";
+  };
+
+  const [imgSrc, setImgSrc] = useState(() => {
+    if (!logo || logo.includes("aliitems.com") || !logo.startsWith("http")) {
+      return getFallback(name);
+    }
+    return logo;
+  });
+
+  if (!imgSrc) {
+    return (
+      <div className="w-10 h-10 shrink-0 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">
+        {(name || "TI").slice(0, 2).toUpperCase()}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={imgSrc}
+      alt={name}
+      className="w-10 h-10 shrink-0 rounded-lg object-contain bg-white p-1"
+      loading="lazy"
+      onError={() => {
+        const fallback = getFallback(name);
+        if (fallback && imgSrc !== fallback) {
+          setImgSrc(fallback);
+        } else {
+          setImgSrc("");
+        }
+      }}
+    />
   );
 }
