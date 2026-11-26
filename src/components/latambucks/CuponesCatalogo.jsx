@@ -234,31 +234,28 @@ export default function CuponesCatalogo({ countryCode = "" }) {
 }
 
 function StoreLogo({ logo, name }) {
-  const getCleanDomain = (brand) => {
-    const clean = (brand || "")
-      .toLowerCase()
-      .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
-      .replace(/[^a-z0-9]/g, "");
-    return clean && clean !== "tiendaoficial" ? `${clean}.com` : "";
-  };
+  const clean = (name || "")
+    .toLowerCase()
+    .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
+    .replace(/[^a-z0-9]/g, "");
 
-  const domain = getCleanDomain(name);
+  const domain = clean && clean !== "tiendaoficial" ? clean + ".com" : "";
+
   const gstaticLogo = domain
-    ? `https://gstatic.com{domain}&size=128`
+    ? "https://gstatic.com" +
+      domain +
+      "&size=128"
     : "";
-  const ddgLogo = domain ? `https://duckduckgo.com{domain}.ico` : "";
+
+  const ddgLogo = domain ? "https://duckduckgo.com" + domain + ".ico" : "";
 
   const [imgSrc, setImgSrc] = useState(() => {
-    const isGenericOrBroken =
+    const isBroken =
       !logo ||
       logo.includes("aliitems.com") ||
       logo.includes("://google.com") ||
       !logo.startsWith("http");
-
-    if (isGenericOrBroken) {
-      return gstaticLogo || ddgLogo;
-    }
-    return logo;
+    return isBroken ? gstaticLogo || ddgLogo : logo;
   });
 
   if (!imgSrc) {
