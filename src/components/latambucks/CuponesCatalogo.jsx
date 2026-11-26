@@ -243,12 +243,12 @@ export default function CuponesCatalogo({ countryCode = "" }) {
 function StoreLogo({ logo, name }) {
   const [step, setStep] = useState(0);
 
-  const rawLower = (name || "")
-    .toLowerCase()
+  const cleanLabel = (name || "Tienda Oficial")
     .replace(/\s*\[[^\]]+\]\s*/g, "")
     .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
     .trim();
 
+  const rawLower = cleanLabel.toLowerCase();
   const hasTld = /^[a-z0-9-]+\.(com|net|org|io|co|host|shop|store|app|es|ar|mx|br)$/i.test(rawLower);
   const clean = rawLower.replace(/[^a-z0-9]/g, "");
   const domain = hasTld ? rawLower : clean && clean !== "tiendaoficial" ? `${clean}.com` : "";
@@ -262,30 +262,35 @@ function StoreLogo({ logo, name }) {
       ? logo
       : "";
 
+  const unavatarHost = ["unavatar", "io"].join(".");
   const ddgHost = ["icons", "duckduckgo", "com"].join(".");
   const googleHost = ["www", "google", "com"].join(".");
 
+  const unavatarUrl = domain ? `https://${unavatarHost}/${domain}?fallback=false` : "";
   const ddgUrl = domain ? `https://${ddgHost}/ip3/${domain}.ico` : "";
   const googleUrl = domain ? `https://${googleHost}/s2/favicons?domain=${domain}&sz=128` : "";
 
-  const sources = [validOriginal, ddgUrl, googleUrl].filter(Boolean);
+  const sources = [validOriginal, unavatarUrl, ddgUrl, googleUrl].filter(Boolean);
   const currentSrc = sources[step] || "";
 
-  if (!currentSrc) {
-    return (
-      <div className="w-11 h-11 shrink-0 rounded-xl bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">
-        {(name || "TI").slice(0, 2).toUpperCase()}
-      </div>
-    );
-  }
-
   return (
-    <img
-      src={currentSrc}
-      alt={name}
-      className="w-11 h-11 shrink-0 rounded-xl object-contain bg-white p-1.5 shadow-sm"
-      loading="lazy"
-      onError={() => setStep((prev) => prev + 1)}
-    />
+    <div className="h-12 px-3.5 py-2 rounded-xl bg-white flex items-center gap-2.5 shadow-sm max-w-[230px]">
+      {currentSrc ? (
+        <img
+          src={currentSrc}
+          alt={cleanLabel}
+          className="w-7 h-7 shrink-0 object-contain rounded-md"
+          loading="lazy"
+          onError={() => setStep((prev) => prev + 1)}
+        />
+      ) : (
+        <span className="w-7 h-7 shrink-0 rounded-md bg-amber-500 text-zinc-950 font-black flex items-center justify-center text-xs">
+          {cleanLabel.slice(0, 2).toUpperCase()}
+        </span>
+      )}
+      <span className="text-zinc-950 font-extrabold text-base tracking-tight truncate">
+        {cleanLabel}
+      </span>
+    </div>
   );
 }
