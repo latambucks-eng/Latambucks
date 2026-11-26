@@ -1,19 +1,33 @@
 import React from "react";
 import { Clock, ArrowRight, TrendingUp, Star } from "lucide-react";
 import { CPX_LOGO_URL } from "@/lib/cpxOfferWall";
+import { BITCOTASKS_LOGO_URL } from "@/lib/bitcoTasksOfferWall";
 
 // Logo recortado a su contenido real (el original tenía mucho margen blanco).
 import THEOREMREACH_LOGO_URL from "@/assets/theoremreach-logo.png";
 
-import TIMEWALL_LOGO_URL from "@/assets/external/timewall-icon.png";
+const TIMEWALL_LOGO_URL = "https://www.google.com/s2/favicons?domain=timewall.io&sz=128";
 
 // Tarjeta de encuesta — mismo formato para todos los proveedores:
 // puntos + duración + valoración a la izquierda, logo y botón verde a la derecha.
 export default function SurveyCard({ survey, featured, onOpen }) {
   const isCpx = survey.provider === "cpx_research";
   const isTimeWall = survey.provider === "timewall";
-  const logo = isCpx ? CPX_LOGO_URL : isTimeWall ? TIMEWALL_LOGO_URL : THEOREMREACH_LOGO_URL;
-  const providerName = isCpx ? "CPX Research" : isTimeWall ? "TimeWall" : "TheoremReach";
+  const isBitcoTasks = survey.provider === "bitcotasks";
+  const logo = isCpx
+    ? CPX_LOGO_URL
+    : isTimeWall
+      ? TIMEWALL_LOGO_URL
+      : isBitcoTasks
+        ? BITCOTASKS_LOGO_URL
+        : THEOREMREACH_LOGO_URL;
+  const providerName = isCpx
+    ? "CPX Research"
+    : isTimeWall
+      ? "TimeWall"
+      : isBitcoTasks
+        ? "BitcoTasks"
+        : "TheoremReach";
   const minutes = survey.estimatedTime || survey.loiMinutes;
 
   return (
