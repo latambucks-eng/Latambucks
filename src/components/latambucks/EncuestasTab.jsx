@@ -4,6 +4,11 @@ import { useI18n } from "@/lib/i18n/LanguageContext";
 import { openCpxOfferWall, CPX_LOGO_URL } from "@/lib/cpxOfferWall";
 import { openTheoremReachOfferWall } from "@/lib/theoremReachOfferWall";
 import { openRapidoReachOfferWall, RAPIDOREACH_LOGO_URL } from "@/lib/rapidoReachOfferWall";
+import {
+  fetchBitcoTasksSurveys,
+  openBitcoTasksOfferWall,
+  BITCOTASKS_LOGO_URL,
+} from "@/lib/bitcoTasksOfferWall";
 import { fetchTimeWallSurveys } from "@/lib/timeWallOfferWall";
 import TimeWallSurveysSection from "@/components/latambucks/TimeWallSurveysSection";
 import RapidoReachOfferWall from "@/components/latambucks/RapidoReachOfferWall";
@@ -20,7 +25,7 @@ import Icon3D from "@/components/latambucks/Icon3D";
 import THEOREMREACH_LOGO_URL from "@/assets/theoremreach-logo.png";
 
 
-const TIMEWALL_LOGO_URL = "https://images.timebucks.com/TimewallImages/icon.png";
+const TIMEWALL_LOGO_URL = "https://www.google.com/s2/favicons?domain=timewall.io&sz=128";
 
 // RapidoReach no expone una API de encuestas individuales: es un muro embebido
 // (iframe). En la pestaña Encuestas se muestra como sección dedicada con su
@@ -49,6 +54,29 @@ function openTimeWallOfferwall(user) {
   window.open(buildTimeWallOfferwallUrl(user.id), "_blank", "noopener,noreferrer");
 }
 
+// Datos de cada proveedor con encuestas individuales: logo, nombre y color
+// del botón para el estado "sin encuestas disponibles".
+const PROVIDER_META = {
+  cpx_research: {
+    name: "CPX Research",
+    logo: CPX_LOGO_URL,
+    wall: "cpx",
+    accent: "bg-orange-500 text-orange-950 hover:bg-orange-400",
+  },
+  theoremreach: {
+    name: "TheoremReach",
+    logo: THEOREMREACH_LOGO_URL,
+    wall: "theoremreach",
+    accent: "bg-violet-500 text-white hover:bg-violet-400",
+  },
+  bitcotasks: {
+    name: "BitcoTasks",
+    logo: BITCOTASKS_LOGO_URL,
+    wall: "bitcotasks",
+    accent: "bg-orange-500 text-orange-950 hover:bg-orange-400",
+  },
+};
+
 export default function EncuestasTab() {
   const { t } = useI18n();
   const { user, token } = useLatamBucks();
@@ -62,27 +90,30 @@ export default function EncuestasTab() {
   const [twLoading, setTwLoading] = useState(false);
   const [twError, setTwError] = useState(null);
 
-  const fetchSurveys = useCallback(async () => {
+  const fetchSurveys = useCallback(async (silent = false) => {
     if (!token || !user?.id) return;
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError("");
     try {
-      const data = await callEdgeFunction("get-encuestas-disponibles", token);
-      if (Array.isArray(data?.surveys)) {
-        setSurveys(data.surveys);
-        setProviderStatus({
-          cpx: data.cpxAvailable || false,
-          tr: data.trAvailable || false,
-        });
-        // No mostrar errores de proveedores individuales como cartel rojo.
-        // Si no hay encuestas, se muestra el estado vacío amigable.
-      } else {
-        // 401 (token expirado) u otros errores: mostrar estado vacío amigable
-        // en lugar del cartel rojo de error, per preferencia del usuario.
-        setSurveys([]);
-        setProviderStatus({ cpx: false, tr: false });
-        setError("");
-      }
+      // CPX/TheoremReach y BitcoTasks en paralelo: si un proveedor falla, el
+      // resto de las encuestas se muestra igual.
+      const [mainRes, btcRes] = await Promise.allSettled([
+        callEdgeFunction("get-encuestas-disponibles", token),
+        fetchBitcoTasksSurveys(token),
+      ]);
+      const data = mainRes.status === "fulfilled" ? mainRes.value : null;
+      const base = Array.isArray(data?.surveys) ? data.surveys : [];
+      const btc =
+        btcRes.status === "fulfilled" && Array.isArray(btcRes.value?.surveys)
+          ? btcRes.value.surveys
+          : [];
+      setSurveys(
+        base.concat(btc).sort((a, b) => (Number(b.rewardUsd) || 0) - (Number(a.rewardUsd) || 0))
+      );
+      setProviderStatus({
+        cpx: data?.cpxAvailable || false,
+        tr: data?.trAvailable || false,
+      });
     } catch (e) {
       // Token expirado (401 Unauthorized) u otro error de red: mostrar estado
       // vacío amigable en lugar del cartel rojo de error.
@@ -90,12 +121,19 @@ export default function EncuestasTab() {
       setProviderStatus({ cpx: false, tr: false });
       setError("");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [token, user?.id]);
 
   useEffect(() => {
     fetchSurveys();
+  }, [fetchSurveys]);
+
+  // Refresco automático: cada 5 minutos se vuelven a pedir las encuestas a los
+  // proveedores (incluido BitcoTasks) sin recargar la página ni mostrar spinner.
+  useEffect(() => {
+    const id = setInterval(() => fetchSurveys(true), 5 * 60 * 1000);
+    return () => clearInterval(id);
   }, [fetchSurveys]);
 
   // Encuestas de TimeWall (Survey API oficial) — cargadas en paralelo y
@@ -149,6 +187,7 @@ export default function EncuestasTab() {
     if (providerKey === "cpx") openCpxOfferWall(user, token);
     else if (providerKey === "timewall") openTimeWallOfferwall(user);
     else if (providerKey === "rapidoreach") openRapidoReachOfferWall(token);
+    else if (providerKey === "bitcotasks") openBitcoTasksOfferWall(user);
     else openTheoremReachOfferWall(user, token);
   };
 
@@ -245,6 +284,13 @@ export default function EncuestasTab() {
                 available
                 onClick={() => openProviderWall("rapidoreach")}
               />
+              <ProviderButton
+                label="BitcoTasks"
+                sublabel={t("ec.openWall")}
+                logo={BITCOTASKS_LOGO_URL}
+                available
+                onClick={() => openProviderWall("bitcotasks")}
+              />
             </div>
           </section>
 
@@ -338,30 +384,26 @@ export default function EncuestasTab() {
           {/* Empty state — filtered by specific provider with no surveys */}
           {!loading && !error && filtered.length === 0 && providerFilter !== "all" && providerFilter !== "rapidoreach" && (
             <div className="rounded-2xl border border-border bg-card p-6 text-center">
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-3 shadow-lg ring-1 ring-white/10">
+              <div className="mx-auto mb-3 flex h-14 w-24 items-center justify-center rounded-2xl bg-white p-2 shadow-lg ring-1 ring-white/10">
                 <img
-                  src={providerFilter === "cpx_research" ? CPX_LOGO_URL : THEOREMREACH_LOGO_URL}
-                  alt={providerFilter === "cpx_research" ? "CPX Research" : "TheoremReach"}
+                  src={(PROVIDER_META[providerFilter] || PROVIDER_META.theoremreach).logo}
+                  alt={(PROVIDER_META[providerFilter] || PROVIDER_META.theoremreach).name}
                   className="h-full w-full object-contain"
                 />
               </div>
               <p className="text-sm font-medium text-foreground">
-                {t("ec.noneOf", { provider: providerFilter === "cpx_research" ? "CPX Research" : "TheoremReach" })}
+                {t("ec.noneOf", { provider: (PROVIDER_META[providerFilter] || PROVIDER_META.theoremreach).name })}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t("ec.noneOfSub")}
               </p>
               <button
-                onClick={() =>
-                  openProviderWall(providerFilter === "cpx_research" ? "cpx" : "theoremreach")
-                }
+                onClick={() => openProviderWall((PROVIDER_META[providerFilter] || PROVIDER_META.theoremreach).wall)}
                 className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition ${
-                  providerFilter === "cpx_research"
-                    ? "bg-orange-500 text-orange-950 hover:bg-orange-400"
-                    : "bg-violet-500 text-white hover:bg-violet-400"
+                  (PROVIDER_META[providerFilter] || PROVIDER_META.theoremreach).accent
                 }`}
               >
-                {t("ec.open", { provider: providerFilter === "cpx_research" ? "CPX Research" : "TheoremReach" })}
+                {t("ec.open", { provider: (PROVIDER_META[providerFilter] || PROVIDER_META.theoremreach).name })}
                 <ExternalLink className="h-4 w-4" />
               </button>
             </div>
@@ -412,4 +454,3 @@ function ProviderButton({ label, sublabel, logo, available, onClick }) {
     </button>
   );
 }
-
