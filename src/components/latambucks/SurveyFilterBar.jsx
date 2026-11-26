@@ -10,6 +10,7 @@ const OPCIONES = [
   { value: "theoremreach", label: "TheoremReach" },
   { value: "timewall", label: "TimeWall" },
   { value: "rapidoreach", label: "RapidoReach" },
+  { value: "bitcotasks", label: "BitcoTasks" },
 ];
 
 export default function SurveyFilterBar({ value, onChange }) {
