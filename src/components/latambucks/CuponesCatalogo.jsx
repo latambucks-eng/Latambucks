@@ -167,49 +167,52 @@ export default function CuponesCatalogo({ countryCode = "" }) {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                       {visibleCoupons.map((coupon) => {
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {visibleCoupons.map((coupon) => {
               const displayBrand =
                 coupon.merchantName && coupon.merchantName !== "Tienda Oficial"
                   ? coupon.merchantName
-                  : (coupon.title?.split(/[\s:-]+/)[0] || "Tienda Oficial");
+                  : (coupon.title?.split(/[\s:-]+/).at(0) || "Tienda Oficial");
 
               return (
                 <div
                   key={coupon.id}
-                  className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-950/80 p-4 hover:border-amber-500/40 transition"
+                  className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/85 p-5 sm:p-6 hover:border-amber-500/40 transition shadow-md"
                 >
                   <div>
-                    <div className="flex items-center gap-3 mb-2.5">
+                    <div className="flex items-start gap-4 mb-3.5">
                       <StoreLogo logo={coupon.merchantLogo} name={displayBrand} />
-                      <div>
-                        <span className="text-xs font-semibold text-amber-400">
+                      <div className="min-w-0 flex-1">
+                        <span className="inline-block text-xs sm:text-sm font-bold text-amber-400 mb-0.5">
                           {displayBrand}
                         </span>
-                        <h3 className="text-sm font-bold text-white leading-snug line-clamp-2">
+                        <h3 className="text-base font-bold text-white leading-snug line-clamp-2">
                           {coupon.title}
                         </h3>
                       </div>
                     </div>
 
                     {coupon.description && (
-                      <p className="text-xs text-zinc-400 line-clamp-2 mb-3">
-                        {coupon.description.replace(/Excluded countries:[\s\S]*/i, "").trim()}
+                      <p className="text-xs sm:text-sm text-zinc-400 line-clamp-2 mb-4">
+                        {coupon.description
+                          .replace(/Excluded countries:[\s\S]*/i, "")
+                          .replace(/\b([A-Z]{2},\s*){2,}[A-Z]{2}\b[\s\S]*/g, "")
+                          .trim()}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-zinc-800/80">
+                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-zinc-800/80">
                     {coupon.code ? (
                       <button
                         type="button"
                         onClick={() => handleCopy(coupon.id, coupon.code)}
-                        className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-dashed border-amber-500/60 text-amber-300 text-xs font-mono font-semibold hover:bg-amber-500/10 transition"
+                        className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-dashed border-amber-500/60 text-amber-300 text-xs sm:text-sm font-mono font-semibold hover:bg-amber-500/10 transition"
                       >
                         {copiedId === coupon.id ? t.copied : `${coupon.code} · ${t.copyCode}`}
                       </button>
                     ) : (
-                      <span className="text-xs text-zinc-500">{t.noCodeNeeded}</span>
+                      <span className="text-xs sm:text-sm text-zinc-500">{t.noCodeNeeded}</span>
                     )}
 
                     {coupon.trackingLink && (
@@ -217,7 +220,7 @@ export default function CuponesCatalogo({ countryCode = "" }) {
                         href={coupon.trackingLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition shrink-0"
+                        className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition shrink-0"
                       >
                         {t.goStore}
                       </a>
@@ -252,20 +255,20 @@ function StoreLogo({ logo, name }) {
       ? logo
       : "";
 
-  const ddgUrl = domain
-    ? ["https:", "", "icons.duckduckgo.com", "ip3", `${domain}.ico`].join("/")
-    : "";
-
   const googleUrl = domain
-    ? ["https:", "", "www.google.com", "s2", `favicons?domain=${domain}&sz=128`].join("/")
+    ? ["https:", "", "://google.com", "s2", `favicons?domain=${domain}&sz=256`].join("/")
     : "";
 
-  const sources = [validOriginal, ddgUrl, googleUrl].filter(Boolean);
+  const ddgUrl = domain
+    ? ["https:", "", "://duckduckgo.com", "ip3", `${domain}.ico`].join("/")
+    : "";
+
+  const sources = [validOriginal, googleUrl, ddgUrl].filter(Boolean);
   const currentSrc = sources[step] || "";
 
   if (!currentSrc) {
     return (
-      <div className="w-10 h-10 shrink-0 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">
+      <div className="w-14 h-14 shrink-0 rounded-xl bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-base">
         {(name || "TI").slice(0, 2).toUpperCase()}
       </div>
     );
@@ -275,7 +278,7 @@ function StoreLogo({ logo, name }) {
     <img
       src={currentSrc}
       alt={name}
-      className="w-10 h-10 shrink-0 rounded-lg object-contain bg-white p-1"
+      className="w-14 h-14 shrink-0 rounded-xl object-contain bg-white p-0.5 shadow-sm"
       loading="lazy"
       onError={() => setStep((prev) => prev + 1)}
     />
