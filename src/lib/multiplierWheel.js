@@ -12,6 +12,7 @@ export const PROVEEDORES_VALIDOS = [
   "rapidoreach",
   "cpx_research",
   "cpx",
+  "bitcotasks",
 ];
 
 // Tiers por país (código ISO de 2 letras en mayúsculas).
