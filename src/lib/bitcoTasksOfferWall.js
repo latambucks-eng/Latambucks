@@ -10,9 +10,19 @@
 //   https://bitcotasks.com/offerwall/[API_KEY]/[USER_ID]
 // ============================================================
 
+import { callEdgeFunction } from "@/lib/supabaseClient";
+
 export const BITCOTASKS_API_KEY = "uvbyuiaiik5hs28nrv693loh5p1d68";
 
 export const BITCOTASKS_OFFERWALL_URL = `https://bitcotasks.com/offerwall/${BITCOTASKS_API_KEY}/{UID}`;
+
+export const BITCOTASKS_LOGO_URL = "https://bitcotasks.com/assets/bitconexus/img/logo12.png";
+
+// Encuestas individuales del proveedor (Survey API). Se piden al servidor con
+// el id del usuario para que cada tarjeta acredite con el postback correcto.
+export async function fetchBitcoTasksSurveys(token) {
+  return await callEdgeFunction("get-bitcotasks-surveys", token);
+}
 
 // Construye la URL del muro con el id del usuario.
 export function buildBitcoTasksUrl(userId) {
