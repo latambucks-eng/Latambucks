@@ -1,4 +1,3 @@
-
 import React from "react";
 
 // Encabezado de proveedor: logo en recuadro blanco + título y subtítulo.
@@ -9,7 +8,7 @@ export default function ProviderHeader({ logo, title, subtitle, action }) {
     <div className="flex items-center gap-2">
       {/* Recuadro cuadrado blanco e igual para todos los proveedores. Cada uno
           aporta su isotipo cuadrado, así el logo entra nítido y sin deformarse. */}
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-lg shadow-black/30 ring-1 ring-white/20">
+      <div className="flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-lg shadow-black/30 ring-1 ring-white/20">
         <img
           src={logo}
           alt={title}
