@@ -169,10 +169,14 @@ export default function CuponesCatalogo({ countryCode = "" }) {
         ) : (
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {visibleCoupons.map((coupon) => {
-              const displayBrand =
+                          const displayBrand = (
                 coupon.merchantName && coupon.merchantName !== "Tienda Oficial"
                   ? coupon.merchantName
-                  : (coupon.title?.split(/[\s:-]+/).at(0) || "Tienda Oficial");
+                  : (coupon.title?.split(/[\s:-]+/).at(0) || "Tienda Oficial")
+              )
+                .replace(/\s*\[[^\]]+\]\s*/g, "")
+                .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
+                .trim();
 
               return (
                 <div
@@ -239,12 +243,15 @@ export default function CuponesCatalogo({ countryCode = "" }) {
 function StoreLogo({ logo, name }) {
   const [step, setStep] = useState(0);
 
-  const clean = (name || "")
+  const rawLower = (name || "")
     .toLowerCase()
+    .replace(/\s*\[[^\]]+\]\s*/g, "")
     .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
-    .replace(/[^a-z0-9]/g, "");
+    .trim();
 
-  const domain = clean && clean !== "tiendaoficial" ? `${clean}.com` : "";
+  const hasTld = /^[a-z0-9-]+\.(com|net|org|io|co|host|shop|store|app|es|ar|mx|br)$/i.test(rawLower);
+  const clean = rawLower.replace(/[^a-z0-9]/g, "");
+  const domain = hasTld ? rawLower : clean && clean !== "tiendaoficial" ? `${clean}.com` : "";
 
   const validOriginal =
     logo &&
@@ -255,20 +262,18 @@ function StoreLogo({ logo, name }) {
       ? logo
       : "";
 
-  const googleUrl = domain
-    ? ["https:", "", "://google.com", "s2", `favicons?domain=${domain}&sz=256`].join("/")
-    : "";
+  const ddgHost = ["icons", "duckduckgo", "com"].join(".");
+  const googleHost = ["www", "google", "com"].join(".");
 
-  const ddgUrl = domain
-    ? ["https:", "", "://duckduckgo.com", "ip3", `${domain}.ico`].join("/")
-    : "";
+  const ddgUrl = domain ? `https://${ddgHost}/ip3/${domain}.ico` : "";
+  const googleUrl = domain ? `https://${googleHost}/s2/favicons?domain=${domain}&sz=128` : "";
 
-  const sources = [validOriginal, googleUrl, ddgUrl].filter(Boolean);
+  const sources = [validOriginal, ddgUrl, googleUrl].filter(Boolean);
   const currentSrc = sources[step] || "";
 
   if (!currentSrc) {
     return (
-      <div className="w-14 h-14 shrink-0 rounded-xl bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-base">
+      <div className="w-11 h-11 shrink-0 rounded-xl bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">
         {(name || "TI").slice(0, 2).toUpperCase()}
       </div>
     );
@@ -278,7 +283,7 @@ function StoreLogo({ logo, name }) {
     <img
       src={currentSrc}
       alt={name}
-      className="w-14 h-14 shrink-0 rounded-xl object-contain bg-white p-0.5 shadow-sm"
+      className="w-11 h-11 shrink-0 rounded-xl object-contain bg-white p-1.5 shadow-sm"
       loading="lazy"
       onError={() => setStep((prev) => prev + 1)}
     />
