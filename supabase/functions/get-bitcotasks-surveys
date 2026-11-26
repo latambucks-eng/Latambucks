@@ -1,0 +1,144 @@
+// ============================================================
+// Edge Function: get-bitcotasks-surveys
+// Lista las encuestas (CPA surveys) de BitcoTasks con su Survey API oficial
+// para mostrarlas como tarjetas propias en la pestaña Encuestas.
+// Self-contained — no importa de _shared/
+//
+// Deploy: supabase functions deploy get-bitcotasks-surveys
+// Secrets: BITCOTASKS_BEARER_TOKEN (My Apps → Edit App en BitcoTasks).
+//          Requiere "Allow API" habilitado para la app en BitcoTasks.
+//
+// Endpoint del proveedor:
+//   GET https://bitcotasks.com/survey-api.php?key=[API_KEY]&sub_id=[USER_ID]&ip=[USER_IP]
+//       Authorization: Bearer [BEARER_TOKEN]
+// ============================================================
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
+const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
+const authEndpoint = `${SUPABASE_URL.replace(/\/+$/, "")}/auth/v1`;
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+
+// Clave de sitio de BitcoTasks (pública: ya viaja en el frontend).
+const BITCOTASKS_API_KEY = "uvbyuiaiik5hs28nrv693loh5p1d68";
+// 1 USD = 1.000 puntos en la app, igual que el resto de proveedores.
+const POINTS_PER_USD = 1000;
+const MAX_SURVEYS = 15;
+
+function getBearerToken(req: Request): string | null {
+  const h = req.headers.get("authorization") || "";
+  const m = h.match(/^Bearer\s+(.+)$/i);
+  return m ? m[1] : null;
+}
+
+function json(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json", ...corsHeaders },
+  });
+}
+
+async function verifyToken(token: string): Promise<{ id: string; email: string } | null> {
+  if (!token) return null;
+  try {
+    const res = await fetch(`${authEndpoint}/user`, {
+      headers: { apikey: ANON_KEY, Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const user = await res.json();
+    if (!user?.id) return null;
+    return { id: user.id, email: user.email || "" };
+  } catch {
+    return null;
+  }
+}
+
+interface SurveyResult {
+  id: string;
+  provider: "bitcotasks";
+  title: string;
+  description: string;
+  image: string;
+  rewardPoints: number;
+  rewardUsd: number;
+  estimatedTime: number | null;
+  href: string;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    const body = await req.json().catch(() => ({}));
+    const token = body?.token || getBearerToken(req);
+    if (!token) return json({ error: "Unauthorized", surveys: [], total: 0 }, 401);
+
+    const user = await verifyToken(token);
+    if (!user) return json({ error: "Unauthorized", surveys: [], total: 0 }, 401);
+
+    const bearer = Deno.env.get("BITCOTASKS_BEARER_TOKEN") || "";
+    if (!bearer) {
+      return json({
+        surveys: [],
+        total: 0,
+        available: false,
+        error: "BITCOTASKS_BEARER_TOKEN no configurado",
+      });
+    }
+
+    const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "")
+      .split(",")[0]
+      .trim();
+
+    const url = new URL("https://bitcotasks.com/survey-api.php");
+    url.searchParams.set("key", BITCOTASKS_API_KEY);
+    url.searchParams.set("sub_id", user.id);
+    if (ip) url.searchParams.set("ip", ip);
+
+    const res = await fetch(url.toString(), {
+      headers: { Authorization: `Bearer ${bearer}`, Accept: "application/json" },
+    });
+    const payload = await res.json().catch(() => null);
+
+    if (!payload || String(payload.status) !== "200" || !Array.isArray(payload.data)) {
+      return json({
+        surveys: [],
+        total: 0,
+        available: false,
+        error: payload?.message || `HTTP ${res.status}`,
+      });
+    }
+
+    const surveys: SurveyResult[] = payload.data
+      .map((s: Record<string, unknown>) => {
+        const rewardPoints = Math.round(Number(s.reward) || 0);
+        return {
+          id: `bitcotasks_${s.id}`,
+          provider: "bitcotasks" as const,
+          title: String(s.title || ""),
+          description: String(s.description || s.requirements || ""),
+          image: String(s.image || ""),
+          rewardPoints,
+          rewardUsd: Number((rewardPoints / POINTS_PER_USD).toFixed(2)),
+          estimatedTime: null,
+          href: String(s.link || ""),
+        };
+      })
+      .filter((s: SurveyResult) => s.rewardPoints > 0 && s.href)
+      .sort((a: SurveyResult, b: SurveyResult) => b.rewardPoints - a.rewardPoints)
+      .slice(0, MAX_SURVEYS);
+
+    return json({ surveys, total: surveys.length, available: true });
+  } catch (error) {
+    return json(
+      { error: (error as Error)?.message || "error", surveys: [], total: 0, available: false },
+      500
+    );
+  }
+});
