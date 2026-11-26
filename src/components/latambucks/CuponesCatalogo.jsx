@@ -72,17 +72,20 @@ export default function CuponesCatalogo({ countryCode = "" }) {
     async function loadCoupons() {
       setLoading(true);
       try {
-        const baseUrl = import.meta.env.VITE_SUPABASE_URL;
-        const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-        const params = new URLSearchParams({ limit: "60" });
-        if (selectedCountry) params.set("country", selectedCountry);
+             const baseUrl =
+       import.meta.env.VITE_SUPABASE_URL || "https://ednvcqdyeakdsssrpgdg.supabase.co/functions/v1/takeads-coupons";
+     const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+     const params = new URLSearchParams({ limit: "60" });
+     if (selectedCountry) params.set("country", selectedCountry);
 
-        const res = await fetch(`${baseUrl}/functions/v1/takeads-coupons?${params.toString()}`, {
-          headers: {
-            apikey: anonKey,
-            Authorization: `Bearer ${anonKey}`,
-          },
-        });
+     const headers = anonKey
+       ? { apikey: anonKey, Authorization: `Bearer ${anonKey}` }
+       : {};
+
+     const res = await fetch(`${baseUrl}/functions/v1/takeads-coupons?${params.toString()}`, {
+       headers,
+     });
+
         const data = await res.json();
         if (active) {
           setCoupons(Array.isArray(data?.coupons) ? data.coupons : []);
