@@ -234,35 +234,36 @@ export default function CuponesCatalogo({ countryCode = "" }) {
 }
 
 function StoreLogo({ logo, name }) {
+  const [step, setStep] = useState(0);
+
   const clean = (name || "")
     .toLowerCase()
     .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
     .replace(/[^a-z0-9]/g, "");
 
-  const domain = clean && clean !== "tiendaoficial" ? clean + ".com" : "";
+  const domain = clean && clean !== "tiendaoficial" ? `${clean}.com` : "";
 
-  const proto = "https:" + "//";
+  const validOriginal =
+    logo &&
+    logo.startsWith("http") &&
+    !logo.includes("aliitems.com") &&
+    !logo.includes("google.com") &&
+    !logo.includes("gstatic.com")
+      ? logo
+      : "";
 
-  const gstaticLogo = domain
-    ? proto +
-      "://gstatic.com" +
-      proto +
-      domain +
-      "&size=128"
+  const ddgUrl = domain
+    ? ["https:", "", "icons.duckduckgo.com", "ip3", `${domain}.ico`].join("/")
     : "";
 
-  const ddgLogo = domain ? proto + "://duckduckgo.com" + domain + ".ico" : "";
+  const googleUrl = domain
+    ? ["https:", "", "www.google.com", "s2", `favicons?domain=${domain}&sz=128`].join("/")
+    : "";
 
-  const [imgSrc, setImgSrc] = useState(() => {
-    const isBroken =
-      !logo ||
-      logo.includes("aliitems.com") ||
-      logo.includes("://google.com") ||
-      !logo.startsWith("http");
-    return isBroken ? gstaticLogo || ddgLogo : logo;
-  });
+  const sources = [validOriginal, ddgUrl, googleUrl].filter(Boolean);
+  const currentSrc = sources[step] || "";
 
-  if (!imgSrc) {
+  if (!currentSrc) {
     return (
       <div className="w-10 h-10 shrink-0 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">
         {(name || "TI").slice(0, 2).toUpperCase()}
@@ -272,19 +273,11 @@ function StoreLogo({ logo, name }) {
 
   return (
     <img
-      src={imgSrc}
+      src={currentSrc}
       alt={name}
       className="w-10 h-10 shrink-0 rounded-lg object-contain bg-white p-1"
       loading="lazy"
-      onError={() => {
-        if (gstaticLogo && imgSrc !== gstaticLogo) {
-          setImgSrc(gstaticLogo);
-        } else if (ddgLogo && imgSrc !== ddgLogo) {
-          setImgSrc(ddgLogo);
-        } else {
-          setImgSrc("");
-        }
-      }}
+      onError={() => setStep((prev) => prev + 1)}
     />
   );
 }
