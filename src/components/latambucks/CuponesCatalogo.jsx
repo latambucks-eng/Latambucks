@@ -169,7 +169,7 @@ export default function CuponesCatalogo({ countryCode = "" }) {
         ) : (
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {visibleCoupons.map((coupon) => {
-                          const displayBrand = (
+                                        const displayBrand = (
                 coupon.merchantName && coupon.merchantName !== "Tienda Oficial"
                   ? coupon.merchantName
                   : (coupon.title?.split(/[\s:-]+/).at(0) || "Tienda Oficial")
@@ -184,17 +184,13 @@ export default function CuponesCatalogo({ countryCode = "" }) {
                   className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/85 p-5 sm:p-6 hover:border-amber-500/40 transition shadow-md"
                 >
                   <div>
-                    <div className="flex items-start gap-4 mb-3.5">
+                    <div className="mb-3.5">
                       <StoreLogo logo={coupon.merchantLogo} name={displayBrand} />
-                      <div className="min-w-0 flex-1">
-                        <span className="inline-block text-xs sm:text-sm font-bold text-amber-400 mb-0.5">
-                          {displayBrand}
-                        </span>
-                        <h3 className="text-base font-bold text-white leading-snug line-clamp-2">
-                          {coupon.title}
-                        </h3>
-                      </div>
                     </div>
+
+                    <h3 className="text-base font-bold text-white leading-snug line-clamp-2 mb-2">
+                      {coupon.title}
+                    </h3>
 
                     {coupon.description && (
                       <p className="text-xs sm:text-sm text-zinc-400 line-clamp-2 mb-4">
@@ -262,33 +258,52 @@ function StoreLogo({ logo, name }) {
       ? logo
       : "";
 
-  const unavatarHost = ["unavatar", "io"].join(".");
   const ddgHost = ["icons", "duckduckgo", "com"].join(".");
   const googleHost = ["www", "google", "com"].join(".");
 
-  const unavatarUrl = domain ? `https://${unavatarHost}/${domain}?fallback=false` : "";
   const ddgUrl = domain ? `https://${ddgHost}/ip3/${domain}.ico` : "";
   const googleUrl = domain ? `https://${googleHost}/s2/favicons?domain=${domain}&sz=128` : "";
 
-  const sources = [validOriginal, unavatarUrl, ddgUrl, googleUrl].filter(Boolean);
-  const currentSrc = sources[step] || "";
+  const sources = [
+    ...(validOriginal ? [{ url: validOriginal, isWide: true }] : []),
+    ...(ddgUrl ? [{ url: ddgUrl, isWide: false }] : []),
+    ...(googleUrl ? [{ url: googleUrl, isWide: false }] : []),
+  ];
+
+  const current = sources[step] || null;
 
   return (
-    <div className="h-12 px-3.5 py-2 rounded-xl bg-white flex items-center gap-2.5 shadow-sm max-w-[230px]">
-      {currentSrc ? (
+    <div className="w-full h-14 px-4 py-2 rounded-xl bg-white flex items-center justify-between shadow-sm">
+      {current?.isWide ? (
         <img
-          src={currentSrc}
+          src={current.url}
           alt={cleanLabel}
-          className="w-7 h-7 shrink-0 object-contain rounded-md"
+          className="max-h-10 max-w-[210px] w-auto object-contain"
           loading="lazy"
           onError={() => setStep((prev) => prev + 1)}
         />
       ) : (
-        <span className="w-7 h-7 shrink-0 rounded-md bg-amber-500 text-zinc-950 font-black flex items-center justify-center text-xs">
-          {cleanLabel.slice(0, 2).toUpperCase()}
-        </span>
+        <div className="flex items-center gap-3 min-w-0">
+          {current?.url ? (
+            <img
+              src={current.url}
+              alt={cleanLabel}
+              className="w-8 h-8 shrink-0 object-contain rounded-md"
+              loading="lazy"
+              onError={() => setStep((prev) => prev + 1)}
+            />
+          ) : (
+            <span className="w-8 h-8 shrink-0 rounded-md bg-amber-500 text-zinc-950 font-black flex items-center justify-center text-sm">
+              {cleanLabel.slice(0, 2).toUpperCase()}
+            </span>
+          )}
+          <span className="text-zinc-950 font-black text-lg tracking-tight truncate">
+            {cleanLabel}
+          </span>
+        </div>
       )}
-      <span className="text-zinc-950 font-extrabold text-base tracking-tight truncate">
+
+      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-600 shrink-0">
         {cleanLabel}
       </span>
     </div>
