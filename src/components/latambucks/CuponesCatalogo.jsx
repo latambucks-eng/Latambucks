@@ -72,8 +72,8 @@ export default function CuponesCatalogo({ countryCode = "" }) {
     async function loadCoupons() {
       setLoading(true);
       try {
-             const baseUrl =
-       import.meta.env.VITE_SUPABASE_URL || "https://ednvcqdyeakdsssrpgdg.supabase.co/functions/v1/takeads-coupons";
+              const baseUrl =
+       import.meta.env.VITE_SUPABASE_URL || "https://ednvcqdyeakdsssrpgdg.supabase.co";
      const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
      const params = new URLSearchParams({ limit: "60" });
      if (selectedCountry) params.set("country", selectedCountry);
