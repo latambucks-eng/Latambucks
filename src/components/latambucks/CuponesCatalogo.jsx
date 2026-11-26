@@ -241,13 +241,17 @@ function StoreLogo({ logo, name }) {
 
   const domain = clean && clean !== "tiendaoficial" ? clean + ".com" : "";
 
+  const proto = "https:" + "//";
+
   const gstaticLogo = domain
-    ? "https://gstatic.com" +
+    ? proto +
+      "://gstatic.com" +
+      proto +
       domain +
       "&size=128"
     : "";
 
-  const ddgLogo = domain ? "https://duckduckgo.com" + domain + ".ico" : "";
+  const ddgLogo = domain ? proto + "://duckduckgo.com" + domain + ".ico" : "";
 
   const [imgSrc, setImgSrc] = useState(() => {
     const isBroken =
