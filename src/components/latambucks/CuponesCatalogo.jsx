@@ -243,12 +243,20 @@ function StoreLogo({ logo, name }) {
   };
 
   const domain = getCleanDomain(name);
+  const gstaticLogo = domain
+    ? `https://gstatic.com{domain}&size=128`
+    : "";
   const ddgLogo = domain ? `https://duckduckgo.com{domain}.ico` : "";
-  const googleLogo = domain ? `https://google.com{domain}&sz=128` : "";
 
   const [imgSrc, setImgSrc] = useState(() => {
-    if (!logo || logo.includes("aliitems.com") || !logo.startsWith("http")) {
-      return ddgLogo || googleLogo;
+    const isGenericOrBroken =
+      !logo ||
+      logo.includes("aliitems.com") ||
+      logo.includes("://google.com") ||
+      !logo.startsWith("http");
+
+    if (isGenericOrBroken) {
+      return gstaticLogo || ddgLogo;
     }
     return logo;
   });
@@ -268,10 +276,10 @@ function StoreLogo({ logo, name }) {
       className="w-10 h-10 shrink-0 rounded-lg object-contain bg-white p-1"
       loading="lazy"
       onError={() => {
-        if (ddgLogo && imgSrc !== ddgLogo) {
+        if (gstaticLogo && imgSrc !== gstaticLogo) {
+          setImgSrc(gstaticLogo);
+        } else if (ddgLogo && imgSrc !== ddgLogo) {
           setImgSrc(ddgLogo);
-        } else if (googleLogo && imgSrc !== googleLogo) {
-          setImgSrc(googleLogo);
         } else {
           setImgSrc("");
         }
