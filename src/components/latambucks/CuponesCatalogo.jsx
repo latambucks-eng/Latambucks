@@ -169,13 +169,13 @@ export default function CuponesCatalogo({ countryCode = "" }) {
         ) : (
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {visibleCoupons.map((coupon) => {
-                                        const displayBrand = (
+                                                      const displayBrand = (
                 coupon.merchantName && coupon.merchantName !== "Tienda Oficial"
                   ? coupon.merchantName
                   : (coupon.title?.split(/[\s:-]+/).at(0) || "Tienda Oficial")
               )
                 .replace(/\s*\[[^\]]+\]\s*/g, "")
-                .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
+                .replace(/\s+(links and tracking promo codes|promo codes|coupons|deals|ww|latam|br|ar|mx|us|es|ae|sa|cps|cpa|many geos)\b.*/i, "")
                 .trim();
 
               return (
@@ -241,7 +241,7 @@ function StoreLogo({ logo, name }) {
 
   const cleanLabel = (name || "Tienda Oficial")
     .replace(/\s*\[[^\]]+\]\s*/g, "")
-    .replace(/\s+(ww|latam|br|ar|mx|us|es|cps|cpa|many geos)$/i, "")
+    .replace(/\s+(links and tracking promo codes|promo codes|coupons|deals|ww|latam|br|ar|mx|us|es|ae|sa|cps|cpa|many geos)\b.*/i, "")
     .trim();
 
   const rawLower = cleanLabel.toLowerCase();
@@ -249,9 +249,12 @@ function StoreLogo({ logo, name }) {
   const clean = rawLower.replace(/[^a-z0-9]/g, "");
   const domain = hasTld ? rawLower : clean && clean !== "tiendaoficial" ? `${clean}.com` : "";
 
+  const isTinyXmlLogo = clean.includes("allegrak");
+
   const validOriginal =
     logo &&
     logo.startsWith("http") &&
+    !isTinyXmlLogo &&
     !logo.includes("aliitems.com") &&
     !logo.includes("google.com") &&
     !logo.includes("gstatic.com")
@@ -273,12 +276,12 @@ function StoreLogo({ logo, name }) {
   const current = sources[step] || null;
 
   return (
-    <div className="w-full h-14 px-4 py-2 rounded-xl bg-white flex items-center justify-between shadow-sm">
+    <div className="w-full h-14 px-4 py-2 rounded-xl bg-white flex items-center justify-between gap-3 overflow-hidden shadow-sm">
       {current?.isWide ? (
         <img
           src={current.url}
           alt={cleanLabel}
-          className="max-h-10 max-w-[210px] w-auto object-contain"
+          className="max-h-10 max-w-[180px] w-auto object-contain shrink-0"
           loading="lazy"
           onError={() => setStep((prev) => prev + 1)}
         />
@@ -303,7 +306,7 @@ function StoreLogo({ logo, name }) {
         </div>
       )}
 
-      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-600 shrink-0">
+      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-600 truncate max-w-[130px]">
         {cleanLabel}
       </span>
     </div>
