@@ -648,7 +648,7 @@ export default {
           "**Comissão:** o patrocinador recebe uma comissão de **10%** sobre os pontos que seus indicados ganham ao completar microtarefas válidas. A comissão é creditada automaticamente quando o indicado completa uma tarefa e é somada ao saldo do patrocinador. A comissão de indicações é **revogável** se a tarefa do indicado for rejeitada, revertida por um provedor externo ou detectada como fraude.",
           "**Condições:**",
         ],
-        bullets: [
+          bullets: [
           "O indicado deve ser uma pessoa real e diferente do patrocinador.",
           "É proibido autoindicar-se ou criar contas falsas para gerar comissões.",
           "A comissão não é creditada sobre bônus de boas-vindas nem saldo promocional; apenas sobre microtarefas completadas validamente.",
@@ -658,7 +658,7 @@ export default {
           "O sistema de indicações não constitui esquema piramidal nem de investimento: a comissão é concedida apenas sobre a atividade real do indicado e não exige nenhum pagamento por parte do indicado para participar.",
         ],
       },
-       {
+      {
         title: "20. Canais oficiais da comunidade (WhatsApp e Facebook)",
         paragraphs: [
           "A Plataforma mantém um **canal oficial de WhatsApp** e um **grupo oficial no Facebook** de acesso livre e gratuito, destinados a compartilhar novidades, alertas de pesquisas, avisos do sistema, feedback e comprovantes de pagamento da comunidade.",
@@ -667,3 +667,6 @@ export default {
           "A participação é voluntária e requer uma conta de WhatsApp ou Facebook, sujeita aos termos e à política de privacidade da Meta. O LatamBucks não opera esses aplicativos nem se responsabiliza por seu funcionamento, disponibilidade ou tratamento de dados.",
         ],
       },
+    ],
+  },
+};
