@@ -24,7 +24,7 @@ export default function AdminAlertaFacebook() {
       setCopiado(true);
       setTimeout(() => setCopiado(false), 3000);
 
-      const urlFB = `https://facebook.com{encodeURIComponent("https://latambucks.com")}`;
+      const urlFB = "https://facebook.com";
       window.open(urlFB, "_blank", "width=600,height=550,noopener,noreferrer");
     } catch (err) {
       alert("Error al copiar el texto");
