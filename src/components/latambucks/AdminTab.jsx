@@ -7,6 +7,7 @@ import AdminRecargasPaypal from "@/components/latambucks/AdminRecargasPaypal";
 import AdminAvisos from "@/components/latambucks/AdminAvisos";
 import AdminAvisosUsuario from "@/components/latambucks/AdminAvisosUsuario";
 import AdminTimewall from "@/components/latambucks/AdminTimewall";
+import AdminAlertaFacebook from "@/components/latambucks/AdminAlertaFacebook";
 import { Shield, Loader2, Check, X, Inbox, Megaphone, FileCheck2 } from "lucide-react";
 import Icon3D from "@/components/latambucks/Icon3D";
 
