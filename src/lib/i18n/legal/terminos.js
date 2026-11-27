@@ -212,17 +212,15 @@ export default {
           "El sistema de referidos no constituye un esquema piramidal ni de inversión: la comisión se otorga únicamente sobre la actividad real del referido y no requiere pago alguno por parte del referido para participar.",
         ],
       },
-      {
-        title: "20. Canal oficial de la comunidad en WhatsApp",
+           {
+        title: "20. Canales oficiales de la comunidad (WhatsApp y Facebook)",
         paragraphs: [
-          "La Plataforma mantiene un **canal oficial de WhatsApp** de acceso libre y gratuito, destinado a compartir novedades, avisos del sistema, feedback y comprobantes de pago de la comunidad.",
-          "El canal es un espacio de difusión y consulta comunitaria: no es un canal de soporte individual ni reemplaza los canales oficiales detallados en la sección de Contacto. Los reclamos sobre tu cuenta, retiros, disputas o puntos no acreditados deben realizarse por el soporte dentro de la plataforma o por correo electrónico.",
-          "Al unirte aceptás que rigen las mismas normas de conducta de la Plataforma: no se permite publicar spam, contenido ofensivo, datos personales de terceros, links de referidos ajenos, capturas de cuentas de otros usuarios ni promocionar esquemas fraudulentos. El incumplimiento puede resultar en la expulsión del canal y en la suspensión de tu cuenta en la Plataforma.",
-          "La participación es voluntaria y requiere una cuenta de WhatsApp, sujeta a los términos y a la política de privacidad de WhatsApp (Meta). LatamBucks no administra esa aplicación ni se responsabiliza por su funcionamiento, su disponibilidad o el tratamiento de datos que realice.",
+          "La Plataforma mantiene un **canal oficial de WhatsApp** y un **grupo oficial en Facebook** de acceso libre y gratuito, destinados a compartir novedades, alertas de encuestas, avisos del sistema, feedback y comprobantes de pago de la comunidad.",
+          "Estos espacios son canales de difusión y consulta comunitaria: no son un canal de soporte individual ni reemplazan los canales oficiales detallados en la sección de Contacto. Los reclamos sobre tu cuenta, retiros, disputas o puntos no acreditados deben realizarse por el soporte dentro de la plataforma o por correo electrónico.",
+          "Al unirte aceptás que rigen las mismas normas de conducta de la Plataforma: no se permite publicar spam, contenido ofensivo, datos personales de terceros, links de referidos ajenos, capturas de cuentas de otros usuarios ni promocionar esquemas fraudulentos. El incumplimiento puede resultar en la expulsión del canal o grupo y en la suspensión de tu cuenta en la Plataforma.",
+          "La participación es voluntaria y requiere una cuenta de WhatsApp o Facebook, sujeta a los términos y la política de privacidad de Meta. LatamBucks no opera esas aplicaciones ni es responsable por su funcionamiento, disponibilidad o tratamiento de datos.",
         ],
       },
-    ],
-  },
 
   en: {
     title: "Terms & Conditions",
@@ -434,17 +432,18 @@ export default {
           "The referral system is not a pyramid or investment scheme: the commission is granted only on the referral's real activity and requires no payment from the referral to take part.",
         ],
       },
-      {
-        title: "20. Official WhatsApp community channel",
+           {
+        title: "20. Official community channels (WhatsApp and Facebook)",
         paragraphs: [
-          "The Platform keeps a free, open-access **official WhatsApp channel**, meant for sharing news, system notices, feedback and the community's payment receipts.",
-          "The channel is a space for announcements and community questions: it is not an individual support channel and does not replace the official channels listed in the Contact section. Claims about your account, withdrawals, disputes or missing points must be made through support inside the platform or by email.",
-          "By joining you accept that the Platform's same conduct rules apply: posting spam, offensive content, third-party personal data, other people's referral links, screenshots of other users' accounts or promoting fraudulent schemes is not allowed. Breaching this may result in removal from the channel and suspension of your Platform account.",
-          "Participation is voluntary and requires a WhatsApp account, subject to WhatsApp's (Meta) terms and privacy policy. LatamBucks does not operate that app and is not responsible for its operation, availability or data processing.",
+          "The Platform keeps a free, open-access **official WhatsApp channel** and an **official Facebook group**, meant for sharing news, survey alerts, system notices, feedback and the community's payment receipts.",
+          "These spaces are for announcements and community questions: they are not individual support channels and do not replace the official channels listed in the Contact section. Claims about your account, withdrawals, disputes or missing points must be made through support inside the platform or by email.",
+          "By joining you accept that the Platform's same conduct rules apply: posting spam, offensive content, third-party personal data, other people's referral links, screenshots of other users' accounts or promoting fraudulent schemes is not allowed. Breaching this may result in removal from the channel or group and suspension of your Platform account.",
+          "Participation is voluntary and requires a WhatsApp or Facebook account, subject to Meta's terms and privacy policy. LatamBucks does not operate those apps and is not responsible for their operation, availability or data processing.",
         ],
       },
     ],
   },
+
 
   pt: {
     title: "Termos e Condições",
@@ -656,15 +655,12 @@ export default {
           "O sistema de indicações não constitui esquema piramidal nem de investimento: a comissão é concedida apenas sobre a atividade real do indicado e não exige nenhum pagamento por parte do indicado para participar.",
         ],
       },
-      {
-        title: "20. Canal oficial da comunidade no WhatsApp",
+       {
+        title: "20. Canais oficiais da comunidade (WhatsApp e Facebook)",
         paragraphs: [
-          "A Plataforma mantém um **canal oficial de WhatsApp** de acesso livre e gratuito, destinado a compartilhar novidades, avisos do sistema, feedback e comprovantes de pagamento da comunidade.",
-          "O canal é um espaço de divulgação e consulta comunitária: não é um canal de suporte individual nem substitui os canais oficiais detalhados na seção de Contato. As reclamações sobre sua conta, saques, disputas ou pontos não creditados devem ser feitas pelo suporte dentro da plataforma ou por e-mail.",
-          "Ao entrar você aceita que valem as mesmas regras de conduta da Plataforma: não é permitido publicar spam, conteúdo ofensivo, dados pessoais de terceiros, links de indicação de outras pessoas, capturas de contas de outros usuários nem promover esquemas fraudulentos. O descumprimento pode resultar na expulsão do canal e na suspensão da sua conta na Plataforma.",
-          "A participação é voluntária e requer uma conta de WhatsApp, sujeita aos termos e à política de privacidade do WhatsApp (Meta). O LatamBucks não administra esse aplicativo nem se responsabiliza por seu funcionamento, disponibilidade ou tratamento de dados.",
+          "A Plataforma mantém um **canal oficial de WhatsApp** e um **grupo oficial no Facebook** de acesso livre e gratuito, destinados a compartilhar novidades, alertas de pesquisas, avisos do sistema, feedback e comprovantes de pagamento da comunidade.",
+          "Esses espaços são canais de divulgação e consulta comunitária: não são um canal de suporte individual nem substituem os canais oficiais detalhados na seção de Contato. Reclamações sobre sua conta, saques, disputas ou pontos não creditados devem ser feitas pelo suporte dentro da plataforma ou por e-mail.",
+          "Ao entrar você aceita que valem as mesmas regras de conduta da Plataforma: não é permitido publicar spam, conteúdo ofensivo, dados pessoais de terceiros, links de indicação de terceiros, capturas de contas de outros usuários nem promover esquemas fraudulentos. O descumprimento pode resultar na expulsão do canal ou grupo e na suspensão da sua conta na Plataforma.",
+          "A participação é voluntária e requer uma conta de WhatsApp ou Facebook, sujeita aos termos e à política de privacidade da Meta. O LatamBucks não opera esses aplicativos nem se responsabiliza por seu funcionamento, disponibilidade ou tratamento de dados.",
         ],
       },
-    ],
-  },
-};
