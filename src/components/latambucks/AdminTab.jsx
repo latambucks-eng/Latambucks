@@ -290,6 +290,10 @@ useEffect(() => {
       {/* Toggle TimeWall (modo Próximamente) */}
       <AdminTimewall />
 
+      
+      {/* Generador de Alertas para Facebook */}
+      <AdminAlertaFacebook />
+
       {/* Disputas pendientes */}
       <AdminRecargasPaypal />
 
