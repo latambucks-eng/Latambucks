@@ -207,12 +207,12 @@ export default {
           "Está prohibido autorreferirse o crear cuentas falsas para generar comisiones.",
           "La comisión no se acredita sobre bonos de bienvenida ni saldo promocional; solo sobre microtareas completadas válidamente.",
           "La Plataforma se reserva el derecho de modificar el porcentaje de comisión o deshabilitar el sistema de referidos con previo aviso.",
-        ],
+              ],
         closing: [
           "El sistema de referidos no constituye un esquema piramidal ni de inversión: la comisión se otorga únicamente sobre la actividad real del referido y no requiere pago alguno por parte del referido para participar.",
         ],
       },
-           {
+      {
         title: "20. Canales oficiales de la comunidad (WhatsApp y Facebook)",
         paragraphs: [
           "La Plataforma mantiene un **canal oficial de WhatsApp** y un **grupo oficial en Facebook** de acceso libre y gratuito, destinados a compartir novedades, alertas de encuestas, avisos del sistema, feedback y comprobantes de pago de la comunidad.",
@@ -221,12 +221,15 @@ export default {
           "La participación es voluntaria y requiere una cuenta de WhatsApp o Facebook, sujeta a los términos y la política de privacidad de Meta. LatamBucks no opera esas aplicaciones ni es responsable por su funcionamiento, disponibilidad o tratamiento de datos.",
         ],
       },
+    ],
+  },
 
   en: {
     title: "Terms & Conditions",
     subtitle: "Last updated: October 2026",
     sections: [
       {
+
         title: "1. Acceptance of the terms",
         paragraphs: [
           "By signing up and using LatamBucks (\"the Platform\"), you fully and unreservedly accept these Terms & Conditions (\"the Terms\"). If you disagree with any of them, you must not sign up or use the Platform.",
