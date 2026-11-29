@@ -18,6 +18,7 @@ const TABS = [
   { id: "timewall", path: "/timewall", labelKey: "nav.ofertas", icon: "flame" },
   { id: "tareas-anunciantes", path: "/tareas-anunciantes", labelKey: "nav.tareas", icon: "history" },
   { id: "cupones", path: "/cupones", label: "🎁 Cupones", icon: "flame" },
+  { id: "impulso-social", path: "/impulso-social", label: "🚀 Impulso Social", icon: "flame" },
   { id: "perfil", path: "/perfil", labelKey: "nav.perfil", icon: "user" },
   { id: "anunciante", path: "/anunciante", labelKey: "nav.anunciante", icon: "megaphone" },
   { id: "admin", path: "/admin", labelKey: "nav.admin", icon: "shield" },
@@ -100,12 +101,16 @@ function NavItems({ tabs, onEncuestas, onNavigate }) {
                       : "text-muted-foreground group-hover:text-foreground"
                   }`}
                 >
-                  {id === "cupones"
+                    {id === "cupones"
                     ? lang === "en"
                       ? "🎁 Coupons"
                       : lang === "pt"
                       ? "🎁 Cupons"
                       : "🎁 Cupones"
+                    : id === "impulso-social"
+                    ? lang === "en"
+                      ? "🚀 Social Boost"
+                      : "🚀 Impulso Social"
                     : label || t(labelKey)}
                 </span>
               </>
