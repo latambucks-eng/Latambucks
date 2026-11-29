@@ -60,7 +60,7 @@ const AppRoutes = () => {
       {/* LatamBucks deriva su pestaña activa de la URL (useLocation), sin
           <Routes> anidado propio. Se monta como layout route que cubre la
           raíz y todas las rutas de pestaña. */}
-      <Route element={<LatamBucks />}>
+        <Route element={<LatamBucks />}>
         <Route path="/" element={null} />
         <Route path="/inicio" element={null} />
         <Route path="/ganar" element={null} />
@@ -74,6 +74,7 @@ const AppRoutes = () => {
         <Route path="/perfil" element={null} />
         <Route path="/admin" element={null} />
         <Route path="/anunciante" element={null} />
+       <Route path="/impulso-social" element={null} />
       </Route>
       <Route path="/actualizar-clave" element={<ActualizarClave />} />
       <Route path="/faq" element={<Faq />} />
