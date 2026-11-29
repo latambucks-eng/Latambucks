@@ -8,6 +8,7 @@ import TareasAnunciantesTab from "@/components/latambucks/TareasAnunciantesTab";
 import EncuestasTab from "@/components/latambucks/EncuestasTab";
 import TimeWallTab from "@/components/latambucks/TimeWallTab";
 import CuponesCatalogo from "@/components/latambucks/CuponesCatalogo";
+import ImpulsoSocial from "@/components/latambucks/ImpulsoSocial";
 import WithdrawalsTab from "@/components/latambucks/WithdrawalsTab";
 import ReferidosTab from "@/components/latambucks/ReferidosTab";
 import ProfileTab from "@/components/latambucks/ProfileTab";
@@ -185,6 +186,7 @@ function renderTab(path, isAdmin, isAnunciante) {
   if (path === "/encuestas") return <EncuestasTab />;
   if (path === "/timewall") return <TimeWallTab />;
   if (path === "/cupones") return <CuponesCatalogo />;
+  if (path === "/impulso-social") return <ImpulsoSocial />;
   if (path === "/retiros") return <WithdrawalsTab />;
   if (path === "/referidos") return <ReferidosTab />;
   if (path === "/perfil") return <ProfileTab />;
