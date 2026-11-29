@@ -631,43 +631,48 @@ const filteredServices = useMemo(() => {
           )}
         </form>
 
-        {/* Tarjeta Lateral: Resumen en Tiempo Real */}
-        <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col justify-between space-y-6 h-fit">
-          <div className="space-y-4">
-            <h3 className="text-base font-bold text-white border-b border-slate-800 pb-3">
-              {t.summaryTitle}
-            </h3>
+            {/* Columna Lateral: Resumen en Tiempo Real + Métodos de Pago */}
+        <div className="space-y-4 h-fit">
+          <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <h3 className="text-base font-bold text-white border-b border-slate-800 pb-3">
+                {t.summaryTitle}
+              </h3>
 
-            {currentService && (
-              <div className="space-y-2 text-xs text-slate-400">
-                <p className="text-slate-200 font-semibold text-sm leading-snug">
-                  {currentService.name}
-                </p>
-                <p>{currentService.category}</p>
-              </div>
-            )}
+              {currentService && (
+                <div className="space-y-2 text-xs text-slate-400">
+                  <p className="text-slate-200 font-semibold text-sm leading-snug">
+                    {currentService.name}
+                  </p>
+                  <p>{currentService.category}</p>
+                </div>
+              )}
 
-            <div className="bg-[#0d0f14] border border-slate-800 rounded-xl p-4 space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-400">{t.totalPoints}</span>
-                <span className="text-xl font-extrabold text-orange-400">
-                  {totalPoints.toLocaleString("es-AR")} pts
-                </span>
+              <div className="bg-[#0d0f14] border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-slate-400">{t.totalPoints}</span>
+                  <span className="text-xl font-extrabold text-orange-400">
+                    {totalPoints.toLocaleString("es-AR")} pts
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-xs border-t border-slate-800/80 pt-2">
+                  <span className="text-slate-500">{t.equivUsd}</span>
+                  <span className="text-emerald-400 font-semibold">${totalUsd} USD</span>
+                </div>
               </div>
-              <div className="flex items-center justify-between text-xs border-t border-slate-800/80 pt-2">
-                <span className="text-slate-500">{t.equivUsd}</span>
-                <span className="text-emerald-400 font-semibold">${totalUsd} USD</span>
-              </div>
+            </div>
+
+            <div className="space-y-1.5 text-xs text-slate-400 border-t border-slate-800 pt-4">
+              <p>• 1.000 puntos = $1.00 USD</p>
+              <p>• Inicio automático en pocos minutos</p>
+              <p>• Reembolso automático en puntos si una orden es rechazada</p>
             </div>
           </div>
 
-          <div className="space-y-1.5 text-xs text-slate-400 border-t border-slate-800 pt-4">
-            <p>• 1.000 puntos = $1.00 USD</p>
-            <p>• Inicio automático en pocos minutos</p>
-            <p>• Reembolso automático en puntos si una orden es rechazada</p>
-          </div>
+          <RecargaSaldo />
         </div>
       </div>
+
 
       {/* 3. Historial de Pedidos del Usuario */}
       <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 space-y-4">
