@@ -417,6 +417,7 @@ const filteredServices = useMemo(() => {
           </span>
           <h1 className="text-2xl font-bold text-white">{t.title}</h1>
           <p className="text-sm text-slate-400 max-w-2xl">{t.subtitle}</p>
+           </div>
         <div className="bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[230px] flex flex-col justify-between gap-2">
           <span className="text-xs text-indigo-300">{t.availableBalance}</span>
           <div className="flex items-baseline justify-between gap-2">
