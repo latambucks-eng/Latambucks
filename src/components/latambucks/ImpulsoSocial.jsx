@@ -208,6 +208,7 @@ const NETWORK_CARDS = [
 ];
 
 export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
+const { user, token } = useLatamBucks();
 const { lang } = useI18n();
 const t = LABELS[lang] || LABELS.es;
 const [services, setServices] = useState([]);
