@@ -41,7 +41,7 @@ export default function RecargaCripto() {
   return (
     <div>
       <div className="grid grid-cols-3 gap-2">
-        {PAQUETES_USD.map((usd) => (
+        {[2, ...PAQUETES_USD.filter((x) => x !== 2)].map((usd) => (
           <button
             key={usd}
             type="button"
