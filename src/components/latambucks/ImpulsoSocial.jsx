@@ -4,7 +4,7 @@ import { Sparkles, Music2, Send, Camera, Youtube, Share2, MessageSquare, Radio }
 
 
 const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL || "https://ednvcqdyeakdsssrpgdg.supabase.co/";
+  import.meta.env.VITE_SUPABASE_URL || "https://ednvcqdyeakdsssrpgdg.supabase.co";
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
 
 function getStoredSession() {
