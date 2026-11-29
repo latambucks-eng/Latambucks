@@ -434,7 +434,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
           <p className="text-sm text-slate-400 max-w-2xl">{t.subtitle}</p>
            </div>
         <div className="bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[230px] flex flex-col justify-between gap-2">
-          <span className="text-xs text-indigo-300">{t.availableBalance}</span>
+         <span className="text-xs text-indigo-300">Saldo habilitado para Impulso Social</span>
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-2xl font-extrabold text-white">
               {balancePoints.toLocaleString("es-AR")}{" "}
@@ -444,14 +444,14 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
               ${(balancePoints / 1000).toFixed(2)} USD
             </span>
           </div>
-          {onGoRecharge && (
-            <button
-              type="button"
-              onClick={onGoRecharge}
-              className="mt-1 w-full py-1.5 px-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold transition"
-            >
-              {t.rechargeBtn}
-            </button>
+          {promoBonusPoints > 0 ? (
+            <span className="text-[11px] leading-snug text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1.5">
+              🎁 Tenés {promoBonusPoints} pts de bono regalo (solo válidos para campañas). Aquí usás puntos ganados o recargas.
+            </span>
+          ) : (
+            <span className="text-[11px] text-indigo-300/80">
+              Válido con puntos ganados en tareas o recargas.
+            </span>
           )}
         </div>
       </div>
