@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n/LanguageContext";
+import { useLatamBucks } from "@/lib/latambucksStore";
 import { Sparkles, Music2, Send, Camera, Youtube, Share2, MessageSquare, Radio } from "lucide-react";
 
+const SUPABASE_URL = "https://ednvcqdyeakdsssrpgdg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_gF_BcQPjHQAykcpjjaNEfw_ZKZgJYyj";
 
-const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL || "https://ednvcqdyeakdsssrpgdg.supabase.co";
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
 
 function getStoredSession() {
   try {
