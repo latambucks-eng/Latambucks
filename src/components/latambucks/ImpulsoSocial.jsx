@@ -208,31 +208,38 @@ const NETWORK_CARDS = [
 ];
 
 export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
-const { user, token } = useLatamBucks();
-const { lang } = useI18n();
-const t = LABELS[lang] || LABELS.es;
-const [services, setServices] = useState([]);
-const [orders, setOrders] = useState([]);
-const [balancePoints, setBalancePoints] = useState(
-Number(userProfile?.saldo_disponible || 0)
-);
-const [loading, setLoading] = useState(true);
-const [selectedNetwork, setSelectedNetwork] = useState("tiktok");
-const [search, setSearch] = useState("");
-const [selectedCategory, setSelectedCategory] = useState("");
-const [selectedServiceId, setSelectedServiceId] = useState("");
-const [link, setLink] = useState("");
-const [quantity, setQuantity] = useState(1000);
-const [submitting, setSubmitting] = useState(false);
-const [feedback, setFeedback] = useState(null);
-useEffect(() => {
-if (userProfile?.saldo_disponible !== undefined) {
-setBalancePoints(Number(userProfile.saldo_disponible));
-}
-}, [userProfile]);
+  const { user, token } = useLatamBucks();
+  const { lang } = useI18n();
+  const t = LABELS[lang] || LABELS.es;
+
+  const [services, setServices] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [balancePoints, setBalancePoints] = useState(
+    Number(userProfile?.saldo_disponible || 0)
+  );
+  const [promoBonusPoints, setPromoBonusPoints] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  const [selectedNetwork, setSelectedNetwork] = useState("tiktok");
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedServiceId, setSelectedServiceId] = useState("");
+  const [link, setLink] = useState("");
+  const [quantity, setQuantity] = useState(1000);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
+  useEffect(() => {
+    if (userProfile?.saldo_disponible !== undefined) {
+      setBalancePoints(Number(userProfile.saldo_disponible));
+    }
+
+  }, [userProfile]);
+
   useEffect(() => {
     let active = true;
-        async function initData() {
+    async function initData() {
       setLoading(true);
       try {
         const headers = {
@@ -276,8 +283,10 @@ setBalancePoints(Number(userProfile.saldo_disponible));
           if (Array.isArray(perfData) && perfData.length > 0) {
             const row = perfData.at(0);
             const disp = Number(row.saldo_disponible || 0);
-            const promoGastable = Math.max(0, Number(row.saldo_promocion || 0) - 500);
+            const rawPromo = Number(row.saldo_promocion || 0);
+            const promoGastable = Math.max(0, rawPromo - 500);
             setBalancePoints(disp + promoGastable);
+            setPromoBonusPoints(Math.min(rawPromo, 500));
           }
           if (Array.isArray(ordData)) {
             setOrders(ordData);
@@ -295,7 +304,7 @@ setBalancePoints(Number(userProfile.saldo_disponible));
     };
   }, [token, user?.id]);
 
-const filteredServices = useMemo(() => {
+  const filteredServices = useMemo(() => {
     const netObj = NETWORK_CARDS.find((n) => n.id === selectedNetwork);
     const q = search.trim().toLowerCase();
 
@@ -313,6 +322,19 @@ const filteredServices = useMemo(() => {
   const categories = useMemo(() => {
     return Array.from(new Set(filteredServices.map((s) => s.category)));
   }, [filteredServices]);
+
+  useEffect(() => {
+    if (categories.length > 0 && !categories.includes(selectedCategory)) {
+      setSelectedCategory(categories.at(0));
+    } else if (categories.length === 0) {
+      setSelectedCategory("");
+    }
+  }, [categories, selectedCategory]);
+
+  const categoryServices = useMemo(() => {
+    return filteredServices.filter((s) => s.category === selectedCategory);
+  }, [filteredServices, selectedCategory]);
+
 
   useEffect(() => {
     if (categories.length > 0 && !categories.includes(selectedCategory)) {
