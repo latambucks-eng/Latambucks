@@ -319,17 +319,6 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
     });
   }, [services, selectedNetwork, search]);
 
-  const categories = useMemo(() => {
-    return Array.from(new Set(filteredServices.map((s) => s.category)));
-  }, [filteredServices]);
-
-  useEffect(() => {
-    if (categories.length > 0 && !categories.includes(selectedCategory)) {
-      setSelectedCategory(categories.at(0));
-    } else if (categories.length === 0) {
-      setSelectedCategory("");
-    }
-  }, [categories, selectedCategory]);
  const categories = useMemo(() => {
     return Array.from(new Set(filteredServices.map((s) => s.category)));
   }, [filteredServices]);
