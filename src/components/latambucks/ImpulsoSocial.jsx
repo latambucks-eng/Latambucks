@@ -330,15 +330,13 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
       setSelectedCategory("");
     }
   }, [categories, selectedCategory]);
-
-  const categoryServices = useMemo(() => {
-    return filteredServices.filter((s) => s.category === selectedCategory);
-  }, [filteredServices, selectedCategory]);
-
+ const categories = useMemo(() => {
+    return Array.from(new Set(filteredServices.map((s) => s.category)));
+  }, [filteredServices]);
 
   useEffect(() => {
     if (categories.length > 0 && !categories.includes(selectedCategory)) {
-      setSelectedCategory(categories);
+      setSelectedCategory(categories.at(0));
     } else if (categories.length === 0) {
       setSelectedCategory("");
     }
@@ -352,7 +350,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
     if (categoryServices.length > 0) {
       const exists = categoryServices.some((s) => String(s.id) === String(selectedServiceId));
       if (!exists) {
-        const first = categoryServices;
+        const first = categoryServices.at(0);
         setSelectedServiceId(String(first.id));
         setQuantity(Math.max(first.min_qty, 100));
       }
