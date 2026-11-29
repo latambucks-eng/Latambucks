@@ -710,7 +710,7 @@ const filteredServices = useMemo(() => {
                           : ord.status === "canceled"
                           ? t.statusCanceled
                           : t.statusProcessing}
-                      </span>
+                     </span>
                     </td>
                   </tr>
                 ))}
@@ -721,5 +721,6 @@ const filteredServices = useMemo(() => {
       </div>
     </div>
   );
+}
 
 
