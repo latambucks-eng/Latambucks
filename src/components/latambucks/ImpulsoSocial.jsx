@@ -206,7 +206,6 @@ const NETWORK_CARDS = [
   },
 ];
 
-
 export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
 const { lang } = useI18n();
 const t = LABELS[lang] || LABELS.es;
