@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n/LanguageContext";
 import { useLatamBucks } from "@/lib/latambucksStore";
+import RecargaSaldo from "@/components/latambucks/RecargaSaldo";
 import { Sparkles, Music2, Send, Camera, Youtube, Share2, MessageSquare, Radio } from "lucide-react";
 
 const SUPABASE_URL = "https://ednvcqdyeakdsssrpgdg.supabase.co";
@@ -230,15 +231,15 @@ setBalancePoints(Number(userProfile.saldo_disponible));
 }, [userProfile]);
   useEffect(() => {
     let active = true;
-    async function initData() {
+        async function initData() {
       setLoading(true);
       try {
-        const session = getStoredSession();
-        const authToken = session?.accessToken || SUPABASE_ANON_KEY;
         const headers = {
           apikey: SUPABASE_ANON_KEY,
-          Authorization: "Bearer " + authToken,
         };
+        if (token) {
+          headers.Authorization = "Bearer " + token;
+        }
 
         const srvRes = await fetch(
           SUPABASE_URL +
@@ -249,19 +250,19 @@ setBalancePoints(Number(userProfile.saldo_disponible));
         if (!active) return;
         setServices(Array.isArray(srvData) ? srvData : []);
 
-        if (session?.userId && session?.accessToken) {
+        if (user?.id && token) {
           const [perfRes, ordRes] = await Promise.all([
             fetch(
               SUPABASE_URL +
                 "/rest/v1/perfiles?id=eq." +
-                session.userId +
-                "&select=saldo_disponible",
+                user.id +
+                "&select=saldo_disponible,saldo_promocion",
               { headers }
             ),
             fetch(
               SUPABASE_URL +
                 "/rest/v1/smm_orders?user_id=eq." +
-                session.userId +
+                user.id +
                 "&select=*,smm_services(name,category)&order=created_at.desc&limit=30",
               { headers }
             ),
@@ -271,8 +272,11 @@ setBalancePoints(Number(userProfile.saldo_disponible));
           const ordData = await ordRes.json();
           if (!active) return;
 
-          if (Array.isArray(perfData) && perfData) {
-            setBalancePoints(Number(perfData.saldo_disponible || 0));
+          if (Array.isArray(perfData) && perfData.length > 0) {
+            const row = perfData.at(0);
+            const disp = Number(row.saldo_disponible || 0);
+            const promoGastable = Math.max(0, Number(row.saldo_promocion || 0) - 500);
+            setBalancePoints(disp + promoGastable);
           }
           if (Array.isArray(ordData)) {
             setOrders(ordData);
@@ -288,7 +292,8 @@ setBalancePoints(Number(userProfile.saldo_disponible));
     return () => {
       active = false;
     };
-  }, []);
+  }, [token, user?.id]);
+
 const filteredServices = useMemo(() => {
     const netObj = NETWORK_CARDS.find((n) => n.id === selectedNetwork);
     const q = search.trim().toLowerCase();
