@@ -8,6 +8,7 @@ import AdminAvisos from "@/components/latambucks/AdminAvisos";
 import AdminAvisosUsuario from "@/components/latambucks/AdminAvisosUsuario";
 import AdminTimewall from "@/components/latambucks/AdminTimewall";
 import AdminAlertaFacebook from "@/components/latambucks/AdminAlertaFacebook";
+import AdminSmm from "@/components/latambucks/AdminSmm";
 import { Shield, Loader2, Check, X, Inbox, Megaphone, FileCheck2 } from "lucide-react";
 import Icon3D from "@/components/latambucks/Icon3D";
 
@@ -174,6 +175,7 @@ useEffect(() => {
           {autoBusy ? t("adm.auto.running") : t("adm.auto.run")}
         </button>
       </section>
+      <AdminSmm />
 
       {/* Campañas pendientes de aprobación */}
       <section className="space-y-3">
