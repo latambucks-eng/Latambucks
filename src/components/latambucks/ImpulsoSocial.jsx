@@ -228,362 +228,497 @@ if (userProfile?.saldo_disponible !== undefined) {
 setBalancePoints(Number(userProfile.saldo_disponible));
 }
 }, [userProfile]);
-useEffect(() => {
-let active = true;
-async function initData() {
-setLoading(true);
-try {
-const session = getStoredSession();
-const authToken = session?.accessToken || SUPABASE_ANON_KEY;
-const headers = {
-apikey: SUPABASE_ANON_KEY,
-Authorization: Bearer ${authToken},
-};
-const srvRes = await fetch(
-${SUPABASE_URL}/rest/v1/smm_services?active=eq.true&select=*&order=category.asc,user_rate_points.asc&limit=1000,
-{ headers }
-);
-const srvData = await srvRes.json();
-if (!active) return;
-setServices(Array.isArray(srvData) ? srvData : []);
-if (session?.userId && session?.accessToken) {
-const [perfRes, ordRes] = await Promise.all([
-fetch(
-${SUPABASE_URL}/rest/v1/perfiles?id=eq.${session.userId}&select=saldo_disponible,
-{ headers }
-),
-fetch(
-${SUPABASE_URL}/rest/v1/smm_orders?user_id=eq.${session.userId}&select=*,smm_services(name,category)&order=created_at.desc&limit=30,
-{ headers }
-),
-]);
-const perfData = await perfRes.json();
-const ordData = await ordRes.json();
-if (!active) return;
-if (Array.isArray(perfData) && perfData[0]) {
-setBalancePoints(Number(perfData[0].saldo_disponible || 0));
-}
-if (Array.isArray(ordData)) {
-setOrders(ordData);
-}
-}
-} catch (err) {
-console.error("Error cargando Impulso Social:", err);
-} finally {
-if (active) setLoading(false);
-}
-}
-initData();
-return () => {
-active = false;
-};
-}, []);
+  useEffect(() => {
+    let active = true;
+    async function initData() {
+      setLoading(true);
+      try {
+        const session = getStoredSession();
+        const authToken = session?.accessToken || SUPABASE_ANON_KEY;
+        const headers = {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + authToken,
+        };
+
+        const srvRes = await fetch(
+          SUPABASE_URL +
+            "/rest/v1/smm_services?active=eq.true&select=*&order=category.asc,user_rate_points.asc&limit=1000",
+          { headers }
+        );
+        const srvData = await srvRes.json();
+        if (!active) return;
+        setServices(Array.isArray(srvData) ? srvData : []);
+
+        if (session?.userId && session?.accessToken) {
+          const [perfRes, ordRes] = await Promise.all([
+            fetch(
+              SUPABASE_URL +
+                "/rest/v1/perfiles?id=eq." +
+                session.userId +
+                "&select=saldo_disponible",
+              { headers }
+            ),
+            fetch(
+              SUPABASE_URL +
+                "/rest/v1/smm_orders?user_id=eq." +
+                session.userId +
+                "&select=*,smm_services(name,category)&order=created_at.desc&limit=30",
+              { headers }
+            ),
+          ]);
+
+          const perfData = await perfRes.json();
+          const ordData = await ordRes.json();
+          if (!active) return;
+
+          if (Array.isArray(perfData) && perfData) {
+            setBalancePoints(Number(perfData.saldo_disponible || 0));
+          }
+          if (Array.isArray(ordData)) {
+            setOrders(ordData);
+          }
+        }
+      } catch (err) {
+        console.error("Error cargando Impulso Social:", err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    initData();
+    return () => {
+      active = false;
+    };
+  }, []);
 const filteredServices = useMemo(() => {
-const netObj = NETWORK_CARDS.find((n) => n.id === selectedNetwork);
-const q = search.trim().toLowerCase();
-return services.filter((s) => {
-const fullText = ${s.category} ${s.name}.toLowerCase();
-if (netObj && netObj.keywords.length > 0) {
-const matchesNet = netObj.keywords.some((kw) => fullText.includes(kw));
-if (!matchesNet) return false;
-}
-if (q && !fullText.includes(q)) return false;
-return true;
-});
-}, [services, selectedNetwork, search]);
-const categories = useMemo(() => {
-return Array.from(new Set(filteredServices.map((s) => s.category)));
-}, [filteredServices]);
-useEffect(() => {
-if (categories.length > 0 && !categories.includes(selectedCategory)) {
-setSelectedCategory(categories[0]);
-} else if (categories.length === 0) {
-setSelectedCategory("");
-}
-}, [categories, selectedCategory]);
-const categoryServices = useMemo(() => {
-return filteredServices.filter((s) => s.category === selectedCategory);
-}, [filteredServices, selectedCategory]);
-useEffect(() => {
-if (categoryServices.length > 0) {
-const exists = categoryServices.some((s) => String(s.id) === String(selectedServiceId));
-if (!exists) {
-const first = categoryServices[0];
-setSelectedServiceId(String(first.id));
-setQuantity(Math.max(first.min_qty, 100));
-}
-} else {
-setSelectedServiceId("");
-}
-}, [categoryServices, selectedServiceId]);
-const currentService = useMemo(() => {
-return categoryServices.find((s) => String(s.id) === String(selectedServiceId)) || null;
-}, [categoryServices, selectedServiceId]);
-const totalPoints = useMemo(() => {
-if (!currentService || !quantity || quantity <= 0) return 0;
-return Number(((Number(quantity) / 1000) * Number(currentService.user_rate_points)).toFixed(2));
-}, [currentService, quantity]);
-const totalUsd = useMemo(() => {
-return (totalPoints / 1000).toFixed(2);
-}, [totalPoints]);
-const hasEnoughBalance = balancePoints >= totalPoints && totalPoints > 0;
-async function handleOrderSubmit(e) {
-e.preventDefault();
-if (!currentService || !link.trim() || submitting) return;
-const session = getStoredSession();
-if (!session?.accessToken) {
-setFeedback({ type: "error", text: "Iniciá sesión nuevamente para realizar un pedido." });
-return;
-}
-setFeedback(null);
-setSubmitting(true);
-try {
-const res = await fetch(${SUPABASE_URL}/functions/v1/create-smm-order, {
-method: "POST",
-headers: {
-"Content-Type": "application/json",
-apikey: SUPABASE_ANON_KEY,
-Authorization: Bearer ${session.accessToken},
-},
-body: JSON.stringify({
-service_id: currentService.id,
-link: link.trim(),
-quantity: Number(quantity),
-}),
-});
-const data = await res.json();
-if (!res.ok || data?.error) {
-throw new Error(data?.error || "Error al procesar el pedido");
-}
-setBalancePoints((prev) => Number(Math.max(0, prev - totalPoints).toFixed(2)));
-if (data?.order) {
-setOrders((prev) => [
-{
-...data.order,
-smm_services: { name: currentService.name, category: currentService.category },
-},
-...prev,
-]);
-}
-setLink("");
-setFeedback({
-type: "success",
-text: t.orderSuccess.replace("{id}", data?.order?.provider_order_id || "OK"),
-});
-} catch (err) {
-setFeedback({
-type: "error",
-text: err.message || "Error inesperado al enviar el pedido",
-});
-} finally {
-setSubmitting(false);
-}
-}
-return (
+    const netObj = NETWORK_CARDS.find((n) => n.id === selectedNetwork);
+    const q = search.trim().toLowerCase();
 
-{/* Cabecera + Saldo disponible */}
+    return services.filter((s) => {
+      const fullText = (String(s.category || "") + " " + String(s.name || "")).toLowerCase();
+      if (netObj && netObj.keywords.length > 0) {
+        const matchesNet = netObj.keywords.some((kw) => fullText.includes(kw));
+        if (!matchesNet) return false;
+      }
+      if (q && !fullText.includes(q)) return false;
+      return true;
+    });
+  }, [services, selectedNetwork, search]);
+
+  const categories = useMemo(() => {
+    return Array.from(new Set(filteredServices.map((s) => s.category)));
+  }, [filteredServices]);
+
+  useEffect(() => {
+    if (categories.length > 0 && !categories.includes(selectedCategory)) {
+      setSelectedCategory(categories);
+    } else if (categories.length === 0) {
+      setSelectedCategory("");
+    }
+  }, [categories, selectedCategory]);
+
+  const categoryServices = useMemo(() => {
+    return filteredServices.filter((s) => s.category === selectedCategory);
+  }, [filteredServices, selectedCategory]);
+
+  useEffect(() => {
+    if (categoryServices.length > 0) {
+      const exists = categoryServices.some((s) => String(s.id) === String(selectedServiceId));
+      if (!exists) {
+        const first = categoryServices;
+        setSelectedServiceId(String(first.id));
+        setQuantity(Math.max(first.min_qty, 100));
+      }
+    } else {
+      setSelectedServiceId("");
+    }
+  }, [categoryServices, selectedServiceId]);
+
+  const currentService = useMemo(() => {
+    return categoryServices.find((s) => String(s.id) === String(selectedServiceId)) || null;
+  }, [categoryServices, selectedServiceId]);
+
+  const totalPoints = useMemo(() => {
+    if (!currentService || !quantity || quantity <= 0) return 0;
+    return Number(((Number(quantity) / 1000) * Number(currentService.user_rate_points)).toFixed(2));
+  }, [currentService, quantity]);
+
+  const totalUsd = useMemo(() => {
+    return (totalPoints / 1000).toFixed(2);
+  }, [totalPoints]);
+
+  const hasEnoughBalance = balancePoints >= totalPoints && totalPoints > 0;
+
+  async function handleOrderSubmit(e) {
+    e.preventDefault();
+    if (!currentService || !link.trim() || submitting) return;
+
+    const session = getStoredSession();
+    if (!session?.accessToken) {
+      setFeedback({ type: "error", text: "Iniciá sesión nuevamente para realizar un pedido." });
+      return;
+    }
+
+    setFeedback(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch(SUPABASE_URL + "/functions/v1/create-smm-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + session.accessToken,
+        },
+        body: JSON.stringify({
+          service_id: currentService.id,
+          link: link.trim(),
+          quantity: Number(quantity),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || data?.error) {
+        throw new Error(data?.error || "Error al procesar el pedido");
+      }
+
+      setBalancePoints((prev) => Number(Math.max(0, prev - totalPoints).toFixed(2)));
+      if (data?.order) {
+        setOrders((prev) => [
+          {
+            ...data.order,
+            smm_services: { name: currentService.name, category: currentService.category },
+          },
+          ...prev,
+        ]);
+      }
+
+      setLink("");
+      setFeedback({
+        type: "success",
+        text: t.orderSuccess.replace("{id}", data?.order?.provider_order_id || "OK"),
+      });
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        text: err.message || "Error inesperado al enviar el pedido",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-6 space-y-6 text-slate-100">
+      {/* Cabecera + Saldo disponible */}
+      <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-400 border border-orange-500/30">
+            🚀 {t.badge}
+          </span>
+          <h1 className="text-2xl font-bold text-white">{t.title}</h1>
+          <p className="text-sm text-slate-400 max-w-2xl">{t.subtitle}</p>
+        <div className="bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[230px] flex flex-col justify-between gap-2">
+          <span className="text-xs text-indigo-300">{t.availableBalance}</span>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-2xl font-extrabold text-white">
+              {balancePoints.toLocaleString("es-AR")}{" "}
+              <span className="text-xs font-normal text-indigo-300">pts</span>
+            </span>
+            <span className="text-sm font-semibold text-emerald-400">
+              ${(balancePoints / 1000).toFixed(2)} USD
+            </span>
+          </div>
+          {onGoRecharge && (
+            <button
+              type="button"
+              onClick={onGoRecharge}
+              className="mt-1 w-full py-1.5 px-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold transition"
+            >
+              {t.rechargeBtn}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 1. Tarjetas Visuales de Redes Sociales */}
+      <div className="space-y-3">
+        <h2 className="text-sm font-semibold text-slate-300">{t.selectNetwork}</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          {NETWORK_CARDS.map((net) => {
+            const isSelected = selectedNetwork === net.id;
+            const cardClass = isSelected
+              ? "flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border transition-all bg-gradient-to-b " +
+                net.accent +
+                " ring-2 ring-orange-500/60 scale-[1.02]"
+              : "flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border transition-all bg-[#13161f] border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200";
+
+            return (
+              <button
+                key={net.id}
+                type="button"
+                onClick={() => setSelectedNetwork(net.id)}
+                className={cardClass}
+              >
+                <div className={isSelected ? "" : "opacity-80"}>{net.icon}</div>
+                <span className="text-xs font-semibold text-center leading-tight">
+                  {net.id === "all" ? t.allNetworks : net.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Formulario Principal + Calculadora en Tiempo Real */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <form
+          onSubmit={handleOrderSubmit}
+          className="lg:col-span-2 bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 space-y-5"
+        >
+          <div>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none"
+            />
+          </div>
+
+          {loading ? (
+            <div className="py-10 text-center text-sm text-slate-400">{t.loading}</div>
+          ) : (
+            <>
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-300">
+                  {t.selectCategory}
+                </label>
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+                <label className="block text-xs font-semibold text-slate-300">
+                  {t.selectService}
+                </label>
+                <select
+                  value={selectedServiceId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setSelectedServiceId(id);
+                    const found = categoryServices.find((s) => String(s.id) === id);
+                    if (found) setQuantity(Math.max(found.min_qty, 100));
+                  }}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                >
+                  {categoryServices.map((srv) => (
+                    <option key={srv.id} value={srv.id}>
+                      #{srv.id} · {srv.name} — ({srv.user_rate_points} pts / 1K)
+                    </option>
+                  ))}
+                </select>
+
+                {currentService && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                    <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-medium">
+                      ✓ {t.guaranteeBadge}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                      {t.ratePer1k.replace("{rate}", currentService.user_rate_points)}
+                    </span>
+                  </div>
+                )}              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-300">
+                  {t.linkLabel}
+                </label>
+                <input
+                  type="url"
+                  required
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
+                  placeholder={t.linkPlaceholder}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-slate-300">
+                    {t.quantityLabel}
+                  </label>
+                  {currentService && (
+                    <span className="text-xs text-slate-400">
+                      {t.minMax
+                        .replace("{min}", currentService.min_qty.toLocaleString())
+                        .replace("{max}", currentService.max_qty.toLocaleString())}
+                    </span>
+                  )}
+                </div>
+
+                <input
+                  type="number"
+                  required
+                  min={currentService?.min_qty || 1}
+                  max={currentService?.max_qty || 1000000}
+                  value={quantity}
+                  onChange={(e) => setQuantity(Number(e.target.value))}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                />
+
+                {currentService && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {[currentService.min_qty, 500, 1000, 5000]
+                      .filter(
+                        (v, i, arr) =>
+                          v >= currentService.min_qty &&
+                          v <= currentService.max_qty &&
+                          arr.indexOf(v) === i
+                      )
+                      .map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setQuantity(preset)}
+                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition"
+                        >
+                          {preset.toLocaleString()}
+                        </button>
+                      ))}
+                  </div>
+                )}
+              </div>
+
+              {feedback && (
+                <div
+                  className={
+                    feedback.type === "success"
+                      ? "p-3.5 rounded-xl text-sm border bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
+                      : "p-3.5 rounded-xl text-sm border bg-red-500/15 border-red-500/40 text-red-300"
+                  }
+                >
+                  {feedback.text}
+                </div>
+              )}
+
+              {!hasEnoughBalance && totalPoints > 0 && (
+                <div className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs">
+                  ⚠️ {t.insufficientPoints}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting || !hasEnoughBalance || !currentService || !link.trim()}
+                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-orange-500/20 transition"
+              >
+                {submitting ? t.submittingBtn : t.submitBtn}
+              </button>
+            </>
+          )}
+        </form>
+
+        {/* Tarjeta Lateral: Resumen en Tiempo Real */}
+        <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col justify-between space-y-6 h-fit">
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-white border-b border-slate-800 pb-3">
+              {t.summaryTitle}
+            </h3>
+
+            {currentService && (
+              <div className="space-y-2 text-xs text-slate-400">
+                <p className="text-slate-200 font-semibold text-sm leading-snug">
+                  {currentService.name}
+                </p>
+                <p>{currentService.category}</p>
+              </div>
+            )}
+
+            <div className="bg-[#0d0f14] border border-slate-800 rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-slate-400">{t.totalPoints}</span>
+                <span className="text-xl font-extrabold text-orange-400">
+                  {totalPoints.toLocaleString("es-AR")} pts
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-xs border-t border-slate-800/80 pt-2">
+                <span className="text-slate-500">{t.equivUsd}</span>
+                <span className="text-emerald-400 font-semibold">${totalUsd} USD</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 text-xs text-slate-400 border-t border-slate-800 pt-4">
+            <p>• 1.000 puntos = $1.00 USD</p>
+            <p>• Inicio automático en pocos minutos</p>
+            <p>• Reembolso automático en puntos si una orden es rechazada</p>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Historial de Pedidos del Usuario */}
+      <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 space-y-4">
+        <h2 className="text-base font-bold text-white">{t.ordersTitle}</h2>
+
+        {orders.length === 0 ? (
+          <p className="text-sm text-slate-400 py-4">{t.noOrders}</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-slate-800 text-xs text-slate-400">
+                  <th className="py-3 px-3">{t.colDate}</th>
+                  <th className="py-3 px-3">{t.colService}</th>
+                  <th className="py-3 px-3">{t.colLink}</th>
+                  <th className="py-3 px-3">{t.colQty}</th>
+                  <th className="py-3 px-3">{t.colCost}</th>
+                  <th className="py-3 px-3">{t.colStatus}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/60 text-xs">
+                {orders.map((ord) => (
+                  <tr key={ord.id} className="hover:bg-slate-800/30">
+                    <td className="py-3 px-3 text-slate-400 whitespace-nowrap">
+                      {new Date(ord.created_at).toLocaleDateString()}
+                    </td>
+                    <td className="py-3 px-3 text-slate-200 font-medium max-w-[240px] truncate">
+                      {ord.smm_services?.name || "#" + ord.service_id}
+                    </td>
+                    <td className="py-3 px-3 text-indigo-400 max-w-[180px] truncate">
+                      <a href={ord.link} target="_blank" rel="noreferrer" className="hover:underline">
+                        {ord.link}
+                      </a>
+                    </td>
+                    <td className="py-3 px-3 text-slate-200 font-semibold">
+                      {Number(ord.quantity).toLocaleString()}
+                    </td>
+                    <td className="py-3 px-3 text-orange-400 font-semibold">
+                      {Number(ord.charge_points).toLocaleString()} pts
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                        {ord.status === "completed"
+                          ? t.statusCompleted
+                          : ord.status === "canceled"
+                          ? t.statusCanceled
+                          : t.statusProcessing}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 
 
-
-🚀 {t.badge}
-
-{t.title}
-{t.subtitle}
-{t.availableBalance}
-
-
-{balancePoints.toLocaleString("es-AR")}{" "}
-pts
-
-
-${(balancePoints / 1000).toFixed(2)} USD
-
-
-{onGoRecharge && (
-
-{t.rechargeBtn}
-
-)}
-
-{/* 1. Tarjetas Visuales de Redes Sociales */}
-
-{t.selectNetwork}
-
-{NETWORK_CARDS.map((net) => {
-const isSelected = selectedNetwork === net.id;
-return (
-<button
-key={net.id}
-type="button"
-onClick={() => setSelectedNetwork(net.id)}
-className={flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border transition-all ${ isSelected ? bg-gradient-to-b ${net.accent} ring-2 ring-orange-500/60 scale-[1.02] : "bg-[#13161f] border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200" }}
->
-<div className={isSelected ? "" : "opacity-80"}>{net.icon}
-
-{net.id === "all" ? t.allNetworks : net.name}
-
-
-);
-})}
-
-{/* 2. Formulario Principal + Calculadora en Tiempo Real */}
-
-
-
-<input
-type="text"
-value={search}
-onChange={(e) => setSearch(e.target.value)}
-placeholder={t.searchPlaceholder}
-className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none"
-/>
-{loading ? (
-{t.loading}
-) : (
-<>
-{t.selectCategory}
-<select
-value={selectedCategory}
-onChange={(e) => setSelectedCategory(e.target.value)}
-className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
->
-{categories.map((cat) => (
-
-{cat}
-
-))}
-
-{t.selectService}
-<select
-value={selectedServiceId}
-onChange={(e) => {
-const id = e.target.value;
-setSelectedServiceId(id);
-const found = categoryServices.find((s) => String(s.id) === id);
-if (found) setQuantity(Math.max(found.min_qty, 100));
-}}
-className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
->
-{categoryServices.map((srv) => (
-
-#{srv.id} · {srv.name} — ({srv.user_rate_points} pts / 1K)
-
-))}
-{currentService && (
-
-
-✓ {t.guaranteeBadge}
-
-
-{t.ratePer1k.replace("{rate}", currentService.user_rate_points)}
-
-
-)}
-{t.linkLabel}
-<input
-type="url"
-required
-value={link}
-onChange={(e) => setLink(e.target.value)}
-placeholder={t.linkPlaceholder}
-className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none"
-/>
-{t.quantityLabel}
-{currentService && (
-
-{t.minMax
-.replace("{min}", currentService.min_qty.toLocaleString())
-.replace("{max}", currentService.max_qty.toLocaleString())}
-
-)}
-<input
-type="number"
-required
-min={currentService?.min_qty || 1}
-max={currentService?.max_qty || 1000000}
-value={quantity}
-onChange={(e) => setQuantity(Number(e.target.value))}
-className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
-/>
-{currentService && (
-
-{[currentService.min_qty, 500, 1000, 5000]
-.filter(
-(v, i, arr) =>
-v >= currentService.min_qty &&
-v <= currentService.max_qty &&
-arr.indexOf(v) === i
-)
-.map((preset) => (
-<button
-key={preset}
-type="button"
-onClick={() => setQuantity(preset)}
-className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition"
->
-{preset.toLocaleString()}
-
-))}
-
-)}
-{feedback && (
-<div
-className={p-3.5 rounded-xl text-sm border ${ feedback.type === "success" ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300" : "bg-red-500/15 border-red-500/40 text-red-300" }}
->
-{feedback.text}
-
-)}
-{!hasEnoughBalance && totalPoints > 0 && (
-
-⚠️ {t.insufficientPoints}
-
-)}
-<button
-type="submit"
-disabled={submitting || !hasEnoughBalance || !currentService || !link.trim()}
-className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-orange-500/20 transition"
->
-{submitting ? t.submittingBtn : t.submitBtn}
-
-</>
-)}
-{/* Tarjeta Lateral: Resumen en Tiempo Real */}
-
-
-
-{t.summaryTitle}
-{currentService && (
-{currentService.name}
-{currentService.category}
-)}
-{t.totalPoints}
-
-{totalPoints.toLocaleString("es-AR")} pts
-
-
-
-{t.equivUsd}
-${totalUsd} USD
-
-
-• 1.000 puntos = $1.00 USD
-• Inicio automático en pocos minutos
-• Reembolso automático en puntos si una orden es rechazada
-{/* 3. Historial de Pedidos del Usuario */}
-
-{t.ordersTitle}
-{orders.length === 0 ? (
-{t.noOrders}
-) : (
-{orders.map((ord) => (
-))}
-
-{t.colDate}	{t.colService}	{t.colLink}	{t.colQty}	{t.colCost}	{t.colStatus}
-{new Date(ord.created_at).toLocaleDateString()}
-	{ord.smm_services?.name || #${ord.service_id}}		{Number(ord.quantity).toLocaleString()}	{Number(ord.charge_points).toLocaleString()} pts	
-
-)}
-
-
-);
-}
