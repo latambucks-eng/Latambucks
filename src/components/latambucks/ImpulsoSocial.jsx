@@ -304,20 +304,71 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
     };
   }, [token, user?.id]);
 
-  const filteredServices = useMemo(() => {
+   const filteredServices = useMemo(() => {
     const netObj = NETWORK_CARDS.find((n) => n.id === selectedNetwork);
-    const q = search.trim().toLowerCase();
+    const rawQ = search.trim().toLowerCase();
+
+    const wordMap = {
+      seguidores: ["followers", "follower", "seguidores"],
+      seguidor: ["followers", "follower", "seguidor"],
+      vistas: ["views", "view", "vistas"],
+      vista: ["views", "view", "vista"],
+      visualizaciones: ["views", "view"],
+      visualizacoes: ["views", "view"],
+      reproducciones: ["views", "plays", "reproducciones"],
+      reproducoes: ["views", "plays"],
+      likes: ["likes", "like"],
+      gusta: ["likes", "like"],
+      curtidas: ["likes", "like"],
+      curtida: ["likes", "like"],
+      miembros: ["members", "member", "miembros"],
+      membros: ["members", "member", "membros"],
+      suscriptores: ["subscribers", "subscriber", "suscriptores"],
+      inscritos: ["subscribers", "subscriber", "inscritos"],
+      comentarios: ["comments", "comment", "comentarios"],
+      compartidos: ["shares", "share", "repost"],
+      compartilhamentos: ["shares", "share", "repost"],
+      reacciones: ["reactions", "reaction"],
+      reacoes: ["reactions", "reaction"],
+      guardados: ["saves", "save"],
+      salvos: ["saves", "save"],
+      horas: ["watch time", "watchtime", "hours"],
+      oyentes: ["listeners", "plays"],
+      ouvintes: ["listeners", "plays"],
+      canal: ["channel", "canal"],
+      grupo: ["group", "grupo"],
+      perfil: ["profile", "perfil"],
+      video: ["video", "reels", "shorts"],
+      vivo: ["live", "livestream"],
+    };
+
+    const ignoreWords = ["de", "en", "para", "por", "con", "el", "la", "los", "las", "me", "do", "da", "dos", "das", "em", "no", "na"];
+    const words = rawQ
+      .split(/\s+/)
+      .filter((w) => w && !ignoreWords.includes(w));
+
+    const otherNetworks = ["tiktok", "telegram", "instagram", "youtube", "facebook", "twitter", "spotify", "twitch", "discord"];
+    const searchingSpecificNetwork = otherNetworks.some((n) => rawQ.includes(n));
 
     return services.filter((s) => {
       const fullText = (String(s.category || "") + " " + String(s.name || "")).toLowerCase();
-      if (netObj && netObj.keywords.length > 0) {
+
+      if (!searchingSpecificNetwork && netObj && netObj.keywords.length > 0) {
         const matchesNet = netObj.keywords.some((kw) => fullText.includes(kw));
         if (!matchesNet) return false;
       }
-      if (q && !fullText.includes(q)) return false;
+
+      for (let i = 0; i < words.length; i++) {
+        const w = words.at(i);
+        const variants = wordMap[w] || [w];
+        const matchesWord = variants.some((v) => fullText.includes(v));
+        if (!matchesWord) return false;
+      }
+
       return true;
     });
   }, [services, selectedNetwork, search]);
+
 
  const categories = useMemo(() => {
     return Array.from(new Set(filteredServices.map((s) => s.category)));
