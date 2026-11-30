@@ -214,10 +214,10 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
 
   const [services, setServices] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [balancePoints, setBalancePoints] = useState(
-    Number(userProfile?.saldo_disponible || 0)
-  );
+  const [earnedAndRechargePoints, setEarnedAndRechargePoints] = useState(0);
+  const [refundPoints, setRefundPoints] = useState(0);
   const [promoBonusPoints, setPromoBonusPoints] = useState(0);
+  const balancePoints = earnedAndRechargePoints + refundPoints;
   const [loading, setLoading] = useState(true);
 
   const [selectedNetwork, setSelectedNetwork] = useState("tiktok");
@@ -230,12 +230,6 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
-  useEffect(() => {
-    if (userProfile?.saldo_disponible !== undefined) {
-      setBalancePoints(Number(userProfile.saldo_disponible));
-    }
-
-  }, [userProfile]);
 
   useEffect(() => {
     let active = true;
@@ -258,13 +252,13 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
         if (!active) return;
         setServices(Array.isArray(srvData) ? srvData : []);
 
-        if (user?.id && token) {
+                if (user?.id && token) {
           const [perfRes, ordRes] = await Promise.all([
             fetch(
               SUPABASE_URL +
                 "/rest/v1/perfiles?id=eq." +
                 user.id +
-                "&select=saldo_disponible,saldo_promocion",
+                "&select=saldo_disponible,saldo_promocion,saldo_reembolso_smm",
               { headers }
             ),
             fetch(
@@ -284,14 +278,18 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
             const row = perfData.at(0);
             const disp = Number(row.saldo_disponible || 0);
             const rawPromo = Number(row.saldo_promocion || 0);
+            const reemb = Number(row.saldo_reembolso_smm || 0);
             const promoGastable = Math.max(0, rawPromo - 500);
-            setBalancePoints(disp + promoGastable);
+
+            setEarnedAndRechargePoints(disp + promoGastable);
+            setRefundPoints(reemb);
             setPromoBonusPoints(Math.min(rawPromo, 500));
           }
           if (Array.isArray(ordData)) {
             setOrders(ordData);
           }
         }
+
       } catch (err) {
         console.error("Error cargando Impulso Social:", err);
       } finally {
@@ -485,25 +483,52 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
           <p className="text-sm text-slate-400 max-w-2xl">{t.subtitle}</p>
            </div>
         <div className="bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[230px] flex flex-col justify-between gap-2">
-         <span className="text-xs text-indigo-300">Saldo habilitado para Impulso Social</span>
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-2xl font-extrabold text-white">
-              {balancePoints.toLocaleString("es-AR")}{" "}
-              <span className="text-xs font-normal text-indigo-300">pts</span>
-            </span>
-            <span className="text-sm font-semibold text-emerald-400">
-              ${(balancePoints / 1000).toFixed(2)} USD
+                <div className="bg-gradient-to-br from-indigo-950/95 via-[#17162b] to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[280px] flex flex-col gap-2.5">
+          {/* 1. Saldo Disponible */}
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="block text-[11px] font-medium text-indigo-300">
+                Saldo disponible (tareas y recargas)
+              </span>
+              <span className="text-xl font-extrabold text-white">
+                {earnedAndRechargePoints.toLocaleString("es-AR")}{" "}
+                <span className="text-xs font-normal text-indigo-300">pts</span>
+              </span>
+            </div>
+            <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
+              ${(earnedAndRechargePoints / 1000).toFixed(2)} USD
             </span>
           </div>
-          {promoBonusPoints > 0 ? (
-            <span className="text-[11px] leading-snug text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1.5">
-              🎁 Tenés {promoBonusPoints} pts de bono regalo (solo válidos para campañas). Aquí usás puntos ganados o recargas.
+
+          {/* 2. Saldo de Reembolso */}
+          <div className="flex items-center justify-between gap-3 border-t border-indigo-500/20 pt-2">
+            <div>
+              <span className="block text-[11px] font-medium text-sky-300">
+                Saldo de reembolso (crédito SMM)
+              </span>
+              <span className="text-sm font-bold text-sky-200">
+                {refundPoints.toLocaleString("es-AR")} pts
+              </span>
+            </div>
+            <span className="text-[11px] text-sky-300/80">
+              ${(refundPoints / 1000).toFixed(2)} USD
             </span>
-          ) : (
-            <span className="text-[11px] text-indigo-300/80">
-              Válido con puntos ganados en tareas o recargas.
+          </div>
+
+          {/* 3. Saldo No Disponible (Bono Regalo) */}
+          <div className="flex items-center justify-between gap-3 border-t border-indigo-500/20 pt-2 bg-amber-500/5 -mx-2 px-2 py-1.5 rounded-lg">
+            <div>
+              <span className="block text-[11px] font-medium text-amber-300">
+                Saldo no disponible (bono regalo)
+              </span>
+              <span className="text-[10px] text-amber-200/70">
+                Exclusivo para campañas internas
+              </span>
+            </div>
+            <span className="text-xs font-bold text-amber-400 shrink-0">
+              {promoBonusPoints.toLocaleString("es-AR")} pts
             </span>
-          )}
+          </div>
         </div>
       </div>
 
