@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useLatamBucks } from "@/lib/latambucksStore";
+import { supabase } from "@/lib/supabaseClient";
 import {
   RefreshCw,
   Loader2,
