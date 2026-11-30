@@ -207,7 +207,7 @@ export default {
           "Está prohibido autorreferirse o crear cuentas falsas para generar comisiones.",
           "La comisión no se acredita sobre bonos de bienvenida ni saldo promocional; solo sobre microtareas completadas válidamente.",
           "La Plataforma se reserva el derecho de modificar el porcentaje de comisión o deshabilitar el sistema de referidos con previo aviso.",
-              ],
+        ],
         closing: [
           "El sistema de referidos no constituye un esquema piramidal ni de inversión: la comisión se otorga únicamente sobre la actividad real del referido y no requiere pago alguno por parte del referido para participar.",
         ],
@@ -221,6 +221,24 @@ export default {
           "La participación es voluntaria y requiere una cuenta de WhatsApp o Facebook, sujeta a los términos y la política de privacidad de Meta. LatamBucks no opera esas aplicaciones ni es responsable por su funcionamiento, disponibilidad o tratamiento de datos.",
         ],
       },
+      {
+        title: "21. Servicios de Impulso Social (promoción en redes sociales)",
+        paragraphs: [
+          "**Naturaleza del servicio:** La sección Impulso Social permite a los usuarios utilizar sus puntos ganados en la Plataforma o su saldo de recarga habilitado para contratar servicios automatizados de visibilidad e interacción en redes sociales (tales como reproducciones, seguidores, reacciones, suscriptores o métricas similares), ejecutados mediante proveedores externos integrados vía API.",
+          "**Requisitos técnicos del enlace:** El usuario es el único responsable de verificar que el enlace o nombre de usuario ingresado sea correcto y que la cuenta, publicación, canal o perfil de destino se encuentre en modo público durante toda la ejecución del pedido. No se admiten cambios de enlace ni cancelaciones una vez que la orden fue enviada al sistema de procesamiento.",
+          "**Prohibición de uso de bonos promocionales:** Los puntos otorgados en concepto de bono promocional o regalo de bienvenida son de uso exclusivo para campañas internas de microtareas y no son válidos para contratar servicios en la sección Impulso Social.",
+          "**Independencia de plataformas terceras:** LatamBucks no está afiliada, patrocinada ni asociada con TikTok, Instagram, Facebook, YouTube, Telegram, X (Twitter), Spotify ni ninguna otra red social mencionada. La entrega se rige por la disponibilidad técnica de cada servicio y las políticas propias de cada plataforma.",
+        ],
+      },
+      {
+        title: "22. Cupones, códigos de descuento y ofertas de terceros",
+        paragraphs: [
+          "**Origen de las ofertas:** La Plataforma puede mostrar o difundir cupones, códigos de descuento, promociones y ofertas publicadas por **proveedores, marcas o tiendas externas** (en adelante, \"Comercios Terceros\"). Estas ofertas son creadas, administradas y ejecutadas exclusivamente por cada Comercio Tercero, no son propias de LatamBucks y no constituyen una oferta vinculante de la Plataforma.",
+          "**Ausencia de vínculo comercial:** LatamBucks actúa únicamente como canal de difusión. No vende ni entrega los productos o servicios ofrecidos por los Comercios Terceros, no participa en la negociación ni en la ejecución del pedido, no procesa el pago al Comercio Tercero y no es parte de la relación comercial que se genere entre el usuario y el Comercio Tercero.",
+          "**Reclamos exclusivos del Comercio Tercero:** Todo reclamo, consulta o controversia derivada de un cupón, código de descuento o promoción —incluyendo que el código no se aplique, que haya expirado, que las condiciones informadas no coincidan con la tienda, o cualquier problema con el pedido, la entrega, el pago, el cambio, la garantía o la calidad de los productos o servicios adquiridos en el Comercio Tercero— es de competencia y responsabilidad **exclusiva del Comercio Tercero**. El usuario debe dirigir su reclamo directamente a la tienda o marca que emitió la oferta, conforme a sus propios términos, condiciones y políticas de atención al cliente.",
+          "**Exclusión de responsabilidad:** LatamBucks no garantiza la disponibilidad, vigencia, exactitud ni el cumplimiento de las ofertas de Comercios Terceros y no será responsable por daños, perjuicios, pérdidas ni gastos que deriven del uso o de la imposibilidad de uso de dichas ofertas o de la relación entre el usuario y el Comercio Tercero. Las ofertas pueden ser modificadas o retiradas en cualquier momento por el Comercio Tercero sin previo aviso.",
+        ],
+      },
     ],
   },
 
@@ -229,7 +247,6 @@ export default {
     subtitle: "Last updated: October 2026",
     sections: [
       {
-
         title: "1. Acceptance of the terms",
         paragraphs: [
           "By signing up and using LatamBucks (\"the Platform\"), you fully and unreservedly accept these Terms & Conditions (\"the Terms\"). If you disagree with any of them, you must not sign up or use the Platform.",
@@ -435,7 +452,7 @@ export default {
           "The referral system is not a pyramid or investment scheme: the commission is granted only on the referral's real activity and requires no payment from the referral to take part.",
         ],
       },
-           {
+      {
         title: "20. Official community channels (WhatsApp and Facebook)",
         paragraphs: [
           "The Platform keeps a free, open-access **official WhatsApp channel** and an **official Facebook group**, meant for sharing news, survey alerts, system notices, feedback and the community's payment receipts.",
@@ -444,9 +461,26 @@ export default {
           "Participation is voluntary and requires a WhatsApp or Facebook account, subject to Meta's terms and privacy policy. LatamBucks does not operate those apps and is not responsible for their operation, availability or data processing.",
         ],
       },
+      {
+        title: "21. Social Boost services (social media promotion)",
+        paragraphs: [
+          "**Nature of the service:** The Social Boost section lets users spend points earned on the Platform or their enabled top-up balance to purchase automated visibility and interaction services on social networks (such as views, followers, reactions, subscribers or similar metrics), delivered by external providers integrated via API.",
+          "**Technical requirements of the link:** The user is solely responsible for verifying that the link or username entered is correct and that the target account, post, channel or profile is set to public throughout the entire execution of the order. Link changes and cancellations are not accepted once the order has been sent to the processing system.",
+          "**Ban on using promotional bonuses:** Points granted as a promotional bonus or welcome gift may be used exclusively for internal microtask campaigns and are not valid to purchase services in the Social Boost section.",
+          "**Independence from third-party platforms:** LatamBucks is not affiliated with, sponsored by or associated with TikTok, Instagram, Facebook, YouTube, Telegram, X (Twitter), Spotify or any other social network mentioned. Delivery depends on the technical availability of each service and on each platform's own policies.",
+        ],
+      },
+      {
+        title: "22. Coupons, discount codes and third-party offers",
+        paragraphs: [
+          "**Origin of the offers:** The Platform may display or share coupons, discount codes, promotions and offers published by **external providers, brands or stores** (the \"Third-Party Merchants\"). These offers are created, managed and fulfilled exclusively by each Third-Party Merchant; they are not LatamBucks' own offers and do not constitute a binding offer by the Platform.",
+          "**No commercial relationship:** LatamBucks acts solely as a distribution channel. It does not sell or deliver the products or services offered by Third-Party Merchants, does not take part in negotiating or fulfilling the order, does not process payment to the Third-Party Merchant and is not a party to any commercial relationship created between the user and the Third-Party Merchant.",
+          "**Claims exclusively against the Third-Party Merchant:** Any claim, question or dispute arising from a coupon, discount code or promotion —including a code that does not apply, has expired, whose stated conditions do not match the store, or any issue with the order, delivery, payment, exchange, warranty or quality of the products or services purchased from the Third-Party Merchant— falls under the **exclusive** responsibility of that Third-Party Merchant. The user must address the claim directly to the store or brand that issued the offer, under its own terms, conditions and customer service policies.",
+          "**Exclusion of liability:** LatamBucks does not guarantee the availability, validity, accuracy or fulfilment of Third-Party Merchant offers and shall not be liable for any damage, loss or expense arising from the use or inability to use such offers or from the relationship between the user and the Third-Party Merchant. Offers may be changed or withdrawn at any time by the Third-Party Merchant without prior notice.",
+        ],
+      },
     ],
   },
-
 
   pt: {
     title: "Termos e Condições",
@@ -648,7 +682,7 @@ export default {
           "**Comissão:** o patrocinador recebe uma comissão de **10%** sobre os pontos que seus indicados ganham ao completar microtarefas válidas. A comissão é creditada automaticamente quando o indicado completa uma tarefa e é somada ao saldo do patrocinador. A comissão de indicações é **revogável** se a tarefa do indicado for rejeitada, revertida por um provedor externo ou detectada como fraude.",
           "**Condições:**",
         ],
-          bullets: [
+        bullets: [
           "O indicado deve ser uma pessoa real e diferente do patrocinador.",
           "É proibido autoindicar-se ou criar contas falsas para gerar comissões.",
           "A comissão não é creditada sobre bônus de boas-vindas nem saldo promocional; apenas sobre microtarefas completadas validamente.",
@@ -665,6 +699,24 @@ export default {
           "Esses espaços são canais de divulgação e consulta comunitária: não são um canal de suporte individual nem substituem os canais oficiais detalhados na seção de Contato. Reclamações sobre sua conta, saques, disputas ou pontos não creditados devem ser feitas pelo suporte dentro da plataforma ou por e-mail.",
           "Ao entrar você aceita que valem as mesmas regras de conduta da Plataforma: não é permitido publicar spam, conteúdo ofensivo, dados pessoais de terceiros, links de indicação de terceiros, capturas de contas de outros usuários nem promover esquemas fraudulentos. O descumprimento pode resultar na expulsão do canal ou grupo e na suspensão da sua conta na Plataforma.",
           "A participação é voluntária e requer uma conta de WhatsApp ou Facebook, sujeita aos termos e à política de privacidade da Meta. O LatamBucks não opera esses aplicativos nem se responsabiliza por seu funcionamento, disponibilidade ou tratamento de dados.",
+        ],
+      },
+      {
+        title: "21. Serviços de Impulso Social (promoção em redes sociais)",
+        paragraphs: [
+          "**Natureza do serviço:** A seção Impulso Social permite aos usuários usar os pontos ganhos na Plataforma ou seu saldo de recarga habilitado para contratar serviços automatizados de visibilidade e interação em redes sociais (como visualizações, seguidores, reações, inscritos ou métricas similares), executados por provedores externos integrados via API.",
+          "**Requisitos técnicos do link:** O usuário é o único responsável por verificar que o link ou nome de usuário informado esteja correto e que a conta, publicação, canal ou perfil de destino permaneça no modo público durante toda a execução do pedido. Não são aceitas alterações de link nem cancelamentos depois que o pedido foi enviado ao sistema de processamento.",
+          "**Proibição do uso de bônus promocionais:** Os pontos concedidos como bônus promocional ou presente de boas-vindas são de uso exclusivo para campanhas internas de microtarefas e não são válidos para contratar serviços na seção Impulso Social.",
+          "**Independência de plataformas terceiras:** O LatamBucks não é afiliado, patrocinado nem associado ao TikTok, Instagram, Facebook, YouTube, Telegram, X (Twitter), Spotify nem a qualquer outra rede social mencionada. A entrega depende da disponibilidade técnica de cada serviço e das políticas próprias de cada plataforma.",
+        ],
+      },
+      {
+        title: "22. Cupons, códigos de desconto e ofertas de terceiros",
+        paragraphs: [
+          "**Origem das ofertas:** A Plataforma pode exibir ou divulgar cupons, códigos de desconto, promoções e ofertas publicados por **provedores, marcas ou lojas externas** (os \"Comerciantes Terceiros\"). Essas ofertas são criadas, administradas e executadas exclusivamente por cada Comerciante Terceiro, não são próprias do LatamBucks e não constituem oferta vinculante da Plataforma.",
+          "**Ausência de vínculo comercial:** O LatamBucks atua apenas como canal de divulgação. Não vende nem entrega os produtos ou serviços oferecidos pelos Comerciantes Terceiros, não participa da negociação nem da execução do pedido, não processa o pagamento ao Comerciante Terceiro e não é parte da relação comercial que se forme entre o usuário e o Comerciante Terceiro.",
+          "**Reclamações exclusivamente ao Comerciante Terceiro:** Toda reclamação, consulta ou controvérsia decorrente de um cupom, código de desconto ou promoção — incluindo que o código não seja aplicado, que esteja expirado, que as condições informadas não coincidam com a loja, ou qualquer problema com o pedido, a entrega, o pagamento, a troca, a garantia ou a qualidade dos produtos ou serviços adquiridos no Comerciante Terceiro — é de competência e responsabilidade **exclusiva do Comerciante Terceiro**. O usuário deve encaminhar sua reclamação diretamente à loja ou marca que emitiu a oferta, conforme seus próprios termos, condições e políticas de atendimento.",
+          "**Exclusão de responsabilidade:** O LatamBucks não garante a disponibilidade, vigência, exatidão nem o cumprimento das ofertas de Comerciantes Terceiros e não será responsável por danos, prejuízos ou despesas decorrentes do uso ou da impossibilidade de uso dessas ofertas ou da relação entre o usuário e o Comerciante Terceiro. As ofertas podem ser alteradas ou retiradas a qualquer momento pelo Comerciante Terceiro sem aviso prévio.",
         ],
       },
     ],
