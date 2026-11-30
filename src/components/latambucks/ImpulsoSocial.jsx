@@ -445,7 +445,16 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
         throw new Error(data?.error || "Error al procesar el pedido");
       }
 
-      setBalancePoints((prev) => Number(Math.max(0, prev - totalPoints).toFixed(2)));
+           setRefundPoints((prevReemb) => {
+        const usadoDeReemb = Math.min(prevReemb, totalPoints);
+        const restante = totalPoints - usadoDeReemb;
+        if (restante > 0) {
+          setEarnedAndRechargePoints((prevDisp) =>
+            Number(Math.max(0, prevDisp - restante).toFixed(2))
+          );
+        }
+        return Number(Math.max(0, prevReemb - usadoDeReemb).toFixed(2));
+      });
       if (data?.order) {
         setOrders((prev) => [
           {
@@ -455,6 +464,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
           ...prev,
         ]);
       }
+
 
       setLink("");
       setFeedback({
