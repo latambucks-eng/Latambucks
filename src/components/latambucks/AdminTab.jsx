@@ -36,6 +36,42 @@ export default function AdminTab() {
   const [autoBusy, setAutoBusy] = useState(false);
   const [autoResult, setAutoResult] = useState(null);
   const [autoErr, setAutoErr] = useState("");
+  const [sendingRetention, setSendingRetention] = useState(false);
+  const [retentionMsg, setRetentionMsg] = useState("");
+  const [retentionErr, setRetentionErr] = useState("");
+
+  const sendRetentionEmails = async (testOnly = false) => {
+    setSendingRetention(true);
+    setRetentionMsg("");
+    setRetentionErr("");
+    try {
+      const res = await fetch(
+        "https://supabase.co",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: "sb_publishable_gF_BcQPjHQAykcpjjaNEfw_ZKZgJYyj",
+            ...(token ? { Authorization: "Bearer " + token } : {}),
+          },
+          body: JSON.stringify({ limit: 50, test_only: testOnly }),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok || data?.error) {
+        throw new Error(data?.error || "Error al enviar correos con Brevo");
+      }
+      setRetentionMsg(
+        testOnly
+          ? "✅ ¡Correo de prueba enviado a tu bandeja de entrada!"
+          : data.message || `✅ ¡Campaña enviada con éxito a ${data.enviados || 0} usuarios!`
+      );
+    } catch (e) {
+      setRetentionErr(e.message || "Error al conectar con Brevo");
+    } finally {
+      setSendingRetention(false);
+    }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -175,6 +211,49 @@ useEffect(() => {
           {autoBusy ? t("adm.auto.running") : t("adm.auto.run")}
         </button>
       </section>
+       {/* Reactivación de Usuarios por Email (Brevo) */}
+      <section className="rounded-2xl border border-border bg-card p-4 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 className="font-display text-sm font-semibold text-foreground">
+              📧 Reactivación de Usuarios por Email (Brevo · 300/día gratis)
+            </h3>
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              Envía resumen personalizado en su idioma (ES/EN/PT) con encuestas en vivo, bono de campañas, Impulso Social y cupones.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={sendingRetention}
+              onClick={() => sendRetentionEmails(true)}
+              className="rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-2 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/25 disabled:opacity-60"
+            >
+              {sendingRetention ? "Enviando..." : "🧪 Enviarme prueba"}
+            </button>
+            <button
+              type="button"
+              disabled={sendingRetention}
+              onClick={() => sendRetentionEmails(false)}
+              className="rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400 disabled:opacity-60"
+            >
+              {sendingRetention ? "Enviando..." : "🚀 Enviar a 50 usuarios"}
+            </button>
+          </div>
+        </div>
+
+        {retentionMsg && (
+          <div className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-400">
+            {retentionMsg}
+          </div>
+        )}
+        {retentionErr && (
+          <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
+            {retentionErr}
+          </p>
+        )}
+      </section>
+      
       <AdminSmm />
 
       {/* Campañas pendientes de aprobación */}
