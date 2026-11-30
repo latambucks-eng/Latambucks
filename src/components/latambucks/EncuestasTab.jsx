@@ -207,7 +207,7 @@ export default function EncuestasTab() {
           </div>
           <div className="flex items-center gap-2">
             <button
-              onClick={fetchSurveys}
+              onClick={() => fetchSurveys(false)}
               disabled={loading}
               className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground disabled:opacity-50"
             >
@@ -345,7 +345,7 @@ export default function EncuestasTab() {
                 <p className="text-sm font-medium text-rose-400">{t("ec.loadError")}</p>
                 <p className="mt-0.5 text-xs text-rose-300/70">{error}</p>
                 <button
-                  onClick={fetchSurveys}
+                  onClick={() => fetchSurveys(false)}
                   className="mt-2 text-xs font-semibold text-rose-400 underline"
                 >
                   {t("comun.retry")}
