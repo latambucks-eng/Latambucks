@@ -277,7 +277,7 @@ export default function AdminSmm() {
         </div>
       )}
 
-      {/* Bloque 1: Pedidos SMM de Usuarios */}
+        {/* Bloque 1: Pedidos SMM de Usuarios */}
       <div className="space-y-2">
         <h4 className="text-xs font-semibold text-foreground">
           📦 Pedidos de Impulso Social ({orders.length})
@@ -309,8 +309,6 @@ export default function AdminSmm() {
                           : "Sin enviar a ProSMM"}{" "}
                         · {o.smm_services?.name || "#" + o.service_id}
                       </p>
-                      <p className="text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-0.5">
-                        <span>
                       <p className="text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-0.5">
                         <span>
                           Cant: <strong className="text-foreground">{o.quantity}</strong>
