@@ -473,7 +473,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6 text-slate-100">
-      {/* Cabecera + Saldo disponible */}
+           {/* Cabecera + Saldo disponible */}
       <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-400 border border-orange-500/30">
@@ -481,9 +481,9 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
           </span>
           <h1 className="text-2xl font-bold text-white">{t.title}</h1>
           <p className="text-sm text-slate-400 max-w-2xl">{t.subtitle}</p>
-           </div>
-        <div className="bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[230px] flex flex-col justify-between gap-2">
-                <div className="bg-gradient-to-br from-indigo-950/95 via-[#17162b] to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[280px] flex flex-col gap-2.5">
+        </div>
+
+        <div className="bg-gradient-to-br from-indigo-950/95 via-[#17162b] to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[280px] flex flex-col gap-2.5">
           {/* 1. Saldo Disponible */}
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -531,6 +531,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
           </div>
         </div>
       </div>
+
 
       {/* 1. Tarjetas Visuales de Redes Sociales */}
       <div className="space-y-3">
