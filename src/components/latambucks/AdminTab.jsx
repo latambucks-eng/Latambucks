@@ -46,7 +46,7 @@ export default function AdminTab() {
     setRetentionErr("");
     try {
       const res = await fetch(
-        "https://supabase.co",
+        "https://ednvcqdyeakdsssrpgdg.supabase.co",
         {
           method: "POST",
           headers: {
