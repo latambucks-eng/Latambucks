@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useLatamBucks } from "@/lib/latambucksStore";
-import { supabase } from "@/lib/supabaseClient";
 import {
   RefreshCw,
   Loader2,
@@ -13,7 +12,7 @@ import {
   Rocket,
 } from "lucide-react";
 
-const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_URL = "https://ednvcqdyeakdsssrpgdg.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_gF_BcQPjHQAykcpjjaNEfw_ZKZgJYyj";
 
 export default function AdminSmm() {
