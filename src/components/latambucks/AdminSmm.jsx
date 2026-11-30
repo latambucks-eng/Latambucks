@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Check,
   ExternalLink,
+  Rocket,
 } from "lucide-react";
 
 const SUPABASE_URL = "https://supabase.co";
@@ -45,7 +46,7 @@ export default function AdminSmm() {
         ),
         fetch(
           SUPABASE_URL +
-            "/rest/v1/smm_orders?select=*,smm_services(name)&order=created_at.desc&limit=50",
+            "/rest/v1/smm_orders?select=*,smm_services(name,provider_rate_usd)&order=created_at.desc&limit=50",
           { headers }
         ),
       ]);
@@ -121,6 +122,49 @@ export default function AdminSmm() {
     }
   };
 
+  const approveAndSendOrder = async (orderId) => {
+    setOrderBusyId(orderId);
+    setOrderMsg("");
+    setSyncErr("");
+    try {
+      const headers = {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_ANON_KEY,
+      };
+      if (token) {
+        headers.Authorization = "Bearer " + token;
+      }
+
+      const res = await fetch(SUPABASE_URL + "/functions/v1/create-smm-order", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ approve_order_id: orderId }),
+      });
+      const data = await res.json();
+      if (!res.ok || data?.error) {
+        throw new Error(data?.error || "No se pudo enviar la orden a ProSMM");
+      }
+      setOrders((prev) =>
+        prev.map((o) =>
+          o.id === orderId
+            ? {
+                ...o,
+                status: "processing",
+                provider_order_id: data.order?.provider_order_id || o.provider_order_id,
+              }
+            : o
+        )
+      );
+      setOrderMsg(
+        "¡Orden aprobada y enviada a ProSMM (#" + (data.order?.provider_order_id || "") + ")!"
+      );
+    } catch (e) {
+      setSyncErr(e.message || "Error al aprobar orden");
+    } finally {
+      setOrderBusyId(null);
+    }
+  };
+
   const markOrderCompleted = async (orderId) => {
     setOrderBusyId(orderId);
     setOrderMsg("");
@@ -171,7 +215,7 @@ export default function AdminSmm() {
         prev.map((o) => (o.id === order.id ? { ...o, status: "canceled" } : o))
       );
       setOrderMsg(
-        "Orden cancelada y " + order.charge_points + " pts devueltos al usuario."
+        "Orden cancelada y " + order.charge_points + " pts devueltos al saldo SMM del usuario."
       );
     } catch (e) {
       setSyncErr(e.message || "Error al reembolsar orden");
@@ -198,7 +242,7 @@ export default function AdminSmm() {
             🚀 Impulso Social · Panel SMM ({services.length} servicios)
           </h3>
           <p className="text-[11px] text-muted-foreground">
-            Gestioná pedidos de usuarios, reembolsos y sincronización con ProSMM.io.
+            Aprobá pedidos pendientes, revisá tu ganancia neta y sincronizá el catálogo.
           </p>
         </div>
 
@@ -243,70 +287,119 @@ export default function AdminSmm() {
             Todavía no hay pedidos SMM registrados.
           </p>
         ) : (
-          <div className="max-h-80 overflow-y-auto divide-y divide-border rounded-xl border border-border text-xs">
-            {orders.map((o) => (
-              <div key={o.id} className="p-3 space-y-2 hover:bg-background/40">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="font-semibold text-foreground truncate">
-                      ProSMM #{o.provider_order_id} · {o.smm_services?.name || "#" + o.service_id}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      Cant: <strong className="text-foreground">{o.quantity}</strong> · Cobrado:{" "}
-                      <strong className="text-orange-400">{o.charge_points} pts</strong> ·{" "}
-                      {new Date(o.created_at).toLocaleString()}
-                    </p>
-                    <a
-                      href={o.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] text-indigo-400 hover:underline truncate max-w-full"
+          <div className="max-h-96 overflow-y-auto divide-y divide-border rounded-xl border border-border text-xs">
+            {orders.map((o) => {
+              const rawCost =
+                (Number(o.quantity || 0) / 1000) *
+                Number(o.smm_services?.provider_rate_usd || 0);
+              const rawCobrado = Number(o.charge_points || 0) / 1000;
+              const rawGanancia = Math.max(0, rawCobrado - rawCost);
+
+              const costUsd = rawCost.toFixed(3);
+              const cobradoUsd = rawCobrado.toFixed(2);
+              const gananciaUsd = rawGanancia.toFixed(2);
+
+              return (
+                <div key={o.id} className="p-3 space-y-2 hover:bg-background/40">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-foreground truncate">
+                        {o.provider_order_id
+                          ? "ProSMM #" + o.provider_order_id
+                          : "Sin enviar a ProSMM"}{" "}
+                        · {o.smm_services?.name || "#" + o.service_id}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-0.5">
+                        <span>
+                      <p className="text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-0.5">
+                        <span>
+                          Cant: <strong className="text-foreground">{o.quantity}</strong>
+                        </span>
+                        <span>·</span>
+                        <span>
+                          Cobrado:{" "}
+                          <strong className="text-orange-400">
+                            {o.charge_points} pts (${cobradoUsd})
+                          </strong>
+                        </span>
+                        <span>·</span>
+                        <span>
+                          Costo ProSMM: <strong className="text-slate-300">${costUsd}</strong>
+                        </span>
+                        <span>·</span>
+                        <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-bold text-emerald-400">
+                          Tu ganancia: +${gananciaUsd} USD
+                        </span>
+                      </p>
+                      <p className="text-[10px] text-muted-foreground/80 mt-0.5">
+                        {new Date(o.created_at).toLocaleString()}
+                      </p>
+                      <a
+                        href={o.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] text-indigo-400 hover:underline truncate max-w-full mt-0.5"
+                      >
+                        <ExternalLink className="h-3 w-3 shrink-0" /> {o.link}
+                      </a>
+                    </div>
+
+                    <span
+                      className={
+                        o.status === "completed"
+                          ? "shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400"
+                          : o.status === "canceled"
+                          ? "shrink-0 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-400"
+                          : o.status === "pendiente_admin"
+                          ? "shrink-0 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-400"
+                          : "shrink-0 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-400"
+                      }
                     >
-                      <ExternalLink className="h-3 w-3 shrink-0" /> {o.link}
-                    </a>
+                      {o.status === "completed"
+                        ? "Completado"
+                        : o.status === "canceled"
+                        ? "Reembolsado"
+                        : o.status === "pendiente_admin"
+                        ? "Pendiente de envío"
+                        : "En proceso"}
+                    </span>
                   </div>
 
-                  <span
-                    className={
-                      o.status === "completed"
-                        ? "shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400"
-                        : o.status === "canceled"
-                        ? "shrink-0 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-400"
-                        : "shrink-0 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-400"
-                    }
-                  >
-                    {o.status === "completed"
-                      ? "Completado"
-                      : o.status === "canceled"
-                      ? "Reembolsado"
-                      : "En proceso"}
-                  </span>
-                </div>
-
-                {o.status !== "canceled" && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {o.status !== "completed" && (
+                  {o.status !== "canceled" && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {o.status === "pendiente_admin" && (
+                        <button
+                          type="button"
+                          disabled={orderBusyId === o.id}
+                          onClick={() => approveAndSendOrder(o.id)}
+                          className="flex items-center gap-1 rounded-lg bg-orange-500 px-3 py-1 text-[11px] font-bold text-orange-950 hover:bg-orange-400 disabled:opacity-50"
+                        >
+                          <Rocket className="h-3.5 w-3.5" /> Aprobar y Enviar a ProSMM
+                        </button>
+                      )}
+                      {o.status !== "completed" && o.status !== "pendiente_admin" && (
+                        <button
+                          type="button"
+                          disabled={orderBusyId === o.id}
+                          onClick={() => markOrderCompleted(o.id)}
+                          className="flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-500/25 disabled:opacity-50"
+                        >
+                          <Check className="h-3.5 w-3.5" /> Marcar Completado
+                        </button>
+                      )}
                       <button
                         type="button"
                         disabled={orderBusyId === o.id}
-                        onClick={() => markOrderCompleted(o.id)}
-                        className="flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-500/25 disabled:opacity-50"
+                        onClick={() => refundOrder(o)}
+                        className="flex items-center gap-1 rounded-lg bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-400 hover:bg-rose-500/25 disabled:opacity-50"
                       >
-                        <Check className="h-3.5 w-3.5" /> Marcar Completado
+                        <RotateCcw className="h-3.5 w-3.5" /> Cancelar y Devolver {o.charge_points} pts
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      disabled={orderBusyId === o.id}
-                      onClick={() => refundOrder(o)}
-                      className="flex items-center gap-1 rounded-lg bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-400 hover:bg-rose-500/25 disabled:opacity-50"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" /> Cancelar y Devolver {o.charge_points} pts
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
