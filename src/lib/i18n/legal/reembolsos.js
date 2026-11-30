@@ -100,7 +100,31 @@ export default {
         ],
       },
       {
-        title: "10. Disputas",
+        title: "10. Pedidos de Impulso Social (SMM)",
+        paragraphs: [
+          "**Reintegro como Saldo de Reembolso SMM (crédito interno):** En caso de que una orden contratada en la sección Impulso Social sea rechazada por el sistema o cancelada por imposibilidad técnica de entrega atribuible al proveedor, el importe abonado en puntos se acredita automáticamente en el **Saldo de Reembolso (crédito SMM)** del usuario dentro de la Plataforma.",
+          "**Uso exclusivo dentro de Impulso Social:** El Saldo de Reembolso SMM constituye crédito interno no retirable. Puede utilizarse total o parcialmente para contratar nuevos servicios dentro de Impulso Social, pero bajo ningún concepto podrá ser canjeado, transferido ni retirado hacia medios de pago externos (PayPal, Binance, criptomonedas vía NOWPayments, cuentas bancarias ni billeteras virtuales), conforme a la prohibición general del artículo 5.",
+          "**Supuestos no reembolsables en Impulso Social:** No procede devolución externa ni acreditación en Saldo de Reembolso SMM cuando:",
+        ],
+        bullets: [
+          "La orden fue entregada en su totalidad conforme a la cantidad solicitada.",
+          "El usuario ingresó un enlace inválido, roto, inexistente o eliminó la publicación durante el proceso.",
+          "La cuenta, perfil, canal o publicación de destino se encontraba en modo privado o con restricciones de acceso/país al momento de procesar el pedido.",
+          "El usuario realizó pedidos simultáneos hacia un mismo enlace en distintos servicios o plataformas externas que interfirieron con el conteo de entrega.",
+          "El servicio contratado sufrió fluctuaciones posteriores derivadas de actualizaciones propias de la red social de destino, salvo en aquellos servicios que indiquen expresamente garantía de reposición en su descripción.",
+        ],
+      },
+      {
+        title: "11. Cupones, códigos de descuento y ofertas de terceros",
+        paragraphs: [
+          "**Alcance:** Los cupones, códigos de descuento, promociones y ofertas que la Plataforma difunde pertenecen a **proveedores, marcas o tiendas externas** (en adelante, \"Comercios Terceros\"). LatamBucks no vende ni entrega esos productos o servicios, no procesa su pago y no participa en la ejecución del pedido.",
+          "**Sin reembolso por parte de LatamBucks:** LatamBucks no recibe el dinero pagado al Comercio Tercero y, por lo tanto, no puede reembolsar ni acreditar saldo alguno por ofertas de terceros. Cualquier solicitud de devolución, cambio o compensación debe presentarse directamente al Comercio Tercero que emitió la oferta.",
+          "**Reclamos exclusivos del Comercio Tercero:** Todo reclamo vinculado a un cupón o promoción de terceros —que el código no se aplique, que esté vencido, que las condiciones no coincidan con la tienda, o cualquier problema con el pedido, la entrega, el pago, el cambio, la garantía o la calidad del producto o servicio— es de competencia y responsabilidad **exclusiva del Comercio Tercero**, conforme a sus propios términos y políticas de atención al cliente.",
+          "**Sin responsabilidad de la Plataforma:** LatamBucks no garantiza la vigencia ni el cumplimiento de las ofertas de terceros y no será responsable por daños, pérdidas ni gastos derivados de su uso o de la relación entre el usuario y el Comercio Tercero.",
+        ],
+      },
+      {
+        title: "12. Disputas",
         paragraphs: [
           "Si el anunciante no está de acuerdo con la resolución de su consulta o con el cálculo del saldo interno reintegrado, puede iniciar un reclamo formal ante las autoridades de defensa del consumidor competentes en Argentina o en su país de residencia, conforme a la legislación aplicable.",
         ],
@@ -204,7 +228,31 @@ export default {
         ],
       },
       {
-        title: "10. Disputes",
+        title: "10. Social Boost orders (SMM)",
+        paragraphs: [
+          "**Refund as SMM Refund Balance (internal credit):** If an order placed in the Social Boost section is rejected by the system or cancelled due to a technical impossibility of delivery attributable to the provider, the amount paid in points is automatically credited to the user's **Refund Balance (SMM credit)** inside the Platform.",
+          "**Use restricted to Social Boost:** The SMM Refund Balance is internal, non-withdrawable credit. It may be used in full or in part to purchase new services within Social Boost, but under no circumstances may it be redeemed, transferred or withdrawn to external payment methods (PayPal, Binance, crypto via NOWPayments, bank accounts or digital wallets), in line with the general prohibition in section 5.",
+          "**Non-refundable cases in Social Boost:** No external refund or SMM Refund Balance credit applies when:",
+        ],
+        bullets: [
+          "The order was delivered in full according to the requested quantity.",
+          "The user entered an invalid, broken or non-existent link, or deleted the post during the process.",
+          "The target account, profile, channel or post was set to private or had access/country restrictions when the order was processed.",
+          "The user placed simultaneous orders to the same link on different external services or platforms that interfered with the delivery count.",
+          "The purchased service suffered later fluctuations caused by updates on the target social network itself, except for services that expressly state a refill guarantee in their description.",
+        ],
+      },
+      {
+        title: "11. Coupons, discount codes and third-party offers",
+        paragraphs: [
+          "**Scope:** The coupons, discount codes, promotions and offers the Platform shares belong to **external providers, brands or stores** (the \"Third-Party Merchants\"). LatamBucks does not sell or deliver those products or services, does not process their payment and does not take part in fulfilling the order.",
+          "**No refund from LatamBucks:** LatamBucks does not receive the money paid to the Third-Party Merchant and therefore cannot refund or credit any balance for third-party offers. Any request for a refund, exchange or compensation must be submitted directly to the Third-Party Merchant that issued the offer.",
+          "**Claims exclusively against the Third-Party Merchant:** Any claim linked to a third-party coupon or promotion —a code that does not apply, has expired, whose conditions do not match the store, or any issue with the order, delivery, payment, exchange, warranty or quality of the product or service— falls under the **exclusive** responsibility of that Third-Party Merchant, under its own terms and customer service policies.",
+          "**No liability for the Platform:** LatamBucks does not guarantee the validity or fulfilment of third-party offers and shall not be liable for any damage, loss or expense arising from their use or from the relationship between the user and the Third-Party Merchant.",
+        ],
+      },
+      {
+        title: "12. Disputes",
         paragraphs: [
           "If the advertiser disagrees with the resolution of their enquiry or with the calculation of the returned internal balance, they may file a formal claim with the competent consumer protection authorities in Argentina or in their country of residence, under the applicable legislation.",
         ],
@@ -308,7 +356,31 @@ export default {
         ],
       },
       {
-        title: "10. Disputas",
+        title: "10. Pedidos de Impulso Social (SMM)",
+        paragraphs: [
+          "**Devolução como Saldo de Reembolso SMM (crédito interno):** Caso um pedido contratado na seção Impulso Social seja rejeitado pelo sistema ou cancelado por impossibilidade técnica de entrega atribuível ao provedor, o valor pago em pontos é creditado automaticamente no **Saldo de Reembolso (crédito SMM)** do usuário dentro da Plataforma.",
+          "**Uso exclusivo dentro do Impulso Social:** O Saldo de Reembolso SMM é crédito interno não sacável. Pode ser usado total ou parcialmente para contratar novos serviços dentro do Impulso Social, mas em nenhuma hipótese poderá ser trocado, transferido ou sacado para meios de pagamento externos (PayPal, Binance, criptomoedas via NOWPayments, contas bancárias ou carteiras digitais), conforme a proibição geral do artigo 5.",
+          "**Casos não reembolsáveis no Impulso Social:** Não cabe devolução externa nem crédito no Saldo de Reembolso SMM quando:",
+        ],
+        bullets: [
+          "O pedido foi entregue integralmente conforme a quantidade solicitada.",
+          "O usuário informou um link inválido, quebrado ou inexistente, ou apagou a publicação durante o processo.",
+          "A conta, o perfil, o canal ou a publicação de destino estava no modo privado ou com restrições de acesso/país no momento de processar o pedido.",
+          "O usuário fez pedidos simultâneos para o mesmo link em serviços ou plataformas externas diferentes que interferiram na contagem da entrega.",
+          "O serviço contratado sofreu flutuações posteriores decorrentes de atualizações da própria rede social de destino, exceto nos serviços que indiquem expressamente garantia de reposição em sua descrição.",
+        ],
+      },
+      {
+        title: "11. Cupons, códigos de desconto e ofertas de terceiros",
+        paragraphs: [
+          "**Alcance:** Os cupons, códigos de desconto, promoções e ofertas que a Plataforma divulga pertencem a **provedores, marcas ou lojas externas** (os \"Comerciantes Terceiros\"). O LatamBucks não vende nem entrega esses produtos ou serviços, não processa seu pagamento e não participa da execução do pedido.",
+          "**Sem reembolso pelo LatamBucks:** O LatamBucks não recebe o dinheiro pago ao Comerciante Terceiro e, portanto, não pode reembolsar nem creditar saldo algum por ofertas de terceiros. Qualquer solicitação de devolução, troca ou compensação deve ser apresentada diretamente ao Comerciante Terceiro que emitiu a oferta.",
+          "**Reclamações exclusivamente ao Comerciante Terceiro:** Toda reclamação vinculada a um cupom ou promoção de terceiros — que o código não seja aplicado, que esteja vencido, que as condições não coincidam com a loja, ou qualquer problema com o pedido, a entrega, o pagamento, a troca, a garantia ou a qualidade do produto ou serviço — é de competência e responsabilidade **exclusiva do Comerciante Terceiro**, conforme seus próprios termos e políticas de atendimento.",
+          "**Sem responsabilidade da Plataforma:** O LatamBucks não garante a vigência nem o cumprimento das ofertas de terceiros e não será responsável por danos, perdas ou despesas decorrentes do seu uso ou da relação entre o usuário e o Comerciante Terceiro.",
+        ],
+      },
+      {
+        title: "12. Disputas",
         paragraphs: [
           "Se o anunciante não concordar com a resolução da sua consulta ou com o cálculo do saldo interno devolvido, pode iniciar uma reclamação formal junto às autoridades de defesa do consumidor competentes na Argentina ou no seu país de residência, conforme a legislação aplicável.",
         ],
@@ -316,3 +388,4 @@ export default {
     ],
   },
 };
+
