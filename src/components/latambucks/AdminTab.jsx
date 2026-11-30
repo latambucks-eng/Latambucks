@@ -46,7 +46,7 @@ export default function AdminTab() {
     setRetentionErr("");
     try {
       const res = await fetch(
-        "https://ednvcqdyeakdsssrpgdg.supabase.co",
+        "https://ednvcqdyeakdsssrpgdg.supabase.co/functions/v1/enviar-retencion-brevo",
         {
           method: "POST",
           headers: {
