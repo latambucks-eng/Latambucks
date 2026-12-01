@@ -94,44 +94,40 @@ function Shell() {
   if (!user) return <AuthScreen />;
 
   return (
-    <div className="lb-stage relative mx-auto flex min-h-screen max-w-[480px] flex-col bg-background md:ml-64 md:max-w-5xl md:px-6">
+   <div className="lb-stage relative mx-auto flex min-h-screen max-w-[480px] flex-col overflow-x-hidden bg-background md:ml-64 md:max-w-5xl md:px-6">
       {/* Top bar */}
       <header
-        className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-background/80 px-4 py-3 backdrop-blur-xl"
+        className="sticky top-0 z-30 flex w-full min-w-0 items-center gap-2 border-b border-border bg-background/80 px-3 py-3 backdrop-blur-xl sm:px-4"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 0.75rem)" }}
       >
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/10 text-orange-400 transition hover:bg-orange-500/20 md:hidden"
-            aria-label={t("shell.abrirMenu")}
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-          <Image
-            src={LOGO_URL}
-            alt="LatamBucks"
-            fittingType="fill"
-            className="h-8 w-8 rounded-lg"
-          />
-          <span className="font-display text-lg font-bold tracking-tight text-foreground">
-            Latam<span className="text-orange-400">Bucks</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <LanguagePicker className="md:hidden" />
-          <button
-            onClick={() => setGuideOpen(true)}
-            aria-label={t("shell.abrirGuia")}
-            title={t("shell.guia")}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/10 text-orange-300 transition hover:bg-orange-500/20"
-          >
-            <BookOpen className="h-4 w-4" />
-          </button>
-          <span className="flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-1 text-[11px] font-medium text-orange-400">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" /> {t("shell.enLinea")}
-          </span>
-        </div>
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/10 text-orange-400 transition hover:bg-orange-500/20 md:hidden"
+          aria-label={t("shell.abrirMenu")}
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+        <Image
+          src={LOGO_URL}
+          alt="LatamBucks"
+          fittingType="fill"
+          className="h-8 w-8 shrink-0 rounded-lg"
+        />
+        <span className="min-w-0 flex-1 truncate font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
+          Latam<span className="text-orange-400">Bucks</span>
+        </span>
+        <LanguagePicker className="md:hidden" />
+        <button
+          onClick={() => setGuideOpen(true)}
+          aria-label={t("shell.abrirGuia")}
+          title={t("shell.guia")}
+          className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/10 text-orange-300 transition hover:bg-orange-500/20 sm:flex"
+        >
+          <BookOpen className="h-4 w-4" />
+        </button>
+        <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-1 text-[11px] font-medium text-orange-400 sm:flex">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" /> {t("shell.enLinea")}
+        </span>
       </header>
 
       {/* Aviso del sistema — visible para todos los usuarios logueados */}
