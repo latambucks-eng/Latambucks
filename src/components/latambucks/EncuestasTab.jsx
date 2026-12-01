@@ -138,18 +138,24 @@ export default function EncuestasTab() {
 
   // Encuestas de TimeWall (Survey API oficial) — cargadas en paralelo y
   // mostradas en una sección dedicada, con sus puntos sumados al total en vivo.
-  useEffect(() => {
+   const loadTimeWall = useCallback(async () => {
     if (!token || !user?.id) return;
     setTwLoading(true);
-    fetchTimeWallSurveys(user, token)
-      .then((res) => {
-        setTwSurveys(res?.surveys || []);
-        setTwError(res?.error || null);
-      })
-      .catch(() => { setTwSurveys([]); setTwError(t("encuestas.err.conn")); })
-      .finally(() => setTwLoading(false));
+    try {
+      const res = await fetchTimeWallSurveys(user, token);
+      setTwSurveys(res?.surveys || []);
+      setTwError(res?.error || null);
+    } catch {
+      setTwSurveys([]);
+      setTwError(t("encuestas.err.conn"));
+    } finally {
+      setTwLoading(false);
+    }
   }, [token, user?.id]);
 
+  useEffect(() => {
+    loadTimeWall();
+  }, [loadTimeWall]);
   // Router global de TimeWall (Survey API / Routers) — siempre visible en el
   // feed, inyectado fijo junto a las encuestas individuales de la API.
   const timeWallRouterCard = {
@@ -195,20 +201,20 @@ export default function EncuestasTab() {
     <div className="space-y-4 px-4 pb-4">
       {/* Header */}
       <header className="pt-1">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Icon3D name="surveys" className="h-10 w-10" />
-            <div>
-              <h2 className="font-display text-2xl font-bold text-foreground">{t("tabs.encuestas.title")}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-2">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Icon3D name="surveys" className="h-10 w-10 shrink-0" />
+            <div className="min-w-0">
+              <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">{t("tabs.encuestas.title")}</h2>
               <p className="text-sm text-muted-foreground">
                 {t("tabs.encuestas.sub")}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+           <div className="flex shrink-0 items-center gap-2">
             <button
-              onClick={() => fetchSurveys(false)}
-              disabled={loading}
+              onClick={() => { fetchSurveys(); loadTimeWall(); }}
+              disabled={loading || twLoading}
               className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
@@ -228,15 +234,15 @@ export default function EncuestasTab() {
 
         {showStats && (
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-display text-3xl font-bold text-emerald-400">
+             <div className="min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-4">
+              <p className="truncate font-display text-2xl font-bold tabular-nums text-emerald-400 sm:text-3xl">
                 {loading ? "…" : availableCount}
               </p>
               <p className="text-xs text-muted-foreground">{t("ec.available")}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-display text-3xl font-bold text-emerald-400">
-                {loading ? "…" : `+${totalPotential.toLocaleString("es")}`}
+            <div className="min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-4">
+              <p className="truncate font-display text-2xl font-bold tabular-nums text-emerald-400 sm:text-3xl">
+                {loading ? "…" : `+${Math.round(totalPotential).toLocaleString("es")}`}
               </p>
               <p className="text-xs text-muted-foreground">{t("ec.potential")}</p>
             </div>
@@ -248,14 +254,14 @@ export default function EncuestasTab() {
       <SurveyFilterBar value={providerFilter} onChange={setProviderFilter} />
 
       {/* Dos columnas: muros de ofertas (izquierda) y encuestas (derecha) */}
-      <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         {/* ===== Columna izquierda: muros de ofertas ===== */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <section>
             <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               {t("nav.ofertas")}
             </h3>
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
               <ProviderButton
                 label="CPX Research"
                 sublabel={t("ec.openWall")}
@@ -297,7 +303,7 @@ export default function EncuestasTab() {
         </div>
 
         {/* ===== Columna derecha: encuestas individuales ===== */}
-        <div className="space-y-3">
+           <div className="min-w-0 space-y-3">              
           {/* RapidoReach no tiene API de encuestas individuales: cuando el filtro
               es RapidoReach se ofrece el acceso al muro acá, en la columna de
               resultados. En la vista general no se repite la tarjeta porque el
@@ -345,7 +351,7 @@ export default function EncuestasTab() {
                 <p className="text-sm font-medium text-rose-400">{t("ec.loadError")}</p>
                 <p className="mt-0.5 text-xs text-rose-300/70">{error}</p>
                 <button
-                  onClick={() => fetchSurveys(false)}
+                 onClick={() => fetchSurveys()}
                   className="mt-2 text-xs font-semibold text-rose-400 underline"
                 >
                   {t("comun.retry")}
@@ -442,14 +448,15 @@ function ProviderButton({ label, sublabel, logo, available, onClick }) {
       <div className="flex h-9 w-full items-center justify-center overflow-hidden">
         <Image src={logo} alt={label} fittingType="fit" className="h-full w-full object-contain" />
       </div>
-      <div className="flex items-center gap-1">
+     <div className="flex w-full min-w-0 items-center justify-center gap-1">
         <span
           className={`h-1.5 w-1.5 shrink-0 rounded-full ${available ? "bg-emerald-500" : "bg-slate-300"}`}
         />
         <span className="truncate text-[11px] font-semibold text-slate-800">{label}</span>
       </div>
-      <span className="flex items-center gap-1 text-[9px] font-medium text-orange-600">
-        {sublabel} <ExternalLink className="h-2.5 w-2.5" />
+      <span className="flex w-full min-w-0 items-center justify-center gap-1 text-[9px] font-medium text-orange-600">
+        <span className="truncate">{sublabel}</span>
+        <ExternalLink className="h-2.5 w-2.5 shrink-0" />
       </span>
     </button>
   );
