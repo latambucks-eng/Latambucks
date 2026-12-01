@@ -39,17 +39,16 @@ export default function SurveyCard({ survey, featured, onOpen }) {
           : "bg-gradient-to-br from-indigo-950 to-blue-950 ring-1 ring-indigo-400/20 hover:ring-orange-500/40"
       }`}
     >
-      {featured && (
-        <span className="absolute right-2 top-2 z-10 flex items-center gap-0.5 rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
-          <TrendingUp className="h-2.5 w-2.5" /> TOP
-        </span>
-      )}
-
-      {/* Izquierda: recompensa + duración + valoración */}
+       {/* Izquierda: recompensa + duración + valoración */}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex items-baseline gap-1">
+        {featured && (
+          <span className="mb-0.5 inline-flex w-fit items-center gap-0.5 rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+            <TrendingUp className="h-2.5 w-2.5" /> TOP
+          </span>
+        )}
+        <div className="flex min-w-0 items-baseline gap-1">
           <span
-            className={`font-display text-2xl font-bold leading-none ${
+            className={`min-w-0 truncate font-display text-2xl font-bold leading-none ${
               featured ? "text-emerald-300" : "text-white"
             }`}
           >
