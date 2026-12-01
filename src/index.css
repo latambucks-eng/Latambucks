@@ -53,8 +53,12 @@
     @apply border-border outline-ring/50;
   }
 
-  html, body, #root {
+    html, body, #root {
     height: 100%;
+    max-width: 100%;
+    /* Ningún elemento debe poder arrastrar la página a lo ancho en móvil:
+       si algo se sale, se recorta en vez de desplazar toda la pantalla. */
+    overflow-x: hidden;
   }
 
   body {
