@@ -883,7 +883,6 @@
     100% { transform: scale(1); opacity: 1; }
   }
 }
-
 /* ══ BLOG: tipografía de los artículos (el contenido es HTML editorial) ══ */
 @layer components {
   .lb-article {
@@ -891,5 +890,6 @@
     font-size: 0.95rem;
     line-height: 1.75;
   }
+}
 
  
