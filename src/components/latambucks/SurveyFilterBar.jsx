@@ -27,7 +27,7 @@ export default function SurveyFilterBar({ value, onChange }) {
         </span>
       </div>
 
-      <div className="lb-nav-scroll -mx-0.5 flex gap-1.5 overflow-x-auto px-0.5 pb-0.5">
+      <div className="flex flex-wrap gap-1.5">
         {OPCIONES.map((op) => {
           const activo = value === op.value;
           const label = op.labelKey ? t(op.labelKey) : op.label;
