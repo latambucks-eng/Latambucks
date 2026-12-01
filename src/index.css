@@ -891,6 +891,21 @@
     font-size: 0.95rem;
     line-height: 1.75;
   }
+
+  /* Escritorio y tablet: la lectura del artículo necesita más cuerpo. */
+  @media (min-width: 768px) {
+    .lb-article {
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+    .lb-article h2 {
+      font-size: 1.3rem;
+    }
+    .lb-article h3 {
+      font-size: 1.08rem;
+    }
+  }
+}
   .lb-article p {
     margin: 0.85rem 0;
   }
