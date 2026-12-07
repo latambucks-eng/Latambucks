@@ -986,7 +986,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
                       </span>
                     </div>
                     <p className="text-sm font-semibold text-slate-200 truncate">
-                      {cleanServiceName(ord.smm_services?.name) || `Servicio #${ord.service_id}`}
+                      {translateServiceName(ord.smm_services?.name, lang) || `Servicio #${ord.service_id}`}
                     </p>
                     <a
                       href={ord.link}
