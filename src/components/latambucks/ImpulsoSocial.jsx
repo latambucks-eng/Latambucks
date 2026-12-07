@@ -711,7 +711,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
                 )}
               </div>
 
-              <div className="space-y-1.5">
+                         <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-slate-300">
                   {t.linkLabel}
                 </label>
@@ -724,6 +724,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
                   className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none"
                 />
               </div>
+
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
