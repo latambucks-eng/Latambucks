@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n/LanguageContext";
 import { useLatamBucks } from "@/lib/latambucksStore";
@@ -445,7 +446,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
         throw new Error(data?.error || "Error al procesar el pedido");
       }
 
-           setRefundPoints((prevReemb) => {
+             setRefundPoints((prevReemb) => {
         const usadoDeReemb = Math.min(prevReemb, totalPoints);
         const restante = totalPoints - usadoDeReemb;
         if (restante > 0) {
@@ -455,6 +456,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
         }
         return Number(Math.max(0, prevReemb - usadoDeReemb).toFixed(2));
       });
+
       if (data?.order) {
         setOrders((prev) => [
           {
@@ -464,7 +466,6 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
           ...prev,
         ]);
       }
-
 
       setLink("");
       setFeedback({
@@ -481,66 +482,440 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
     }
   }
 
+  function cleanServiceName(rawName) {
+    if (!rawName) return "";
+    return rawName
+      .replace(/\{[^}]*\}/g, "")
+      .replace(/\[[^\]]*\]/g, "")
+      .replace(/[⚡🔺♻️🔥🥇🌍🚩🚨✨🧨💲🐢🚀]/g, "")
+      .replace(/\|/g, "·")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const dynamicLinkPlaceholder = useMemo(() => {
+    const map = {
+      tiktok: "https://tiktok.com",
+      instagram: "https://instagram.com",
+      youtube: "https://youtube.com...",
+      facebook: "https://facebook.com",
+      telegram: "https://t.me",
+      twitter: "https://x.com",
+      spotify: "https://spotify.com...",
+    };
+    return map[selectedNetwork] || "https://...";
+  }, [selectedNetwork]);
+
+  const quickActions = [
+    { label: "Seguidores", query: "seguidores" },
+    { label: "Vistas / Repro", query: "vistas" },
+    { label: "Likes", query: "likes" },
+    { label: "Comentarios", query: "comentarios" },
+    { label: "Miembros / Subs", query: "miembros" },
+  ];
+
+  const ratePer1kUsd = currentService
+    ? (Number(currentService.user_rate_points) / 1000).toFixed(2)
+    : "0.00";
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6 text-slate-100">
-           {/* Cabecera + Saldo disponible */}
-      <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      {/* Cabecera + Saldos */}
+      <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-400 border border-orange-500/30">
             🚀 {t.badge}
           </span>
           <h1 className="text-2xl font-bold text-white">{t.title}</h1>
-          <p className="text-sm text-slate-400 max-w-2xl">{t.subtitle}</p>
+          <p className="text-sm text-slate-400 max-w-xl">{t.subtitle}</p>
         </div>
 
-        <div className="bg-gradient-to-br from-indigo-950/95 via-[#17162b] to-purple-950/90 border border-indigo-500/30 rounded-xl p-4 min-w-[280px] flex flex-col gap-2.5">
-          {/* 1. Saldo Disponible */}
+        <div className="bg-gradient-to-br from-indigo-950/90 via-[#17162b] to-purple-950/80 border border-indigo-500/30 rounded-xl p-4 min-w-[300px] space-y-2.5">
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="block text-[11px] font-medium text-indigo-300">
                 Saldo disponible (tareas y recargas)
               </span>
-              <span className="text-xl font-extrabold text-white">
-                {earnedAndRechargePoints.toLocaleString("es-AR")}{" "}
-                <span className="text-xs font-normal text-indigo-300">pts</span>
-              </span>
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-extrabold text-emerald-400">
+                  ${(earnedAndRechargePoints / 1000).toFixed(2)} USD
+                </span>
+                <span className="text-xs text-indigo-300/80">
+                  ({earnedAndRechargePoints.toLocaleString("es-AR")} pts)
+                </span>
+              </div>
             </div>
-            <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
-              ${(earnedAndRechargePoints / 1000).toFixed(2)} USD
-            </span>
+            {onGoRecharge && (
+              <button
+                type="button"
+                onClick={onGoRecharge}
+                className="px-2.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs transition shrink-0"
+              >
+                {t.rechargeBtn}
+              </button>
+            )}
           </div>
 
-          {/* 2. Saldo de Reembolso */}
-          <div className="flex items-center justify-between gap-3 border-t border-indigo-500/20 pt-2">
-            <div>
-              <span className="block text-[11px] font-medium text-sky-300">
-                Saldo de reembolso (crédito SMM)
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-500/20 text-[11px]">
+            <div className="bg-sky-500/5 border border-sky-500/20 rounded-lg px-2.5 py-1.5">
+              <span className="block text-sky-300/90">Reembolso SMM</span>
+              <span className="font-bold text-sky-200">
+                ${(refundPoints / 1000).toFixed(2)} USD
               </span>
-              <span className="text-sm font-bold text-sky-200">
+              <span className="block text-[10px] text-sky-300/60">
                 {refundPoints.toLocaleString("es-AR")} pts
               </span>
             </div>
-            <span className="text-[11px] text-sky-300/80">
-              ${(refundPoints / 1000).toFixed(2)} USD
-            </span>
-          </div>
 
-          {/* 3. Saldo No Disponible (Bono Regalo) */}
-          <div className="flex items-center justify-between gap-3 border-t border-indigo-500/20 pt-2 bg-amber-500/5 -mx-2 px-2 py-1.5 rounded-lg">
-            <div>
-              <span className="block text-[11px] font-medium text-amber-300">
-                Saldo no disponible (bono regalo)
+            <div className="bg-amber-500/5 border border-amber-500/20 rounded-lg px-2.5 py-1.5">
+              <span className="block text-amber-300/90">Bono regalo</span>
+              <span className="font-bold text-amber-400">
+                {promoBonusPoints.toLocaleString("es-AR")} pts
               </span>
-              <span className="text-[10px] text-amber-200/70">
-                Exclusivo para campañas internas
+              <span className="block text-[10px] text-amber-200/60">
+                Campañas internas
               </span>
             </div>
-            <span className="text-xs font-bold text-amber-400 shrink-0">
-              {promoBonusPoints.toLocaleString("es-AR")} pts
-            </span>
           </div>
         </div>
       </div>
+
+      {/* 1. Redes Sociales + Filtros Rápidos */}
+      <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-5 space-y-4">
+        <h2 className="text-sm font-semibold text-slate-200">{t.selectNetwork}</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+          {NETWORK_CARDS.map((net) => {
+            const isSelected = selectedNetwork === net.id;
+            const cardClass = isSelected
+              ? "flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border transition-all bg-gradient-to-b " +
+                net.accent +
+                " ring-2 ring-orange-500/60 scale-[1.02]"
+              : "flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border transition-all bg-[#0d0f14] border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200";
+
+            return (
+              <button
+                key={net.id}
+                type="button"
+                onClick={() => {
+                  setSelectedNetwork(net.id);
+                  setSearch("");
+                }}
+                className={cardClass}
+              >
+                <div className={isSelected ? "" : "opacity-80"}>{net.icon}</div>
+                <span className="text-xs font-semibold text-center leading-tight">
+                  {net.id === "all" ? t.allNetworks : net.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/70">
+          <span className="text-xs text-slate-400 mr-1">¿Qué buscás?:</span>
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className={`text-xs px-3 py-1 rounded-full border transition ${
+              search === ""
+                ? "bg-orange-500 text-slate-950 border-orange-500 font-bold"
+                : "bg-[#0d0f14] text-slate-400 border-slate-800 hover:border-slate-700"
+            }`}
+          >
+            Todo
+          </button>
+          {quickActions.map((qa) => (
+            <button
+              key={qa.query}
+              type="button"
+              onClick={() => setSearch(qa.query)}
+              className={`text-xs px-3 py-1 rounded-full border transition ${
+                search === qa.query
+                  ? "bg-orange-500 text-slate-950 border-orange-500 font-bold"
+                  : "bg-[#0d0f14] text-slate-300 border-slate-800 hover:border-slate-700"
+              }`}
+            >
+              {qa.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    {/* 2. Formulario + Resumen en USD */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <form
+          onSubmit={handleOrderSubmit}
+          className="lg:col-span-2 bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 space-y-5"
+        >
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none"
+          />
+
+          {loading ? (
+            <div className="py-10 text-center text-sm text-slate-400">{t.loading}</div>
+          ) : (
+            <>
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-300">
+                  {t.selectCategory}
+                </label>
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-xs font-semibold text-slate-300">
+                  {t.selectService}
+                </label>
+                <select
+                  value={selectedServiceId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setSelectedServiceId(id);
+                    const found = categoryServices.find((s) => String(s.id) === id);
+                    if (found) setQuantity(Math.max(found.min_qty, 100));
+                  }}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                >
+                  {categoryServices.map((srv) => {
+                    const usdRate = (Number(srv.user_rate_points) / 1000).toFixed(2);
+                    return (
+                      <option key={srv.id} value={srv.id}>
+                        ${usdRate} USD / 1K — {cleanServiceName(srv.name)} (#{srv.id})
+                      </option>
+                    );
+                  })}
+                </select>
+
+                {currentService && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0d0f14] border border-slate-800 rounded-xl p-3 text-xs">
+                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">
+                      ✓ {t.guaranteeBadge}
+                    </span>
+                    <span className="text-slate-300">
+                      <strong className="text-white text-sm">${ratePer1kUsd} USD</strong> / 1.000 ({Number(currentService.user_rate_points).toLocaleString("es-AR")} pts)
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-300">
+                  {t.linkLabel}
+                </label>
+                <input
+                  type="url"
+                  required
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
+                  placeholder={dynamicLinkPlaceholder}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <label className="font-semibold text-slate-300">{t.quantityLabel}</label>
+                  {currentService && (
+                    <span className="text-slate-400">
+                      {t.minMax
+                        .replace("{min}", Number(currentService.min_qty).toLocaleString("es-AR"))
+                        .replace("{max}", Number(currentService.max_qty).toLocaleString("es-AR"))}
+                    </span>
+                  )}
+                </div>
+
+                <input
+                  type="number"
+                  required
+                  min={currentService?.min_qty || 10}
+                  max={currentService?.max_qty || 1000000}
+                  value={quantity}
+                  onChange={(e) => setQuantity(Number(e.target.value))}
+                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-base font-bold text-white outline-none"
+                />
+
+                {currentService && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {[currentService.min_qty, 500, 1000, 2500, 5000]
+                      .filter((v, idx, arr) => v >= currentService.min_qty && v <= currentService.max_qty && arr.indexOf(v) === idx)
+                      .map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setQuantity(preset)}
+                          className={`px-3 py-1 rounded-lg text-xs font-semibold border transition ${
+                            Number(quantity) === preset
+                              ? "bg-orange-500/20 border-orange-500 text-orange-300"
+                              : "bg-[#0d0f14] border-slate-800 text-slate-400 hover:text-white"
+                          }`}
+                        >
+                          {Number(preset).toLocaleString("es-AR")}
+                        </button>
+                      ))}
+                  </div>
+                )}
+              </div>
+
+              {feedback && (
+                <div
+                  className={`p-3.5 rounded-xl text-xs font-medium border ${
+                    feedback.type === "success"
+                      ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
+                      : "bg-rose-500/15 border-rose-500/40 text-rose-300"
+                  }`}
+                >
+                  {feedback.text}
+                </div>
+              )}
+
+              {!hasEnoughBalance && totalPoints > 0 && (
+                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
+                  ⚠️ {t.insufficientPoints}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={!hasEnoughBalance || submitting || !link.trim()}
+                className="w-full py-3.5 rounded-xl font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 shadow-lg"
+              >
+                {submitting ? t.submittingBtn : `${t.submitBtn} · $${totalUsd} USD`}
+              </button>
+            </>
+          )}
+        </form>
+
+        {/* Columna Derecha: Resumen en USD + Recarga */}
+        <div className="space-y-6">
+          <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 space-y-4">
+            <h3 className="text-sm font-bold text-white border-b border-slate-800 pb-3">
+              {t.summaryTitle}
+            </h3>
+
+            {currentService ? (
+              <>
+                <div className="space-y-1">
+                  <span className="text-[11px] uppercase tracking-wider text-orange-400 font-semibold">
+                    {currentService.category}
+                  </span>
+                  <p className="text-sm font-medium text-slate-200 leading-snug">
+                    {cleanServiceName(currentService.name)}
+                  </p>
+                </div>
+
+                <div className="bg-[#0d0f14] border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+                  <div className="flex justify-between text-xs text-slate-400">
+                    <span>Cantidad</span>
+                    <span className="text-white font-semibold">{Number(quantity || 0).toLocaleString("es-AR")}</span>
+                  </div>
+                  <div className="flex justify-between text-xs text-slate-400">
+                    <span>Precio c/ 1.000</span>
+                    <span className="text-slate-200 font-medium">${ratePer1kUsd} USD</span>
+                  </div>
+                  <div className="border-t border-slate-800 pt-2.5 flex items-baseline justify-between">
+                    <span className="text-xs font-semibold text-slate-300">{t.totalPoints}</span>
+                    <span className="text-2xl font-extrabold text-emerald-400">${totalUsd} USD</span>
+                  </div>
+                  <div className="flex justify-between text-[11px] text-slate-500">
+                    <span>Equivalente en puntos</span>
+                    <span>{totalPoints.toLocaleString("es-AR")} pts</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-slate-400">Seleccioná un servicio para ver el total.</p>
+            )}
+          </div>
+
+          <RecargaSaldo />
+        </div>
+      </div>
+
+     {/* Historial de Pedidos */}
+      <div className="bg-[#13161f] border border-slate-800/80 rounded-2xl p-6 space-y-4">
+        <h3 className="text-base font-bold text-white">{t.ordersTitle}</h3>
+
+        {orders.length === 0 ? (
+          <p className="text-sm text-slate-400">{t.noOrders}</p>
+        ) : (
+          <div className="space-y-2.5">
+            {orders.map((ord) => {
+              const statusLabel =
+                ord.status === "completed"
+                  ? t.statusCompleted
+                  : ord.status === "canceled"
+                  ? t.statusCanceled
+                  : t.statusProcessing;
+
+              const statusColor =
+                ord.status === "completed"
+                  ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                  : ord.status === "canceled"
+                  ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
+                  : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+
+              return (
+                <div
+                  key={ord.id}
+                  className="bg-[#0d0f14] border border-slate-800/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 text-slate-400">
+                      <span>{new Date(ord.created_at).toLocaleDateString("es-AR")}</span>
+                      <span>·</span>
+                      <span className="font-mono text-slate-500">
+                        #{ord.provider_order_id || ord.id}
+                      </span>
+                    </div>
+                    <p className="text-sm font-semibold text-slate-200 truncate">
+                      {cleanServiceName(ord.smm_services?.name) || `Servicio #${ord.service_id}`}
+                    </p>
+                    <a
+                      href={ord.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sky-400 hover:underline block truncate max-w-md"
+                    >
+                      {ord.link}
+                    </a>
+                  </div>
+
+                  <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/80">
+                    <div className="text-left sm:text-right">
+                      <span className="block text-slate-400">
+                        Cant: <strong className="text-white">{Number(ord.quantity).toLocaleString("es-AR")}</strong>
+                      </span>
+                      <span className="text-emerald-400 font-bold text-sm">
+                        ${(Number(ord.charge_points) / 1000).toFixed(2)} USD
+                      </span>
+                    </div>
+
+                    <span className={`px-3 py-1 rounded-full font-semibold border ${statusColor}`}>
+                      {statusLabel}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 
       {/* 1. Tarjetas Visuales de Redes Sociales */}
