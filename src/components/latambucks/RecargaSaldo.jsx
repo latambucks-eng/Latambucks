@@ -1,9 +1,15 @@
 import React, { useState } from "react";
 import { useI18n } from "@/lib/i18n/LanguageContext";
 import { getRecargas } from "@/lib/i18n/content/recargas";
-import { Bitcoin, Loader2, Wallet } from "lucide-react";
+import { Bitcoin, Wallet, ShieldCheck } from "lucide-react";
 import RecargaCripto from "@/components/latambucks/RecargaCripto";
 import RecargaPayPal from "@/components/latambucks/RecargaPayPal";
+
+const LEGAL_NOTE = {
+  es: "Al recargar saldo aceptás nuestros Términos y Condiciones. El saldo acreditado es crédito interno exclusivo para consumo en la plataforma y no es retirable ni reembolsable a dinero externo.",
+  en: "By topping up your balance, you agree to our Terms and Conditions. Credited balance is internal credit exclusively for use on the platform and cannot be withdrawn or refunded to external money.",
+  pt: "Ao recarregar saldo, você aceita nossos Termos e Condições. O saldo creditado é crédito interno exclusivo para uso na plataforma e não é sacável nem reembolsável para dinheiro externo.",
+};
 
 // Recarga de saldo publicitario: cripto (NOWPayments) o PayPal Business.
 // Ambos métodos acreditan en perfiles.saldo_promocion.
@@ -53,6 +59,12 @@ export default function RecargaSaldo() {
 
       <div className="mt-3">
         {tab === "crypto" ? <RecargaCripto /> : <RecargaPayPal />}
+      </div>
+
+      {/* Aviso legal visible antes de recargar */}
+      <div className="mt-3 flex items-start gap-2 rounded-xl border border-slate-800/80 bg-slate-950/60 p-2.5 text-[11px] leading-relaxed text-slate-400">
+        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400/80" />
+        <p>{LEGAL_NOTE[lang] || LEGAL_NOTE.es}</p>
       </div>
     </div>
   );
