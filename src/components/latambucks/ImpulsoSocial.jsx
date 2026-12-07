@@ -482,15 +482,75 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
     }
   }
 
-  function cleanServiceName(rawName) {
+  function translateServiceName(rawName, currentLang) {
     if (!rawName) return "";
-    return rawName
+    let clean = rawName
       .replace(/\{[^}]*\}/g, "")
       .replace(/\[[^\]]*\]/g, "")
       .replace(/[⚡🔺♻️🔥🥇🌍🚩🚨✨🧨💲🐢🚀]/g, "")
       .replace(/\|/g, "·")
       .replace(/\s+/g, " ")
       .trim();
+
+    if (currentLang === "en") return clean;
+
+    const dictEs = [
+      [/\bFollowers\b/gi, "Seguidores"],
+      [/\bFollower\b/gi, "Seguidor"],
+      [/\bViews\b/gi, "Vistas / Reproducciones"],
+      [/\bView\b/gi, "Vista"],
+      [/\bLikes\b/gi, "Me Gusta (Likes)"],
+      [/\bLike\b/gi, "Me Gusta"],
+      [/\bSubscribers\b/gi, "Suscriptores"],
+      [/\bMembers\b/gi, "Miembros"],
+      [/\bComments\b/gi, "Comentarios"],
+      [/\bShares\b/gi, "Compartidos"],
+      [/\bSaves\b/gi, "Guardados"],
+      [/\bWatch Time\b/gi, "Horas de Reproducción"],
+      [/\bMonthly Listeners\b/gi, "Oyentes Mensuales"],
+      [/\bPlays\b/gi, "Reproducciones"],
+      [/\bHigh Quality\b/gi, "Alta Calidad"],
+      [/\bReal Profiles\b/gi, "Perfiles Reales"],
+      [/\bWorldwide\b/gi, "Globales"],
+      [/\bGlobal\b/gi, "Globales"],
+      [/\bInstant\b/gi, "Inicio Instantáneo"],
+      [/\bSuperFast\b/gi, "Súper Rápido"],
+      [/\bFast\b/gi, "Rápido"],
+      [/\bNon Drop\b/gi, "Sin Caídas"],
+      [/\bRefill\b/gi, "Garantía Reposición"],
+    ];
+
+    const dictPt = [
+      [/\bFollowers\b/gi, "Seguidores"],
+      [/\bFollower\b/gi, "Seguidor"],
+      [/\bViews\b/gi, "Visualizações"],
+      [/\bView\b/gi, "Visualização"],
+      [/\bLikes\b/gi, "Curtidas (Likes)"],
+      [/\bLike\b/gi, "Curtida"],
+      [/\bSubscribers\b/gi, "Inscritos"],
+      [/\bMembers\b/gi, "Membros"],
+      [/\bComments\b/gi, "Comentários"],
+      [/\bShares\b/gi, "Compartilhamentos"],
+      [/\bSaves\b/gi, "Salvamentos"],
+      [/\bWatch Time\b/gi, "Horas Assistidas"],
+      [/\bMonthly Listeners\b/gi, "Ouvintes Mensais"],
+      [/\bPlays\b/gi, "Reproduções"],
+      [/\bHigh Quality\b/gi, "Alta Qualidade"],
+      [/\bReal Profiles\b/gi, "Perfis Reais"],
+      [/\bWorldwide\b/gi, "Globais"],
+      [/\bGlobal\b/gi, "Globais"],
+      [/\bInstant\b/gi, "Início Instantâneo"],
+      [/\bSuperFast\b/gi, "Super Rápido"],
+      [/\bFast\b/gi, "Rápido"],
+      [/\bNon Drop\b/gi, "Sem Quedas"],
+      [/\bRefill\b/gi, "Garantia Reposição"],
+    ];
+
+    const rules = currentLang === "pt" ? dictPt : dictEs;
+    for (const [regex, replacement] of rules) {
+      clean = clean.replace(regex, replacement);
+    }
+    return clean;
   }
 
   const dynamicLinkPlaceholder = useMemo(() => {
@@ -658,58 +718,102 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
             <div className="py-10 text-center text-sm text-slate-400">{t.loading}</div>
           ) : (
             <>
-              <div className="space-y-1.5">
+                          {/* 2. PÍLDORAS DE CATEGORÍAS */}
+              <div className="space-y-2">
                 <label className="block text-xs font-semibold text-slate-300">
                   {t.selectCategory}
                 </label>
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
-                >
-                  {categories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="block text-xs font-semibold text-slate-300">
-                  {t.selectService}
-                </label>
-                <select
-                  value={selectedServiceId}
-                  onChange={(e) => {
-                    const id = e.target.value;
-                    setSelectedServiceId(id);
-                    const found = categoryServices.find((s) => String(s.id) === id);
-                    if (found) setQuantity(Math.max(found.min_qty, 100));
-                  }}
-                  className="w-full bg-[#0d0f14] border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white outline-none"
-                >
-                  {categoryServices.map((srv) => {
-                    const usdRate = (Number(srv.user_rate_points) / 1000).toFixed(2);
+                <div className="flex flex-wrap gap-2 max-h-28 overflow-y-auto pr-1">
+                  {categories.map((cat) => {
+                    const activeCat = selectedCategory === cat;
                     return (
-                      <option key={srv.id} value={srv.id}>
-                        ${usdRate} USD / 1K — {cleanServiceName(srv.name)} (#{srv.id})
-                      </option>
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setSelectedCategory(cat)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition text-left ${
+                          activeCat
+                            ? "bg-orange-500/20 border-orange-500 text-orange-300 font-semibold"
+                            : "bg-[#0d0f14] border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                        }`}
+                      >
+                        {translateServiceName(cat, lang)}
+                      </button>
                     );
                   })}
-                </select>
-
-                {currentService && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0d0f14] border border-slate-800 rounded-xl p-3 text-xs">
-                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">
-                      ✓ {t.guaranteeBadge}
-                    </span>
-                    <span className="text-slate-300">
-                      <strong className="text-white text-sm">${ratePer1kUsd} USD</strong> / 1.000 ({Number(currentService.user_rate_points).toLocaleString("es-AR")} pts)
-                    </span>
-                  </div>
-                )}
+                </div>
               </div>
+
+              {/* 3. CATÁLOGO DE PRODUCTOS EN TARJETAS (ESTILO TIENDA) */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-slate-300">
+                    {t.selectService}
+                  </label>
+                  <span className="text-[11px] text-slate-500">
+                    {categoryServices.length} opciones disponibles
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-1">
+                  {categoryServices.map((srv) => {
+                    const isSelected = String(srv.id) === String(selectedServiceId);
+                    const usdRate = (Number(srv.user_rate_points) / 1000).toFixed(2);
+                    const minUsd = ((Number(srv.min_qty) / 1000) * Number(srv.user_rate_points) / 1000).toFixed(2);
+
+                    return (
+                      <button
+                        key={srv.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedServiceId(String(srv.id));
+                          setQuantity(Math.max(srv.min_qty, 100));
+                        }}
+                        className={`flex flex-col justify-between text-left p-3.5 rounded-xl border transition-all ${
+                          isSelected
+                            ? "bg-gradient-to-br from-orange-500/15 to-[#0d0f14] border-orange-500 ring-1 ring-orange-500/60"
+                            : "bg-[#0d0f14] border-slate-800 hover:border-slate-700"
+                        }`}
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800/90 text-slate-400">
+                              #{srv.id}
+                            </span>
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              ✓ Refill / Garantía
+                            </span>
+                          </div>
+
+                          <p className="text-xs font-semibold text-slate-100 leading-snug line-clamp-2">
+                            {translateServiceName(srv.name, lang)}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-end justify-between">
+                          <div>
+                            <span className="block text-[10px] text-slate-500">
+                              Mín: {Number(srv.min_qty).toLocaleString("es-AR")}
+                            </span>
+                            <span className="block text-[10px] text-slate-400">
+                              Desde ${minUsd} USD
+                            </span>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-base font-extrabold text-emerald-400">
+                              ${usdRate}
+                            </span>
+                            <span className="block text-[10px] text-slate-400">
+                              USD / 1.000
+                            </span>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
 
                          <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-slate-300">
@@ -813,7 +917,7 @@ export default function ImpulsoSocial({ onGoRecharge, userProfile }) {
                     {currentService.category}
                   </span>
                   <p className="text-sm font-medium text-slate-200 leading-snug">
-                    {cleanServiceName(currentService.name)}
+                    {translateServiceName(currentService.name, lang)}
                   </p>
                 </div>
 
